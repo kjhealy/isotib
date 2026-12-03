@@ -97,6 +97,41 @@ iso_compose(
 )
 ```
 
+## Stacking and branching
+
+Compositions can be panels of other compositions, and `direction = "vertical"` stacks panels from top to bottom. Everything in the figure is drawn at one cube size.
+
+```{r, fig.width = 7}
+small <- gss |>
+  slice_head(n = 5) |>
+  select(sex, age, childs) |>
+  isotib() |>
+  iso_rows(by = sex, fill = TRUE, cols = sex) |>
+  iso_labels(rows = FALSE)
+
+mutated <- iso_mutate(small, age_diff = age - mean(age, na.rm = TRUE))
+summarized <- iso_summarize(small, age = mean(age, na.rm = TRUE))
+
+iso_compose(
+  iso_compose(small, mutated, labels = "mutate()"),
+  iso_compose(small, summarized, labels = "summarize()"),
+  direction = "vertical",
+  arrows = FALSE,
+  align = "left"
+)
+```
+
+`iso_branch()` shows the same comparison while drawing the input once, with an arrow to each result.
+
+```{r, fig.width = 7}
+iso_branch(
+  small,
+  mutated,
+  summarized,
+  labels = c("mutate()", "summarize()")
+)
+```
+
 ## Schematic tables
 
 `isotib_dim()` makes a table from dimensions alone. `iso_highlight()` paints any block of cells.
@@ -117,6 +152,13 @@ isotib_dim(8, 6) |>
 x |>
   iso_rows(by = sex, gap = 0.75) |>
   iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
+```
+
+Column labels are slanted along the depth axis by default, so that each one lines up with its own column. `col_label_style = "flat"` makes them horizontal.
+
+```{r, out.width = "45%"}
+x |>
+  iso_theme(col_label_style = "flat")
 ```
 
 `iso_save()` writes PNG, PDF, or SVG. Only the width is needed; the height follows from the figure's aspect ratio, available from `iso_asp()`.

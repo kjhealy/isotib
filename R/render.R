@@ -102,6 +102,7 @@ empty_arrows <- function() {
     v0 = numeric(),
     u1 = numeric(),
     v1 = numeric(),
+    head = logical(),
     colour = character(),
     lwd = numeric()
   )

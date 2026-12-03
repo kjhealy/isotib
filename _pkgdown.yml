@@ -17,12 +17,13 @@ reference:
   - iso_labels
   - iso_theme
 - title: Show operations
-  desc: Derive the picture of a dplyr step and arrange steps side by side.
+  desc: Derive the picture of a dplyr step and arrange steps side by side, stacked, or branching.
   contents:
   - iso_summarize
   - iso_mutate
   - iso_across
   - iso_compose
+  - iso_branch
 - title: Output
   desc: Draw, save, and size figures.
   contents:

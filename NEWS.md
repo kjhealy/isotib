@@ -1,5 +1,7 @@
 # isotib 0.3.0
 
+* New `iso_branch()` places one input on the left and several results stacked on the right, with an elbowed arrow to each, to show different operations applied to the same table.
+
 * `iso_compose()` gains a `direction` argument for stacking panels vertically, and accepts compositions as panels, so that rows of steps can be stacked or alternatives placed side by side at one cube size.
 
 * Label widths are now measured with systemfonts, so labels in any installed font are sized correctly and are no longer clipped at the edge of the figure.

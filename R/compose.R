@@ -4,7 +4,7 @@
 #' between them, to show the steps of an operation. Compositions can be
 #' nested: a composition can be a panel of another one, which makes it
 #' possible to stack rows of steps or to place alternatives next to each
-#' other.
+#' other. To send one input to several results, see [iso_branch()].
 #'
 #' @param ... Isotibs or compositions, in order.
 #' @param arrows Draw an arrow between neighbouring panels?
@@ -115,6 +115,7 @@ scene.isotib_compose <- function(x, ...) {
   if (x$arrows && n_steps > 0) {
     arrows <- data.frame(
       steps,
+      head = TRUE,
       colour = theme$label_colour,
       lwd = theme$outline_width * 1.5
     )

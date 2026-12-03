@@ -117,20 +117,33 @@ arrow_grob <- function(arrows, to_x, to_y, scale) {
   if (nrow(arrows) == 0) {
     return(grid::nullGrob())
   }
+  grid::grobTree(
+    segment_grob(arrows[!arrows$head, ], to_x, to_y, scale, head = FALSE),
+    segment_grob(arrows[arrows$head, ], to_x, to_y, scale, head = TRUE)
+  )
+}
+
+# Line segments, either plain or ending in an arrowhead
+segment_grob <- function(arrows, to_x, to_y, scale, head) {
+  if (nrow(arrows) == 0) {
+    return(grid::nullGrob())
+  }
+  tip <- grid::arrow(
+    angle = 25,
+    length = grid::unit(0.3 * scale, "inches"),
+    type = "closed"
+  )
   grid::segmentsGrob(
     x0 = to_x(arrows$u0),
     x1 = to_x(arrows$u1),
     y0 = to_y(arrows$v0),
     y1 = to_y(arrows$v1),
-    arrow = grid::arrow(
-      angle = 25,
-      length = grid::unit(0.3 * scale, "inches"),
-      type = "closed"
-    ),
+    arrow = if (head) tip,
     gp = grid::gpar(
       col = arrows$colour,
       fill = arrows$colour,
       lwd = arrows$lwd * scale * 96,
+      lineend = if (head) "butt" else "round",
       linejoin = "mitre"
     )
   )

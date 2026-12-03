@@ -78,6 +78,25 @@ iso_compose(
 
 <img src="man/figures/README-summarize-1.png" alt="" width="90%" />
 
+`iso_branch()` sends one table to several results.
+
+``` r
+split <- gss |>
+  select(sex, age, childs) |>
+  isotib() |>
+  iso_rows(by = sex, fill = TRUE, cols = sex) |>
+  iso_labels(rows = FALSE)
+
+iso_branch(
+  split,
+  iso_mutate(split, age_diff = age - mean(age, na.rm = TRUE)),
+  iso_summarize(split, age = mean(age, na.rm = TRUE)),
+  labels = c("mutate()", "summarize()")
+)
+```
+
+<img src="man/figures/README-branch-1.png" alt="" width="65%" />
+
 `isotib_dim()` makes an abstract table for schematic figures.
 
 ``` r

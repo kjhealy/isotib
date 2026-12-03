@@ -41,7 +41,7 @@ Lays out several isotibs at a shared cube size, with optional arrows
 between them, to show the steps of an operation. Compositions can be
 nested: a composition can be a panel of another one, which makes it
 possible to stack rows of steps or to place alternatives next to each
-other.
+other. To send one input to several results, see \code{\link[=iso_branch]{iso_branch()}}.
 }
 \examples{
 before <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>
