@@ -6,7 +6,7 @@
 
 * Label widths are now measured with systemfonts, so labels in any installed font are sized correctly and are no longer clipped at the edge of the figure.
 
-* `iso_save()` writes PDFs with the Cairo device where it is available, so that any installed font can be used.
+* `iso_save()` writes PDFs with the Cairo device where it works, so that any installed font can be used. Where Cairo can't be loaded, as on macOS without XQuartz, PDFs fall back to the standard device and SVGs to svglite.
 
 * isotib has been rewritten from scratch. The previous functions (`draw_column()`, `draw_row()`, `make_wall()`, `paint_x()`, `delete_x()`, and so on), together with the vendored isocubes, heightmap, and signed distance field code, have been removed.
 

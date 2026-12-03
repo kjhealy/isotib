@@ -5,8 +5,9 @@
 #'
 #' @param x An isotib, or a composition made with [iso_compose()].
 #' @param file Output file. The extension picks the format: `.png`, `.pdf`,
-#'   or `.svg`. PDFs are written with the Cairo device where it is available,
-#'   so that any installed font can be used.
+#'   or `.svg`. PDFs are written with the Cairo device where it works,
+#'   so that any installed font can be used, and with the standard PDF
+#'   device otherwise.
 #' @param width Width in inches.
 #' @param height Height in inches. Defaults to `width * iso_asp(x)`.
 #' @param dpi Resolution for PNG output.
@@ -68,7 +69,7 @@ open_device <- function(file, width, height, dpi, bg, call = caller_env()) {
     ext,
     png = open_png(file, width, height, dpi, bg),
     pdf = open_pdf(file, width, height, bg),
-    svg = grDevices::svg(file, width = width, height = height, bg = bg),
+    svg = open_svg(file, width, height, bg, call = call),
     cli::cli_abort(
       c(
         "{.arg file} must end in {.val .png}, {.val .pdf}, or {.val .svg}.",
@@ -90,9 +91,42 @@ open_png <- function(file, width, height, dpi, bg) {
 # The Cairo PDF device can use any installed font; the standard one is
 # limited to the fonts built in to PDF
 open_pdf <- function(file, width, height, bg) {
-  if (capabilities("cairo")) {
-    grDevices::cairo_pdf(file, width = width, height = height, bg = bg)
-  } else {
+  if (!opens_device(cairo_pdf_device(file, width, height, bg))) {
     grDevices::pdf(file, width = width, height = height, bg = bg)
   }
+}
+
+# The base SVG device needs Cairo; svglite does not
+open_svg <- function(file, width, height, bg, call = caller_env()) {
+  if (opens_device(cairo_svg_device(file, width, height, bg))) {
+    return(invisible())
+  }
+  if (!rlang::is_installed("svglite")) {
+    cli::cli_abort(
+      c(
+        "Can't write SVG files because the Cairo graphics library can't be loaded.",
+        "i" = "Install the {.pkg svglite} package to write SVG files without it."
+      ),
+      call = call
+    )
+  }
+  svglite::svglite(file, width = width, height = height, bg = bg)
+}
+
+# Thin wrappers so that tests can stand in for a broken Cairo installation
+cairo_pdf_device <- function(file, width, height, bg) {
+  grDevices::cairo_pdf(file, width = width, height = height, bg = bg)
+}
+
+cairo_svg_device <- function(file, width, height, bg) {
+  grDevices::svg(file, width = width, height = height, bg = bg)
+}
+
+# Did evaluating `code` open a graphics device? `capabilities("cairo")` can be
+# `TRUE` when Cairo can't be loaded (e.g. on macOS without XQuartz), in which
+# case the Cairo devices warn and open nothing.
+opens_device <- function(code) {
+  before <- length(grDevices::dev.list())
+  suppressWarnings(try(code, silent = TRUE))
+  length(grDevices::dev.list()) > before
 }

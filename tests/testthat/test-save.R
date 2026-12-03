@@ -37,3 +37,31 @@ test_that("label width follows the font family", {
   sans <- text_em_width(c("iiii", "mmmm"), family = "sans")
   expect_lt(sans[1], sans[2])
 })
+
+test_that("iso_save() falls back when Cairo can't be loaded", {
+  broken <- function(file, width, height, bg) {
+    warning("failed to load cairo DLL")
+    invisible()
+  }
+  local_mocked_bindings(cairo_pdf_device = broken, cairo_svg_device = broken)
+  x <- isotib_dim(2, 2)
+  before <- grDevices::dev.list()
+
+  pdf_file <- withr::local_tempfile(fileext = ".pdf")
+  expect_no_warning(iso_save(x, pdf_file, width = 2))
+  expect_gt(file.size(pdf_file), 0)
+
+  skip_if_not_installed("svglite")
+  svg_file <- withr::local_tempfile(fileext = ".svg")
+  expect_no_warning(iso_save(x, svg_file, width = 2))
+  expect_gt(file.size(svg_file), 0)
+  expect_equal(grDevices::dev.list(), before)
+})
+
+test_that("opens_device() reports whether a device was opened", {
+  expect_false(opens_device(warning("no device")))
+  expect_false(opens_device(stop("no device")))
+  opened <- opens_device(grDevices::pdf(NULL))
+  grDevices::dev.off()
+  expect_true(opened)
+})

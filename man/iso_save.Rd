@@ -10,8 +10,9 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 \item{x}{An isotib, or a composition made with \code{\link[=iso_compose]{iso_compose()}}.}
 
 \item{file}{Output file. The extension picks the format: \code{.png}, \code{.pdf},
-or \code{.svg}. PDFs are written with the Cairo device where it is available,
-so that any installed font can be used.}
+or \code{.svg}. PDFs are written with the Cairo device where it works,
+so that any installed font can be used, and with the standard PDF
+device otherwise.}
 
 \item{width}{Width in inches.}
 
