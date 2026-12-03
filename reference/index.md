@@ -38,7 +38,7 @@ Derive the picture of a dplyr step and arrange steps side by side.
 - [`iso_across()`](https://kjhealy.github.io/isotib/reference/iso_across.md)
   : Show the columns an across() call works on
 - [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
-  : Arrange isotibs side by side
+  : Arrange isotibs side by side or stacked
 
 ## Output
 

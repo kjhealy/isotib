@@ -20,7 +20,8 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 - file:
 
   Output file. The extension picks the format: `.png`, `.pdf`, or
-  `.svg`.
+  `.svg`. PDFs are written with the Cairo device where it is available,
+  so that any installed font can be used.
 
 - width:
 
