@@ -119,6 +119,51 @@ iso_compose(
 
 ![](isotib_files/figure-html/unnamed-chunk-7-1.png)
 
+## Stacking and branching
+
+Compositions can be panels of other compositions, and
+`direction = "vertical"` stacks panels from top to bottom. Everything in
+the figure is drawn at one cube size.
+
+``` r
+
+small <- gss |>
+  slice_head(n = 5) |>
+  select(sex, age, childs) |>
+  isotib() |>
+  iso_rows(by = sex, fill = TRUE, cols = sex) |>
+  iso_labels(rows = FALSE)
+
+mutated <- iso_mutate(small, age_diff = age - mean(age, na.rm = TRUE))
+summarized <- iso_summarize(small, age = mean(age, na.rm = TRUE))
+
+iso_compose(
+  iso_compose(small, mutated, labels = "mutate()"),
+  iso_compose(small, summarized, labels = "summarize()"),
+  direction = "vertical",
+  arrows = FALSE,
+  align = "left"
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-8-1.png)
+
+[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+shows the same comparison while drawing the input once, with an arrow to
+each result.
+
+``` r
+
+iso_branch(
+  small,
+  mutated,
+  summarized,
+  labels = c("mutate()", "summarize()")
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-9-1.png)
+
 ## Schematic tables
 
 [`isotib_dim()`](https://kjhealy.github.io/isotib/reference/isotib_dim.md)
@@ -135,7 +180,7 @@ isotib_dim(8, 6) |>
   iso_labels()
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-8-1.png)
+![](isotib_files/figure-html/unnamed-chunk-10-1.png)
 
 ## Appearance and output
 
@@ -150,7 +195,19 @@ x |>
   iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-9-1.png)
+![](isotib_files/figure-html/unnamed-chunk-11-1.png)
+
+Column labels are slanted along the depth axis by default, so that each
+one lines up with its own column. `col_label_style = "flat"` makes them
+horizontal.
+
+``` r
+
+x |>
+  iso_theme(col_label_style = "flat")
+```
+
+![](isotib_files/figure-html/unnamed-chunk-12-1.png)
 
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
 writes PNG, PDF, or SVG. Only the width is needed; the height follows

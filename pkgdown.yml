@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   isotib: isotib.html
-last_built: 2026-12-03T13:31Z
+last_built: 2026-12-03T13:34Z
 urls:
   reference: https://kjhealy.github.io/isotib/reference
   article: https://kjhealy.github.io/isotib/articles

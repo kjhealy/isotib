@@ -104,8 +104,23 @@
 <span>  labels <span class="op">=</span> <span class="st">"summarize()"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-summarize-1.png" alt="" width="90%"></p>
-<p><code><a href="reference/isotib_dim.html">isotib_dim()</a></code> makes an abstract table for schematic figures.</p>
+<p><code><a href="reference/iso_branch.html">iso_branch()</a></code> sends one table to several results.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">split</span> <span class="op">&lt;-</span> <span class="va">gss</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">sex</span>, <span class="va">age</span>, <span class="va">childs</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, fill <span class="op">=</span> <span class="cn">TRUE</span>, cols <span class="op">=</span> <span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="reference/iso_labels.html">iso_labels</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/iso_branch.html">iso_branch</a></span><span class="op">(</span></span>
+<span>  <span class="va">split</span>,</span>
+<span>  <span class="fu"><a href="reference/iso_mutate.html">iso_mutate</a></span><span class="op">(</span><span class="va">split</span>, age_diff <span class="op">=</span> <span class="va">age</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">age</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/iso_summarize.html">iso_summarize</a></span><span class="op">(</span><span class="va">split</span>, age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">age</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mutate()"</span>, <span class="st">"summarize()"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-branch-1.png" alt="" width="65%"></p>
+<p><code><a href="reference/isotib_dim.html">isotib_dim()</a></code> makes an abstract table for schematic figures.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/isotib_dim.html">isotib_dim</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span>, fill <span class="op">=</span> <span class="cn">TRUE</span>, cols <span class="op">=</span> <span class="va">A</span>, gap <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="reference/iso_labels.html">iso_labels</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>

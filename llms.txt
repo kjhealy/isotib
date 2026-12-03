@@ -82,6 +82,27 @@ iso_compose(
 
 ![](reference/figures/README-summarize-1.png)
 
+[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+sends one table to several results.
+
+``` r
+
+split <- gss |>
+  select(sex, age, childs) |>
+  isotib() |>
+  iso_rows(by = sex, fill = TRUE, cols = sex) |>
+  iso_labels(rows = FALSE)
+
+iso_branch(
+  split,
+  iso_mutate(split, age_diff = age - mean(age, na.rm = TRUE)),
+  iso_summarize(split, age = mean(age, na.rm = TRUE)),
+  labels = c("mutate()", "summarize()")
+)
+```
+
+![](reference/figures/README-branch-1.png)
+
 [`isotib_dim()`](https://kjhealy.github.io/isotib/reference/isotib_dim.md)
 makes an abstract table for schematic figures.
 
@@ -140,7 +161,8 @@ Separate rows and columns by gaps and colour, paint cells, add labels.
 
 ## Show operations
 
-Derive the picture of a dplyr step and arrange steps side by side.
+Derive the picture of a dplyr step and arrange steps side by side,
+stacked, or branching.
 
 - [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
   [`iso_summarise()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
@@ -151,6 +173,8 @@ Derive the picture of a dplyr step and arrange steps side by side.
   : Show the columns an across() call works on
 - [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
   : Arrange isotibs side by side or stacked
+- [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+  : Branch from one isotib to several results
 
 ## Output
 

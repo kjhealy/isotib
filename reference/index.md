@@ -28,7 +28,8 @@ Separate rows and columns by gaps and colour, paint cells, add labels.
 
 ## Show operations
 
-Derive the picture of a dplyr step and arrange steps side by side.
+Derive the picture of a dplyr step and arrange steps side by side,
+stacked, or branching.
 
 - [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
   [`iso_summarise()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
@@ -39,6 +40,8 @@ Derive the picture of a dplyr step and arrange steps side by side.
   : Show the columns an across() call works on
 - [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
   : Arrange isotibs side by side or stacked
+- [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+  : Branch from one isotib to several results
 
 ## Output
 

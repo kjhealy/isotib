@@ -2,6 +2,12 @@
 
 ## isotib 0.3.0
 
+- New
+  [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+  places one input on the left and several results stacked on the right,
+  with an elbowed arrow to each, to show different operations applied to
+  the same table.
+
 - [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
   gains a `direction` argument for stacking panels vertically, and
   accepts compositions as panels, so that rows of steps can be stacked

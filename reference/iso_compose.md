@@ -4,7 +4,8 @@ Lays out several isotibs at a shared cube size, with optional arrows
 between them, to show the steps of an operation. Compositions can be
 nested: a composition can be a panel of another one, which makes it
 possible to stack rows of steps or to place alternatives next to each
-other.
+other. To send one input to several results, see
+[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md).
 
 ## Usage
 
