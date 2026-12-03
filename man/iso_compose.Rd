@@ -2,44 +2,63 @@
 % Please edit documentation in R/compose.R
 \name{iso_compose}
 \alias{iso_compose}
-\title{Arrange isotibs side by side}
+\title{Arrange isotibs side by side or stacked}
 \usage{
 iso_compose(
   ...,
   arrows = TRUE,
   labels = NULL,
   gap = 2,
-  align = c("center", "top", "bottom")
+  align = "center",
+  direction = c("horizontal", "vertical")
 )
 }
 \arguments{
-\item{...}{Isotibs, in order.}
+\item{...}{Isotibs or compositions, in order.}
 
-\item{arrows}{Draw an arrow between neighbouring isotibs?}
+\item{arrows}{Draw an arrow between neighbouring panels?}
 
 \item{labels}{Optional character vector of labels for the steps between
-isotibs, one fewer than the number of isotibs. Drawn above the arrows.}
+panels, one fewer than the number of panels. Drawn beside the arrows.}
 
-\item{gap}{Minimum space between neighbouring isotibs, in cube units. It
+\item{gap}{Minimum space between neighbouring panels, in cube units. It
 grows where a label needs more room.}
 
-\item{align}{Vertical alignment of the isotibs: \code{"center"}, \code{"top"}, or
-\code{"bottom"}.}
+\item{align}{Alignment of the panels across the direction of travel:
+\code{"center"}, or \code{"top"} or \code{"bottom"} for a horizontal composition, or
+\code{"left"} or \code{"right"} for a vertical one.}
+
+\item{direction}{\code{"horizontal"} places panels from left to right;
+\code{"vertical"} stacks them from top to bottom.}
 }
 \value{
 An \code{isotib_compose} object, which is drawn when printed and can be
-passed to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, and \code{\link[=iso_asp]{iso_asp()}}.
+passed to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and
+\code{iso_compose()} itself.
 }
 \description{
-Lays out several isotibs from left to right at a shared cube size, with
-optional arrows between them, to show the steps of an operation.
+Lays out several isotibs at a shared cube size, with optional arrows
+between them, to show the steps of an operation. Compositions can be
+nested: a composition can be a panel of another one, which makes it
+possible to stack rows of steps or to place alternatives next to each
+other.
 }
 \examples{
 before <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>
   isotib() |>
   iso_rows(by = cyl, fill = TRUE, cols = cyl) |>
   iso_labels(rows = FALSE)
-after <- iso_summarize(before, mpg = mean(mpg))
+summarized <- iso_summarize(before, mpg = mean(mpg))
+mutated <- iso_mutate(before, ratio = hp / mpg)
 
-iso_compose(before, after, labels = "summarize()")
+iso_compose(before, summarized, labels = "summarize()")
+
+# Stack two rows of steps at one cube size
+iso_compose(
+  iso_compose(before, mutated, labels = "mutate()"),
+  iso_compose(before, summarized, labels = "summarize()"),
+  direction = "vertical",
+  arrows = FALSE,
+  align = "left"
+)
 }

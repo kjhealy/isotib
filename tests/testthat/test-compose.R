@@ -36,3 +36,35 @@ test_that("alignment changes vertical placement", {
   expect_false(isTRUE(all.equal(top$polys$v, bottom$polys$v)))
   expect_equal(iso_asp(iso_compose(a)), iso_asp(a))
 })
+
+test_that("panels can be stacked vertically with downward arrows", {
+  x <- isotib_dim(2, 2)
+  one <- scene(x)
+  sc <- scene(iso_compose(x, x, labels = "then", direction = "vertical"))
+  expect_equal(nrow(sc$arrows), 1)
+  expect_equal(sc$arrows$u0, sc$arrows$u1)
+  expect_lt(sc$arrows$v1, sc$arrows$v0)
+  expect_gt(sc$texts$u, sc$arrows$u0)
+  expect_gte(diff(sc$bbox$v), 2 * diff(one$bbox$v) + 2 - 0.5)
+  expect_error(iso_compose(x, x, direction = "vertical", align = "top"))
+  expect_error(iso_compose(x, x, align = "left"))
+})
+
+test_that("compositions nest and keep their arrows and labels", {
+  x <- isotib_dim(2, 2)
+  row <- iso_compose(x, x, labels = "step")
+  sc <- scene(iso_compose(row, row, direction = "vertical", arrows = FALSE))
+  expect_equal(nrow(sc$arrows), 2)
+  expect_equal(sc$texts$label, c("step", "step"))
+  expect_length(sc$polys$fill, 4 * length(scene(x)$polys$fill))
+  # Left alignment lines up the rows even when their widths differ
+  wide <- iso_compose(isotib_dim(2, 6), x)
+  placed <- place_panels(list(scene(row), scene(wide)), 2, "left", FALSE)
+  expect_equal(placed[[1]]$bbox$u[1], placed[[2]]$bbox$u[1])
+  expect_equal(placed[[1]]$bbox$v[1] - placed[[2]]$bbox$v[2], 2)
+  with_null_device(expect_invisible(print(iso_compose(
+    row,
+    wide,
+    direction = "vertical"
+  ))))
+})

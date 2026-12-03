@@ -99,8 +99,9 @@ empty_texts <- function() {
 empty_arrows <- function() {
   data.frame(
     u0 = numeric(),
+    v0 = numeric(),
     u1 = numeric(),
-    v = numeric(),
+    v1 = numeric(),
     colour = character(),
     lwd = numeric()
   )
@@ -127,7 +128,7 @@ text_rows <- function(u, v, label, hjust, theme, angle = 0) {
 scene_bbox <- function(scene, pad = 0.1) {
   text <- text_corners(scene$texts)
   u <- c(scene$polys$u, text$u, scene$arrows$u0, scene$arrows$u1)
-  v <- c(scene$polys$v, text$v, scene$arrows$v)
+  v <- c(scene$polys$v, text$v, scene$arrows$v0, scene$arrows$v1)
   list(u = range(u) + c(-pad, pad), v = range(v) + c(-pad, pad))
 }
 
@@ -151,36 +152,21 @@ shift_scene <- function(scene, du = 0, dv = 0) {
   scene$texts$v <- scene$texts$v + dv
   scene$arrows$u0 <- scene$arrows$u0 + du
   scene$arrows$u1 <- scene$arrows$u1 + du
-  scene$arrows$v <- scene$arrows$v + dv
+  scene$arrows$v0 <- scene$arrows$v0 + dv
+  scene$arrows$v1 <- scene$arrows$v1 + dv
   scene$bbox$u <- scene$bbox$u + du
   scene$bbox$v <- scene$bbox$v + dv
   scene
 }
 
-# Width of strings in ems, measured on a null PDF device so that it does not
-# depend on, or disturb, the current device.
+# Width of strings in ems. Measured with systemfonts, which resolves font
+# families the same way the ragg, svglite, and Cairo devices do, so that
+# installed fonts are measured as themselves and not as a substitute.
 text_em_width <- function(labels, family = "") {
   if (length(labels) == 0) {
     return(numeric())
   }
-  tryCatch(
-    measure_em_width(labels, family),
-    error = function(cnd) nchar(labels) * 0.6
-  )
-}
-
-measure_em_width <- function(labels, family) {
-  previous <- grDevices::dev.cur()
-  grDevices::pdf(NULL)
-  on.exit(
-    {
-      grDevices::dev.off()
-      if (previous > 1) grDevices::dev.set(previous)
-    },
-    add = TRUE
-  )
-  grid::pushViewport(
-    grid::viewport(gp = grid::gpar(fontsize = 72, fontfamily = family))
-  )
-  grid::convertWidth(grid::stringWidth(labels), "inches", valueOnly = TRUE)
+  size <- 72
+  systemfonts::string_width(labels, family = family, size = size, res = 72) /
+    size
 }

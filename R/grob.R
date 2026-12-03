@@ -120,8 +120,8 @@ arrow_grob <- function(arrows, to_x, to_y, scale) {
   grid::segmentsGrob(
     x0 = to_x(arrows$u0),
     x1 = to_x(arrows$u1),
-    y0 = to_y(arrows$v),
-    y1 = to_y(arrows$v),
+    y0 = to_y(arrows$v0),
+    y1 = to_y(arrows$v1),
     arrow = grid::arrow(
       angle = 25,
       length = grid::unit(0.3 * scale, "inches"),

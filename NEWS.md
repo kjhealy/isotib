@@ -1,5 +1,11 @@
 # isotib 0.3.0
 
+* `iso_compose()` gains a `direction` argument for stacking panels vertically, and accepts compositions as panels, so that rows of steps can be stacked or alternatives placed side by side at one cube size.
+
+* Label widths are now measured with systemfonts, so labels in any installed font are sized correctly and are no longer clipped at the edge of the figure.
+
+* `iso_save()` writes PDFs with the Cairo device where it is available, so that any installed font can be used.
+
 * isotib has been rewritten from scratch. The previous functions (`draw_column()`, `draw_row()`, `make_wall()`, `paint_x()`, `delete_x()`, and so on), together with the vendored isocubes, heightmap, and signed distance field code, have been removed.
 
 * New `isotib()` and `isotib_dim()` create a specification of an isometric picture from a data frame or from dimensions. Nothing is drawn until the object is printed. Grouped data frames become row groups automatically.

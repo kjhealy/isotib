@@ -26,3 +26,14 @@ test_that("iso_save() supports pdf and svg and rejects other formats", {
   expect_error(iso_save(x, "figure.bmp"), "must end in")
   expect_error(iso_save(x, pdf_file, width = -1), "positive number")
 })
+
+test_that("label width follows the font family", {
+  skip_if(
+    systemfonts::font_info("mono")$family ==
+      systemfonts::font_info("sans")$family
+  )
+  mono <- text_em_width(c("iiii", "mmmm"), family = "mono")
+  expect_equal(mono[1], mono[2])
+  sans <- text_em_width(c("iiii", "mmmm"), family = "sans")
+  expect_lt(sans[1], sans[2])
+})

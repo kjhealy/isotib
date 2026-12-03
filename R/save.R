@@ -5,7 +5,8 @@
 #'
 #' @param x An isotib, or a composition made with [iso_compose()].
 #' @param file Output file. The extension picks the format: `.png`, `.pdf`,
-#'   or `.svg`.
+#'   or `.svg`. PDFs are written with the Cairo device where it is available,
+#'   so that any installed font can be used.
 #' @param width Width in inches.
 #' @param height Height in inches. Defaults to `width * iso_asp(x)`.
 #' @param dpi Resolution for PNG output.
@@ -66,7 +67,7 @@ open_device <- function(file, width, height, dpi, bg, call = caller_env()) {
   switch(
     ext,
     png = open_png(file, width, height, dpi, bg),
-    pdf = grDevices::pdf(file, width = width, height = height, bg = bg),
+    pdf = open_pdf(file, width, height, bg),
     svg = grDevices::svg(file, width = width, height = height, bg = bg),
     cli::cli_abort(
       c(
@@ -83,5 +84,15 @@ open_png <- function(file, width, height, dpi, bg) {
     ragg::agg_png(file, width, height, units = "in", res = dpi, background = bg)
   } else {
     grDevices::png(file, width, height, units = "in", res = dpi, bg = bg)
+  }
+}
+
+# The Cairo PDF device can use any installed font; the standard one is
+# limited to the fonts built in to PDF
+open_pdf <- function(file, width, height, bg) {
+  if (capabilities("cairo")) {
+    grDevices::cairo_pdf(file, width = width, height = height, bg = bg)
+  } else {
+    grDevices::pdf(file, width = width, height = height, bg = bg)
   }
 }

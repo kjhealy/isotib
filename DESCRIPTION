@@ -25,6 +25,7 @@ Imports:
     grDevices,
     grid,
     rlang,
+    systemfonts,
     tibble,
     tidyselect,
     tools,
