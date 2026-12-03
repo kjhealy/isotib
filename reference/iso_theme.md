@@ -16,7 +16,8 @@ iso_theme(
   depth = NULL,
   label_size = NULL,
   label_colour = NULL,
-  label_family = NULL
+  label_family = NULL,
+  col_label_style = NULL
 )
 ```
 
@@ -68,6 +69,12 @@ iso_theme(
 - label_family:
 
   Font family of label text.
+
+- col_label_style:
+
+  How column labels are placed. `"slanted"` labels run out from the back
+  edge of each column's top face along the depth axis. `"flat"` labels
+  are horizontal and end at that edge.
 
 ## Value
 

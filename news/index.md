@@ -27,7 +27,8 @@
   and
   [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
   paint cells, add row and column labels that follow the layout, and
-  control appearance.
+  control appearance. Column labels are slanted along the depth axis by
+  default; `iso_theme(col_label_style = "flat")` makes them horizontal.
 
 - New
   [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md),
