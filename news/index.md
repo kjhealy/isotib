@@ -18,8 +18,10 @@
   edge of the figure.
 
 - [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
-  writes PDFs with the Cairo device where it is available, so that any
-  installed font can be used.
+  writes PDFs with the Cairo device where it works, so that any
+  installed font can be used. Where Cairo can’t be loaded, as on macOS
+  without XQuartz, PDFs fall back to the standard device and SVGs to
+  svglite.
 
 - isotib has been rewritten from scratch. The previous functions
   (`draw_column()`, `draw_row()`, `make_wall()`, `paint_x()`,
