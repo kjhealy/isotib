@@ -88,6 +88,7 @@ empty_texts <- function() {
     v = numeric(),
     label = character(),
     hjust = numeric(),
+    angle = numeric(),
     size = numeric(),
     colour = character(),
     family = character(),
@@ -105,7 +106,7 @@ empty_arrows <- function() {
   )
 }
 
-text_rows <- function(u, v, label, hjust, theme) {
+text_rows <- function(u, v, label, hjust, theme, angle = 0) {
   if (length(label) == 0) {
     return(empty_texts())
   }
@@ -115,6 +116,7 @@ text_rows <- function(u, v, label, hjust, theme) {
     v = v,
     label = label,
     hjust = hjust,
+    angle = angle,
     size = size,
     colour = theme$label_colour,
     family = theme$label_family,
@@ -123,16 +125,22 @@ text_rows <- function(u, v, label, hjust, theme) {
 }
 
 scene_bbox <- function(scene, pad = 0.1) {
-  t <- scene$texts
-  u <- c(
-    scene$polys$u,
-    t$u - t$hjust * t$width,
-    t$u + (1 - t$hjust) * t$width,
-    scene$arrows$u0,
-    scene$arrows$u1
-  )
-  v <- c(scene$polys$v, t$v - t$size / 2, t$v + t$size / 2, scene$arrows$v)
+  text <- text_corners(scene$texts)
+  u <- c(scene$polys$u, text$u, scene$arrows$u0, scene$arrows$u1)
+  v <- c(scene$polys$v, text$v, scene$arrows$v)
   list(u = range(u) + c(-pad, pad), v = range(v) + c(-pad, pad))
+}
+
+# Corners of the rectangle each label occupies, allowing for rotation
+text_corners <- function(texts) {
+  theta <- texts$angle * pi / 180
+  along <- cbind(-texts$hjust, 1 - texts$hjust, 1 - texts$hjust, -texts$hjust) *
+    texts$width
+  across <- outer(texts$size / 2, c(-1, -1, 1, 1))
+  list(
+    u = as.vector(texts$u + along * cos(theta) - across * sin(theta)),
+    v = as.vector(texts$v + along * sin(theta) + across * cos(theta))
+  )
 }
 
 # Move a scene on the page

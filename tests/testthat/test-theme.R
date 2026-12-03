@@ -16,6 +16,10 @@ test_that("iso_theme() validates input", {
   expect_error(iso_theme(cars_tib(), outline = "notacolour"), "valid colours")
   expect_error(iso_theme(cars_tib(), depth = 0), "positive number")
   expect_error(iso_theme(cars_tib(), shade = 1), "length 2")
+  expect_error(
+    iso_theme(cars_tib(), col_label_style = "upside-down"),
+    "col_label_style"
+  )
 })
 
 test_that("resolve_palette() returns n colours", {

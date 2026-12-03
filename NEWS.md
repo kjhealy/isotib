@@ -6,7 +6,7 @@
 
 * New `iso_rows()` and `iso_cols()` split rows and columns into groups and separate them by gaps, by colour, or both. Columns can be grouped with tidyselect or by type.
 
-* New `iso_highlight()`, `iso_labels()`, and `iso_theme()` paint cells, add row and column labels that follow the layout, and control appearance.
+* New `iso_highlight()`, `iso_labels()`, and `iso_theme()` paint cells, add row and column labels that follow the layout, and control appearance. Column labels are slanted along the depth axis by default; `iso_theme(col_label_style = "flat")` makes them horizontal.
 
 * New `iso_summarize()`, `iso_mutate()`, and `iso_across()` derive the picture of a dplyr step from the picture of its input, and `iso_compose()` arranges the steps side by side with arrows.
 

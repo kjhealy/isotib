@@ -14,7 +14,8 @@ iso_theme(
   depth = NULL,
   label_size = NULL,
   label_colour = NULL,
-  label_family = NULL
+  label_family = NULL,
+  col_label_style = NULL
 )
 }
 \arguments{
@@ -41,6 +42,10 @@ lighten.}
 \item{label_colour}{Colour of label text.}
 
 \item{label_family}{Font family of label text.}
+
+\item{col_label_style}{How column labels are placed. \code{"slanted"} labels
+run out from the back edge of each column's top face along the depth
+axis. \code{"flat"} labels are horizontal and end at that edge.}
 }
 \value{
 An isotib.

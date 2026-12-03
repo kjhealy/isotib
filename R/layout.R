@@ -44,15 +44,21 @@ row_label_texts <- function(labels, row_y, theme, pad = 0.25) {
   text_rows(at$u - pad, at$v, labels, hjust = 1, theme)
 }
 
-# Column labels end at the back corner of each column's top face, so they
-# climb in a staircase along the top of the wall
+# Column labels sit at the middle of the back edge of each column's top face.
+# Slanted labels run out from the edge along the depth axis; flat labels are
+# horizontal and end at the edge.
 col_label_texts <- function(labels, col_x, top_y, theme, pad = 0.12) {
-  at <- iso_project(col_x, top_y + 1, theme$depth)
+  at <- iso_project(col_x + 0.5, top_y + 1, theme$depth)
+  if (theme$col_label_style == "flat") {
+    v <- at$v + 0.1 + theme$label_size / 2
+    return(text_rows(at$u - pad, v, labels, hjust = 1, theme))
+  }
   text_rows(
-    at$u - pad,
-    at$v + 0.1 + theme$label_size / 2,
+    at$u - pad * cos(pi / 6),
+    at$v + pad / 2,
     labels,
     hjust = 1,
-    theme
+    theme,
+    angle = -30
   )
 }

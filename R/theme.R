@@ -17,6 +17,9 @@
 #' @param label_size Height of label text, as a fraction of a cube side.
 #' @param label_colour Colour of label text.
 #' @param label_family Font family of label text.
+#' @param col_label_style How column labels are placed. `"slanted"` labels
+#'   run out from the back edge of each column's top face along the depth
+#'   axis. `"flat"` labels are horizontal and end at that edge.
 #'
 #' @return An isotib.
 #' @export
@@ -35,7 +38,8 @@ iso_theme <- function(
   depth = NULL,
   label_size = NULL,
   label_colour = NULL,
-  label_family = NULL
+  label_family = NULL,
+  col_label_style = NULL
 ) {
   check_isotib(x)
   if (!is.null(fill)) {
@@ -51,6 +55,13 @@ iso_theme <- function(
   check_positive(outline_width)
   check_positive(depth)
   check_positive(label_size)
+  if (!is.null(col_label_style)) {
+    col_label_style <- rlang::arg_match0(
+      col_label_style,
+      c("slanted", "flat"),
+      arg_nm = "col_label_style"
+    )
+  }
 
   new <- list(
     fill = fill,
@@ -61,7 +72,8 @@ iso_theme <- function(
     depth = depth,
     label_size = label_size,
     label_colour = label_colour,
-    label_family = label_family
+    label_family = label_family,
+    col_label_style = col_label_style
   )
   x$theme <- utils::modifyList(x$theme, new[!vapply(new, is.null, logical(1))])
   x
@@ -77,7 +89,8 @@ default_theme <- function() {
     depth = 1,
     label_size = 0.42,
     label_colour = "#22262B",
-    label_family = ""
+    label_family = "",
+    col_label_style = "slanted"
   )
 }
 

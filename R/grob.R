@@ -104,6 +104,7 @@ text_grob <- function(texts, to_x, to_y, scale) {
     y = to_y(texts$v),
     hjust = texts$hjust,
     vjust = 0.5,
+    rot = texts$angle,
     gp = grid::gpar(
       fontsize = texts$size * scale * 72,
       col = texts$colour,
