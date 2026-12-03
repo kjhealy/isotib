@@ -1,0 +1,57 @@
+# Package index
+
+## Create
+
+Make an isotib from data or from dimensions.
+
+- [`isotib()`](https://kjhealy.github.io/isotib/reference/isotib.md) :
+  Create an isotib from a data frame
+- [`isotib_dim()`](https://kjhealy.github.io/isotib/reference/isotib_dim.md)
+  : Create an abstract isotib from dimensions
+- [`is_isotib()`](https://kjhealy.github.io/isotib/reference/is_isotib.md)
+  : Test whether an object is an isotib
+
+## Group and style
+
+Separate rows and columns by gaps and colour, paint cells, add labels.
+
+- [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
+  : Group, separate, and colour rows
+- [`iso_cols()`](https://kjhealy.github.io/isotib/reference/iso_cols.md)
+  : Group, separate, and colour columns
+- [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md)
+  : Highlight cells
+- [`iso_labels()`](https://kjhealy.github.io/isotib/reference/iso_labels.md)
+  : Add row and column labels
+- [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
+  : Set the appearance of an isotib
+
+## Show operations
+
+Derive the picture of a dplyr step and arrange steps side by side.
+
+- [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
+  [`iso_summarise()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
+  : Show the result of a summarize step
+- [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md)
+  : Show the result of a mutate step
+- [`iso_across()`](https://kjhealy.github.io/isotib/reference/iso_across.md)
+  : Show the columns an across() call works on
+- [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
+  : Arrange isotibs side by side
+
+## Output
+
+Draw, save, and size figures.
+
+- [`print(`*`<isotib>`*`)`](https://kjhealy.github.io/isotib/reference/print.isotib.md)
+  [`plot(`*`<isotib>`*`)`](https://kjhealy.github.io/isotib/reference/print.isotib.md)
+  [`print(`*`<isotib_compose>`*`)`](https://kjhealy.github.io/isotib/reference/print.isotib.md)
+  [`plot(`*`<isotib_compose>`*`)`](https://kjhealy.github.io/isotib/reference/print.isotib.md)
+  : Draw an isotib
+- [`isotib_grob()`](https://kjhealy.github.io/isotib/reference/isotib_grob.md)
+  : Turn an isotib into a grob
+- [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
+  : Save an isotib to a file
+- [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md) :
+  Aspect ratio of an isotib

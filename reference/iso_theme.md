@@ -1,0 +1,82 @@
+# Set the appearance of an isotib
+
+Arguments left as `NULL` keep their current value. Sizes are relative to
+the side of a cube, so a figure looks the same at any output size.
+
+## Usage
+
+``` r
+iso_theme(
+  x,
+  fill = NULL,
+  highlight = NULL,
+  outline = NULL,
+  outline_width = NULL,
+  shade = NULL,
+  depth = NULL,
+  label_size = NULL,
+  label_colour = NULL,
+  label_family = NULL
+)
+```
+
+## Arguments
+
+- x:
+
+  An isotib.
+
+- fill:
+
+  Base colour of cubes. Changing it recolours only the cubes that still
+  have the previous base colour.
+
+- highlight:
+
+  Default colour for
+  [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md),
+  [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md),
+  [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md),
+  and
+  [`iso_across()`](https://kjhealy.github.io/isotib/reference/iso_across.md).
+
+- outline:
+
+  Colour of cube outlines.
+
+- outline_width:
+
+  Width of cube outlines, as a fraction of a cube side.
+
+- shade:
+
+  Numeric vector of length two: how much to darken the top and the side
+  face of each cube relative to its front face. Negative values lighten.
+
+- depth:
+
+  Thickness of the cubes, in cube units.
+
+- label_size:
+
+  Height of label text, as a fraction of a cube side.
+
+- label_colour:
+
+  Colour of label text.
+
+- label_family:
+
+  Font family of label text.
+
+## Value
+
+An isotib.
+
+## Examples
+
+``` r
+isotib_dim(4, 5) |>
+  iso_labels() |>
+  iso_theme(fill = "lightblue", depth = 0.5, label_colour = "navy")
+```

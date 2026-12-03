@@ -1,0 +1,48 @@
+# Changelog
+
+## isotib 0.3.0
+
+- isotib has been rewritten from scratch. The previous functions
+  (`draw_column()`, `draw_row()`, `make_wall()`, `paint_x()`,
+  `delete_x()`, and so on), together with the vendored isocubes,
+  heightmap, and signed distance field code, have been removed.
+
+- New [`isotib()`](https://kjhealy.github.io/isotib/reference/isotib.md)
+  and
+  [`isotib_dim()`](https://kjhealy.github.io/isotib/reference/isotib_dim.md)
+  create a specification of an isometric picture from a data frame or
+  from dimensions. Nothing is drawn until the object is printed. Grouped
+  data frames become row groups automatically.
+
+- New
+  [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
+  and
+  [`iso_cols()`](https://kjhealy.github.io/isotib/reference/iso_cols.md)
+  split rows and columns into groups and separate them by gaps, by
+  colour, or both. Columns can be grouped with tidyselect or by type.
+
+- New
+  [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md),
+  [`iso_labels()`](https://kjhealy.github.io/isotib/reference/iso_labels.md),
+  and
+  [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
+  paint cells, add row and column labels that follow the layout, and
+  control appearance.
+
+- New
+  [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md),
+  [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md),
+  and
+  [`iso_across()`](https://kjhealy.github.io/isotib/reference/iso_across.md)
+  derive the picture of a dplyr step from the picture of its input, and
+  [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md)
+  arranges the steps side by side with arrows.
+
+- New
+  [`isotib_grob()`](https://kjhealy.github.io/isotib/reference/isotib_grob.md),
+  [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md),
+  and
+  [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md)
+  handle output. Figures scale to fit their device and are saved without
+  surplus whitespace. In knitr and Quarto documents, figure height is
+  set automatically.

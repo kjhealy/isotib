@@ -1,0 +1,50 @@
+# Save an isotib to a file
+
+The height of the image is derived from its width and the aspect ratio
+of the figure, so the result has no surplus whitespace and needs no
+cropping.
+
+## Usage
+
+``` r
+iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
+```
+
+## Arguments
+
+- x:
+
+  An isotib, or a composition made with
+  [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md).
+
+- file:
+
+  Output file. The extension picks the format: `.png`, `.pdf`, or
+  `.svg`.
+
+- width:
+
+  Width in inches.
+
+- height:
+
+  Height in inches. Defaults to `width * iso_asp(x)`.
+
+- dpi:
+
+  Resolution for PNG output.
+
+- bg:
+
+  Background colour.
+
+## Value
+
+`file`, invisibly.
+
+## Examples
+
+``` r
+file <- tempfile(fileext = ".png")
+iso_save(isotib_dim(3, 4), file, width = 3)
+```
