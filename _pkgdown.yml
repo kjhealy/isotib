@@ -2,46 +2,31 @@ url: https://kjhealy.github.io/isotib
 template:
   bootstrap: 5
 reference:
-- title: Our functions
-  desc: The ones what we wrote
+- title: Create
+  desc: Make an isotib from data or from dimensions.
   contents:
-  - delete_x
-  - delete_y
-  - draw_column
-  - draw_row
-  - drawcubes
-  - make_brick
-  - make_textvec
-  - make_wall
-  - my_plot_crop
-  - paint_x
-  - paint_y
-  - paint_xy
-  - coords_heightmap
-  - draw_z
-  - get_labels
-  - sdf_box
-  - sdf_cyl
-  - sdf_interpolate
-  - sdf_intersect
-  - sdf_intersect_smooth
-  - sdf_onion
-  - sdf_plane
-  - sdf_render
-  - sdf_repeat_infinite
-  - sdf_rotatez
-  - sdf_round
-  - sdf_scale
-  - sdf_sphere
-  - sdf_subtract
-  - sdf_subtract_smooth
-  - sdf_torus
-  - sdf_translate
-  - sdf_union
-  - sdf_union_smooth
-
-- title: isocube functions
-  desc: Doin the actual work
+  - isotib
+  - isotib_dim
+  - is_isotib
+- title: Group and style
+  desc: Separate rows and columns by gaps and colour, paint cells, add labels.
   contents:
-  - isocubesGrob
-
+  - iso_rows
+  - iso_cols
+  - iso_highlight
+  - iso_labels
+  - iso_theme
+- title: Show operations
+  desc: Derive the picture of a dplyr step and arrange steps side by side.
+  contents:
+  - iso_summarize
+  - iso_mutate
+  - iso_across
+  - iso_compose
+- title: Output
+  desc: Draw, save, and size figures.
+  contents:
+  - print.isotib
+  - isotib_grob
+  - iso_save
+  - iso_asp

@@ -1,0 +1,28 @@
+test_that("iso_asp() is height over width of the scene", {
+  x <- isotib_dim(3, 4)
+  bbox <- scene(x)$bbox
+  expect_equal(iso_asp(x), diff(bbox$v) / diff(bbox$u))
+  expect_gt(iso_asp(isotib_dim(8, 2)), iso_asp(isotib_dim(2, 8)))
+})
+
+test_that("iso_save() writes files sized to the figure", {
+  skip_if_not_installed("ragg")
+  x <- isotib_dim(3, 4)
+  file <- withr::local_tempfile(fileext = ".png")
+  before <- grDevices::dev.cur()
+  expect_equal(iso_save(x, file, width = 2, dpi = 100), file)
+  expect_equal(grDevices::dev.cur(), before)
+  expect_true(file.exists(file))
+  dims <- dim(png::readPNG(file))
+  expect_equal(dims[2], 200)
+  expect_equal(dims[1], 200 * iso_asp(x), tolerance = 0.01)
+})
+
+test_that("iso_save() supports pdf and svg and rejects other formats", {
+  x <- isotib_dim(2, 2)
+  pdf_file <- withr::local_tempfile(fileext = ".pdf")
+  iso_save(x, pdf_file, width = 2)
+  expect_gt(file.size(pdf_file), 0)
+  expect_error(iso_save(x, "figure.bmp"), "must end in")
+  expect_error(iso_save(x, pdf_file, width = -1), "positive number")
+})

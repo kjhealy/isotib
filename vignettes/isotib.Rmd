@@ -1,0 +1,122 @@
+---
+title: "Drawing tibbles and what happens to them"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Drawing tibbles and what happens to them}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 5,
+  dpi = 110,
+  eval = requireNamespace("socviz", quietly = TRUE)
+)
+```
+
+```{r setup, message = FALSE}
+library(isotib)
+library(dplyr)
+```
+
+An isotib is a description of a picture: a table whose cells are cubes, with rows and columns that can be grouped. Functions that start with `iso_` take an isotib and return a modified one, so a figure is built up with the pipe.
+
+## From data to a picture
+
+The pictures work best for a handful of rows and columns, so start from a subset of the data.
+
+```{r}
+set.seed(4)
+gss <- socviz::gss_sm |>
+  select(year, age, sex, degree, childs) |>
+  slice_sample(n = 9)
+
+gss |>
+  isotib() |>
+  iso_labels()
+```
+
+## Separating rows
+
+Rows are separated into groups with `iso_rows()`, or by passing a grouped data frame to `isotib()`. Groups are shown by a gap, by colour, or both. Rows are rearranged so that the members of a group sit together.
+
+```{r, out.width = "45%", fig.show = "hold"}
+x <- isotib(gss) |>
+  iso_labels(rows = FALSE)
+
+x |> iso_rows(by = sex)
+x |> iso_rows(by = sex, gap = 0, fill = TRUE, cols = sex)
+```
+
+## Separating columns
+
+`iso_cols()` takes one tidyselect expression per group, or groups columns by their type. Columns stay where they are; gaps open wherever neighbouring columns are in different groups.
+
+```{r, out.width = "45%", fig.show = "hold"}
+x |> iso_cols(by = "type", fill = TRUE)
+x |> iso_cols(c(year, age), gap = 0, fill = "lightblue")
+```
+
+## Split, apply, combine
+
+`iso_summarize()` and `iso_mutate()` apply the dplyr verb to the data behind the isotib, by its row groups, and return an isotib of the result. Group colours carry through, and new or changed columns are highlighted.
+
+```{r, fig.width = 8}
+split <- isotib(gss) |>
+  iso_rows(by = sex, fill = TRUE, cols = sex) |>
+  iso_labels(rows = FALSE)
+
+iso_compose(
+  split,
+  iso_summarize(split, age = mean(age, na.rm = TRUE), n = n()),
+  labels = "summarize()"
+)
+```
+
+```{r, fig.width = 8}
+iso_compose(
+  split,
+  iso_mutate(split, age_diff = age - mean(age, na.rm = TRUE)),
+  labels = "mutate()"
+)
+```
+
+## Working across columns
+
+`iso_across()` highlights the columns that an `across()` call or a `map_*()` over columns works on.
+
+```{r, fig.width = 8}
+iso_compose(
+  x,
+  iso_across(x, where(is.numeric)),
+  iso_mutate(x, across(where(is.numeric), \(v) v / max(v, na.rm = TRUE))),
+  labels = c("across(where(is.numeric))", "mutate()")
+)
+```
+
+## Schematic tables
+
+`isotib_dim()` makes a table from dimensions alone. `iso_highlight()` paints any block of cells.
+
+```{r}
+isotib_dim(8, 6) |>
+  iso_rows(groups = c(3, 3, 2)) |>
+  iso_cols(A, B:D, E:F) |>
+  iso_highlight(rows = 4:6, cols = B:D) |>
+  iso_labels()
+```
+
+## Appearance and output
+
+`iso_theme()` sets colours, outline, cube depth, and label text. Sizes are relative to a cube, so a figure looks the same at any size.
+
+```{r, out.width = "45%"}
+x |>
+  iso_rows(by = sex, gap = 0.75) |>
+  iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
+```
+
+`iso_save()` writes PNG, PDF, or SVG. Only the width is needed; the height follows from the figure's aspect ratio, available from `iso_asp()`.

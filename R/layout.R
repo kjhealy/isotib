@@ -1,0 +1,58 @@
+# Turn a specification into a scene in cube units
+scene <- function(x, ...) {
+  UseMethod("scene")
+}
+
+#' @export
+scene.isotib <- function(x, ...) {
+  theme <- x$theme
+  col_x <- positions(x$cols$group, x$opts$col_gap)
+  row_down <- positions(x$rows$group, x$opts$row_gap)
+  row_y <- max(row_down) - row_down
+
+  polys <- cube_polygons(
+    x = rep(col_x, each = length(row_y)),
+    y = rep(row_y, times = length(col_x)),
+    fill = as.vector(x$fill),
+    depth = theme$depth,
+    shade = theme$shade
+  )
+  polys$col <- theme$outline
+  polys$lwd <- theme$outline_width
+
+  texts <- rbind(
+    if (x$opts$row_labels) row_label_texts(x$rows$label, row_y, theme),
+    if (x$opts$col_labels) {
+      col_label_texts(x$cols$label, col_x, max(row_y), theme)
+    }
+  )
+  new_scene(polys, texts %||% empty_texts())
+}
+
+# Positions of consecutive unit cubes, with `gap` wherever the group changes
+positions <- function(group, gap) {
+  n <- length(group)
+  if (n == 1) {
+    return(0)
+  }
+  c(0, cumsum(1 + gap * (group[-1] != group[-n])))
+}
+
+# Row labels sit to the left of the side face of the first column
+row_label_texts <- function(labels, row_y, theme, pad = 0.25) {
+  at <- iso_project(0, row_y + 0.5, theme$depth)
+  text_rows(at$u - pad, at$v, labels, hjust = 1, theme)
+}
+
+# Column labels end at the back corner of each column's top face, so they
+# climb in a staircase along the top of the wall
+col_label_texts <- function(labels, col_x, top_y, theme, pad = 0.12) {
+  at <- iso_project(col_x, top_y + 1, theme$depth)
+  text_rows(
+    at$u - pad,
+    at$v + 0.1 + theme$label_size / 2,
+    labels,
+    hjust = 1,
+    theme
+  )
+}

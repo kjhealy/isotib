@@ -9,7 +9,8 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.path = "man/figures/README-",
-  out.width = "100%"
+  fig.width = 5,
+  dpi = 200
 )
 ```
 
@@ -19,86 +20,77 @@ knitr::opts_chunk$set(
 [![R-CMD-check](https://github.com/kjhealy/isotib/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kjhealy/isotib/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
+isotib draws isometric pictures of tibbles in which every cell is a cube. Rows and columns can be split into groups and told apart by gaps, by colour, or both, which makes it possible to draw what split-apply-combine operations do to a table.
 
 ## Installation
 
 You can install the development version of isotib from [GitHub](https://github.com/) with:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("kjhealy/isotib")
+# install.packages("pak")
+pak::pak("kjhealy/isotib")
 ```
 
-## Example
+## A tibble as cubes
 
-```{r example}
+`isotib()` takes a data frame, usually a small piece of a larger one. Nothing is drawn until the object is printed.
+
+```{r basic, message = FALSE, out.width = "45%"}
 library(isotib)
+library(dplyr)
 
+set.seed(4)
+gss <- socviz::gss_sm |>
+  select(year, age, sex, degree, childs) |>
+  slice_sample(n = 9)
 
-x_labs_basic <- rev(LETTERS[1:10])
-y_labs_basic <- rev(c(1:10))
-
-x_labs_cut <- rev(c("A", "B", "C", "D", "", "E", "F", "", "G", "H", "I", "J"))
-y_labs_cut <- rev(c("1", "2", "3", "", "4", "5", "6", "7", "", "8", "9", "10"))
-
-png(filename = (file <- here::here("man", "figures", "isotib1.png")), 1600, 1600, res = 300)
-grid::grid.newpage()
-draw_column(xpos = 2:10, fill = c(rep("lightblue", 3),
-                                  rep("maroon", 2),
-                                  rep("lightgreen", 4)),
-            darkenby = 0.1)
-draw_column(xpos = 1, fill = c(rep("orange", 3), rep("yellow", 4),
-                               rep("gold", 3)), darkenby = 0.1)
-
-make_textvec(height = 1:10, width = 1, label = y_labs_basic) |>
-  draw_text(darkenby = 0.1, orient = "col",
-          ysize = 1/20) |>
-  grid::grid.draw()
-make_textvec(width=1:10, height = 10, label = x_labs_basic) |>
-  draw_text(darkenby = 0.1, orient = "row",
-          ysize = 1/20) |>
-  grid::grid.draw()
-crop::dev.off.crop(file = file)
-
-
-x_labs_cut <- rev(c("A", "B", "C", "D", "", "", "E", "F", "", "", "G", "H", "I", "J"))
-y_labs_cut <- rev(c("1", "2", "3", "", "", "4", "5", "6", "7", "", "", "8", "9", "10"))
-
-
-png(filename = (file <- here::here("man", "figures", "isotib2.png")), 1600, 1600, res = 300)
-scalef <- 26
-grid::grid.newpage()
-draw_column(xpos = 2:length(x_labs_cut),
-            ncubes = length(y_labs_cut),
-            fill = c(rep("lightblue", 5),
-                                  rep("maroon", 4),
-                                  rep("lightgreen", 4)),
-            darkenby = 0.1,
-           delete_x = c(5,6,9,10),
-           delete_y = c(4,5,10,11),
-            ysize = 1/scalef)
-draw_column(xpos = 1, ncubes = length(y_labs_cut), 
-            fill = c(rep("orange", 5), rep("yellow", 4),
-                               rep("gold", 5)), darkenby = 0.1,
-            delete_x = c(5,6,9,10),
-            delete_y = c(4,5,10,11),
-            ysize = 1/scalef)
-
-make_textvec(height = 1:length(y_labs_cut), width = 1, label = y_labs_cut) |>
-  draw_text(darkenby = 0.1, orient = "col",
-          ysize = 1/scalef) |>
-  grid::grid.draw()
-
-make_textvec(width=1:length(x_labs_cut), height = 14, label = x_labs_cut) |>
-  draw_text(darkenby = 0.1, orient = "row",
-          ysize = 1/scalef) |>
-  grid::grid.draw()
-crop::dev.off.crop(file = file)
-
+gss |>
+  isotib() |>
+  iso_labels()
 ```
 
-![](man/figures/isotib1.png)
+## Groups of rows and columns
 
-![](man/figures/isotib2.png)
+A grouped data frame becomes an isotib with row groups. `iso_rows()` and `iso_cols()` control the grouping and how the groups are separated.
 
+```{r groups, out.width = "60%"}
+grouped <- gss |>
+  group_by(sex) |>
+  isotib() |>
+  iso_cols(where(is.numeric), where(is.factor), fill = TRUE) |>
+  iso_rows(fill = TRUE, cols = sex) |>
+  iso_labels()
 
+grouped
+```
+
+## Operations
+
+`iso_summarize()` and `iso_mutate()` run the dplyr verb on the data behind an isotib and return the picture of the result. `iso_compose()` puts the steps side by side.
+
+```{r summarize, fig.width = 8, out.width = "90%"}
+iso_compose(
+  grouped,
+  iso_summarize(grouped, age = mean(age, na.rm = TRUE), n = n()),
+  labels = "summarize()"
+)
+```
+
+`isotib_dim()` makes an abstract table for schematic figures.
+
+```{r schematic, fig.width = 9, out.width = "100%"}
+tab <- isotib_dim(8, 5) |>
+  iso_rows(groups = c(3, 3, 2), fill = TRUE, cols = A, gap = 0) |>
+  iso_labels(rows = FALSE)
+
+iso_compose(
+  tab,
+  iso_across(tab, B:D),
+  iso_mutate(tab, F = 1),
+  labels = c("across(B:D)", "mutate()")
+)
+```
+
+## Output
+
+`iso_save()` derives the image height from its width, so saved figures need no cropping. In knitr and Quarto documents the same thing happens automatically. `isotib_grob()` returns a grid grob for use in other layouts.

@@ -1,0 +1,145 @@
+#' Turn an isotib into a grob
+#'
+#' The grob scales itself to fill the viewport it is drawn in while keeping
+#' its aspect ratio, so cubes, outlines, and labels stay in proportion at any
+#' size. Use [iso_asp()] to get that aspect ratio.
+#'
+#' @param x An isotib, or a composition made with [iso_compose()].
+#'
+#' @return A grid grob.
+#' @export
+#'
+#' @examples
+#' g <- isotib_grob(isotib_dim(3, 4))
+#' grid::grid.newpage()
+#' grid::grid.draw(g)
+isotib_grob <- function(x) {
+  check_drawable(x)
+  grid::gTree(scene = scene(x), cl = "isotib_grob")
+}
+
+#' Draw an isotib
+#'
+#' Printing or plotting an isotib draws it on a new page of the current
+#' graphics device.
+#'
+#' @param x An isotib, or a composition made with [iso_compose()].
+#' @param ... Ignored.
+#'
+#' @return `x`, invisibly.
+#' @export
+#'
+#' @examples
+#' x <- isotib_dim(3, 4)
+#' print(x)
+print.isotib <- function(x, ...) {
+  grid::grid.newpage()
+  grid::grid.draw(isotib_grob(x))
+  invisible(x)
+}
+
+#' @rdname print.isotib
+#' @export
+plot.isotib <- print.isotib
+
+#' @rdname print.isotib
+#' @export
+print.isotib_compose <- print.isotib
+
+#' @rdname print.isotib
+#' @export
+plot.isotib_compose <- print.isotib
+
+#' @exportS3Method grid::makeContent
+makeContent.isotib_grob <- function(x) {
+  scene <- x$scene
+  bbox <- scene$bbox
+  width <- grid::convertWidth(grid::unit(1, "npc"), "inches", valueOnly = TRUE)
+  height <- grid::convertHeight(
+    grid::unit(1, "npc"),
+    "inches",
+    valueOnly = TRUE
+  )
+
+  # Inches per cube unit, and the mapping from cube units to the page
+  scale <- min(width / diff(bbox$u), height / diff(bbox$v))
+  to_x <- function(u) {
+    grid::unit(width / 2 + (u - mean(bbox$u)) * scale, "inches")
+  }
+  to_y <- function(v) {
+    grid::unit(height / 2 + (v - mean(bbox$v)) * scale, "inches")
+  }
+
+  grid::setChildren(
+    x,
+    grid::gList(
+      polygon_grob(scene$polys, to_x, to_y, scale),
+      text_grob(scene$texts, to_x, to_y, scale),
+      arrow_grob(scene$arrows, to_x, to_y, scale)
+    )
+  )
+}
+
+polygon_grob <- function(polys, to_x, to_y, scale) {
+  grid::polygonGrob(
+    x = to_x(polys$u),
+    y = to_y(polys$v),
+    id.lengths = rep(4, length(polys$u) / 4),
+    gp = grid::gpar(
+      fill = polys$fill,
+      col = polys$col,
+      lwd = polys$lwd * scale * 96,
+      linejoin = "round"
+    )
+  )
+}
+
+text_grob <- function(texts, to_x, to_y, scale) {
+  if (nrow(texts) == 0) {
+    return(grid::nullGrob())
+  }
+  grid::textGrob(
+    label = texts$label,
+    x = to_x(texts$u),
+    y = to_y(texts$v),
+    hjust = texts$hjust,
+    vjust = 0.5,
+    gp = grid::gpar(
+      fontsize = texts$size * scale * 72,
+      col = texts$colour,
+      fontfamily = texts$family
+    )
+  )
+}
+
+arrow_grob <- function(arrows, to_x, to_y, scale) {
+  if (nrow(arrows) == 0) {
+    return(grid::nullGrob())
+  }
+  grid::segmentsGrob(
+    x0 = to_x(arrows$u0),
+    x1 = to_x(arrows$u1),
+    y0 = to_y(arrows$v),
+    y1 = to_y(arrows$v),
+    arrow = grid::arrow(
+      angle = 25,
+      length = grid::unit(0.3 * scale, "inches"),
+      type = "closed"
+    ),
+    gp = grid::gpar(
+      col = arrows$colour,
+      fill = arrows$colour,
+      lwd = arrows$lwd * scale * 96,
+      linejoin = "mitre"
+    )
+  )
+}
+
+check_drawable <- function(x, arg = rlang::caller_arg(x), call = caller_env()) {
+  if (!inherits(x, c("isotib", "isotib_compose"))) {
+    cli::cli_abort(
+      "{.arg {arg}} must be an {.cls isotib} or an {.cls isotib_compose}, not {.obj_type_friendly {x}}.",
+      call = call
+    )
+  }
+}

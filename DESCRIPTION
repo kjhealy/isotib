@@ -1,15 +1,42 @@
 Package: isotib
 Type: Package
-Title: Draw Isocube Versions of Tibbles
-Version: 0.2.0
-Author: Kieran Healy
-Maintainer: Kieran Healy <kieran.healy@duke.edu>
-Description: Draw isometric representations of tibbles
+Title: Draw Isometric Cube Pictures of Tibbles
+Version: 0.3.0
+Authors@R: c(
+    person("Kieran", "Healy", , "kieran.healy@duke.edu", role = c("aut", "cre", "cph")),
+    person("Mike", "Cheng", role = "cph",
+      comment = "Author of the isocubes package, whose rendering approach the internal renderer adapts")
+  )
+Description: Composable functions to draw isometric pictures of tibbles, where
+    each cell is a cube. Rows and columns can be separated into groups by
+    gaps and by colour, so that split-apply-combine operations such as
+    grouping, summarizing, mutating, and working across columns can be shown
+    visually.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
-RoxygenNote: 7.3.2
+Roxygen: list(markdown = TRUE)
 URL: https://kjhealy.github.io/isotib, https://github.com/kjhealy/isotib
 BugReports: https://github.com/kjhealy/isotib/issues
+Depends:
+    R (>= 4.1.0)
 Imports:
-    grid
+    cli,
+    dplyr,
+    grDevices,
+    grid,
+    rlang,
+    tibble,
+    tidyselect,
+    tools,
+    vctrs
+Suggests:
+    knitr (>= 1.37),
+    png,
+    ragg,
+    rmarkdown,
+    socviz,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
