@@ -1,5 +1,17 @@
 # isotib 0.3.0
 
+* New `iso_colour()` (and `iso_color()`) paints rows by their value in one column without grouping or reordering them. A colour vector named by value keeps colours the same from one table to the next.
+
+* `iso_highlight()` gains `where`, a function applied to each selected column, so that single cells such as missing values can be painted across several columns at once.
+
+* `iso_labels()` gains `types` to show each column's type after its name, as in `year <int>`. `rows` can now name a column, whose values become the row labels; a bare column name also removes that column from the picture.
+
+* `iso_summarize()` now follows `dplyr::summarise()` in dropping only the last grouping variable by default, so a chain of summaries peels off one grouping variable at a time. The new `.groups` argument changes this, and `.gap` now sets the gap between the groups that remain. Grouping columns keep the colours they had in the input, from `iso_rows()`, `iso_colour()`, or `iso_highlight()` alike.
+
+* New `iso_theme_set()` sets a default theme for every isotib created afterwards in the session.
+
+* `iso_save()` accepts several files, to write one figure in several formats.
+
 * New `iso_branch()` places one input on the left and several results stacked on the right, with an elbowed arrow to each, to show different operations applied to the same table.
 
 * `iso_compose()` gains a `direction` argument for stacking panels vertically, and accepts compositions as panels, so that rows of steps can be stacked or alternatives placed side by side at one cube size.

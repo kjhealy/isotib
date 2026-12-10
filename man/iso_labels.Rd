@@ -4,14 +4,22 @@
 \alias{iso_labels}
 \title{Add row and column labels}
 \usage{
-iso_labels(x, rows = TRUE, cols = TRUE)
+iso_labels(x, rows = TRUE, cols = TRUE, types = NULL)
 }
 \arguments{
 \item{x}{An isotib.}
 
-\item{rows, cols}{\code{TRUE} to show the default labels (row numbers and column
-names), \code{FALSE} to hide them, or a character vector of labels to use
-instead.}
+\item{rows}{\code{TRUE} to show the default labels (row numbers), \code{FALSE} to
+hide them, a vector with one label per row, or a column of the
+underlying data.}
+
+\item{cols}{\code{TRUE} to show the default labels (column names), \code{FALSE} to
+hide them, or a vector with one label per column.}
+
+\item{types}{If \code{TRUE}, each column label is followed by the column's type
+in the style tibble prints it, as in \verb{year <int>}. Types are looked up
+when the figure is drawn, so a column created by \code{\link[=iso_mutate]{iso_mutate()}} or
+\code{\link[=iso_summarize]{iso_summarize()}} shows its own type. \code{NULL} leaves the current setting.}
 }
 \value{
 An isotib.
@@ -20,10 +28,21 @@ An isotib.
 Labels are positioned from the layout, so they follow the cubes when gaps
 are added. Label size, colour, and font are set with \code{\link[=iso_theme]{iso_theme()}}.
 }
+\details{
+\code{rows} is evaluated in the underlying data, so it can name a column whose
+values become the row labels. A bare column name, such as \code{rows = id},
+also removes that column from the picture: the column is there to identify
+rows, not to be drawn. To label rows from a column and keep drawing it,
+use an expression such as \code{rows = as.character(id)}.
+}
 \examples{
 x <- isotib(head(mtcars[, 1:4]))
 
 x |> iso_labels()
 x |> iso_labels(rows = FALSE)
 x |> iso_labels(rows = letters[1:6], cols = c("A", "B", "C", "D"))
+x |> iso_labels(types = TRUE)
+
+df <- data.frame(id = c(3, 8, 4), x = 1:3, y = c("a", "b", "c"))
+isotib(df) |> iso_labels(rows = id)
 }

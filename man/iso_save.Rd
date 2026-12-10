@@ -9,7 +9,8 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 \arguments{
 \item{x}{An isotib, or a composition made with \code{\link[=iso_compose]{iso_compose()}}.}
 
-\item{file}{Output file. The extension picks the format: \code{.png}, \code{.pdf},
+\item{file}{Output file, or a vector of files to write the same figure
+to several formats. The extension picks the format: \code{.png}, \code{.pdf},
 or \code{.svg}. PDFs are written with the Cairo device where it works,
 so that any installed font can be used, and with the standard PDF
 device otherwise.}
@@ -32,4 +33,7 @@ the figure, so the result has no surplus whitespace and needs no cropping.
 \examples{
 file <- tempfile(fileext = ".png")
 iso_save(isotib_dim(3, 4), file, width = 3)
+
+files <- tempfile(fileext = c(".png", ".pdf"))
+iso_save(isotib_dim(3, 4), files, width = 3)
 }

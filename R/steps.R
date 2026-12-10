@@ -2,13 +2,22 @@
 #'
 #' Runs [dplyr::summarise()] on the data behind an isotib, by its row groups,
 #' and returns an isotib of the result: one row per group, with the grouping
-#' columns followed by the new summary columns. Group colours set with
-#' [iso_rows()] carry over to the grouping columns, and the summary columns
-#' are highlighted.
+#' columns followed by the new summary columns. The grouping columns keep the
+#' colours they had in each group's first row, and the summary columns are
+#' highlighted.
+#'
+#' As in dplyr, the result is by default still grouped by all but the last
+#' grouping variable, so a chain of summarize steps peels off one grouping
+#' variable at a time. The groups that remain are separated by the same gap
+#' as the input's.
 #'
 #' @param x An isotib.
 #' @param ... Name-value pairs passed on to [dplyr::summarise()].
-#' @param .gap Gap between the rows of the result, in cube units.
+#' @param .groups Grouping of the result: `"drop_last"` (the default) drops
+#'   the last grouping variable, `"drop"` drops them all, and `"keep"` keeps
+#'   them all, which puts every row of the result in a group of its own.
+#' @param .gap Gap between the groups of the result, in cube units. Defaults
+#'   to the gap between row groups in `x`.
 #' @param .fill Colour for the summary columns. Defaults to the highlight
 #'   colour set in [iso_theme()].
 #'
@@ -21,27 +30,47 @@
 #'   iso_rows(by = cyl, fill = TRUE, cols = cyl)
 #'
 #' iso_summarize(x, mpg = mean(mpg), n = dplyr::n())
-iso_summarize <- function(x, ..., .gap = 0, .fill = NULL) {
+#'
+#' # Each summarize step drops the last grouping variable
+#' y <- mtcars[, c("cyl", "am", "gear")] |>
+#'   isotib() |>
+#'   iso_rows(by = c(cyl, am, gear), gap = 0.5) |>
+#'   iso_colour(by = cyl)
+#'
+#' y |>
+#'   iso_summarize(n = dplyr::n()) |>
+#'   iso_summarize(n = sum(n))
+iso_summarize <- function(x, ..., .groups = NULL, .gap = NULL, .fill = NULL) {
   check_isotib(x)
   check_colours(.fill)
+  .groups <- rlang::arg_match0(
+    .groups %||% "drop_last",
+    c("drop_last", "drop", "keep"),
+    arg_nm = ".groups"
+  )
   grouped <- dplyr::group_by(x$data, dplyr::across(dplyr::all_of(x$by)))
-  result <- dplyr::summarise(grouped, ..., .groups = "drop")
+  result <- dplyr::summarise(grouped, ..., .groups = .groups)
+  by <- dplyr::group_vars(result)
+  result <- dplyr::ungroup(result)
 
   out <- inherit_style(isotib(result), x)
-  out$rows$group <- seq_len(nrow(result))
-  out$opts$row_gap <- check_gap(.gap)
+  if (length(by) > 0) {
+    out <- set_row_groups(out, group_ids(result, by), by)
+  }
+  if (!is.null(.gap)) {
+    out$opts$row_gap <- check_gap(.gap)
+  }
 
   keys <- names(result) %in% x$by
-  if (!is.null(x$row_palette) && length(x$row_palette) == nrow(result)) {
-    out$fill[, keys] <- x$row_palette
-    out$row_palette <- x$row_palette
+  if (any(keys)) {
+    key_names <- names(result)[keys]
+    first <- vctrs::vec_match(result[key_names], x$data[key_names])
+    out$fill[, keys] <- x$fill[first, match(key_names, x$cols$name)]
   }
   out$fill[, !keys] <- .fill %||% x$theme$highlight
   out
 }
 
-#' @rdname iso_summarize
-#' @export
 iso_summarise <- iso_summarize
 
 #' Show the result of a mutate step
@@ -81,7 +110,6 @@ iso_mutate <- function(x, ..., .fill = NULL) {
   out <- inherit_style(new_isotib(result), x)
   out$by <- intersect(x$by, names(result))
   out$rows <- x$rows
-  out$row_palette <- x$row_palette
   out$fill[, kept] <- x$fill[, from[kept]]
   out$cols$group[kept] <- x$cols$group[from[kept]]
   out$cols$label[kept] <- x$cols$label[from[kept]]

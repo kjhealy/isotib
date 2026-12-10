@@ -51,6 +51,19 @@ x |> iso_rows(by = sex)
 x |> iso_rows(by = sex, gap = 0, fill = TRUE, cols = sex)
 ```
 
+## Colouring rows without moving them
+
+`iso_colour()` paints each row by its value in one column, and leaves the rows where they are. It shows group membership before the groups are separated, and keeps rows recognisable through steps that filter or reorder them. A colour vector named by value gives each value the same colour in every table.
+
+```{r, out.width = "45%", fig.show = "hold"}
+sex_fill <- c(Male = "#FFFFBF", Female = "#FFBFFF")
+
+x |> iso_colour(by = sex, fill = sex_fill, cols = sex)
+x |>
+  iso_rows(by = sex, gap = 0.5) |>
+  iso_colour(by = sex, fill = sex_fill)
+```
+
 ## Separating columns
 
 `iso_cols()` takes one tidyselect expression per group, or groups columns by their type. Columns stay where they are; gaps open wherever neighbouring columns are in different groups.
@@ -81,6 +94,23 @@ iso_compose(
   split,
   iso_mutate(split, age_diff = age - mean(age, na.rm = TRUE)),
   labels = "mutate()"
+)
+```
+
+Like `dplyr::summarise()`, `iso_summarize()` drops the last grouping variable by default, so a chain of summaries peels the groups off one at a time. The groups that are left keep their gaps. `.groups` changes this as it does in dplyr.
+
+```{r, fig.width = 8}
+counted <- gss |>
+  count(sex, degree) |>
+  isotib() |>
+  iso_rows(by = c(sex, degree), gap = 0.5) |>
+  iso_colour(by = sex, fill = sex_fill) |>
+  iso_labels(rows = FALSE)
+
+iso_compose(
+  counted,
+  iso_summarize(counted, n = sum(n)),
+  labels = "summarize()"
 )
 ```
 
@@ -144,6 +174,20 @@ isotib_dim(8, 6) |>
   iso_labels()
 ```
 
+## Picking out cells
+
+`iso_highlight()` paints a block of rows and columns. With `where`, it paints only the cells in that block whose values pass a test, such as the missing ones.
+
+```{r, out.width = "45%"}
+gss |>
+  mutate(id = row_number(), childs = if_else(age > 50, NA, childs)) |>
+  isotib() |>
+  iso_highlight(where = is.na, fill = "#F2A0A0") |>
+  iso_labels(rows = id, types = TRUE)
+```
+
+`types = TRUE` adds each column's type to its label. A column named in `rows` supplies the row labels and is left out of the picture.
+
 ## Appearance and output
 
 `iso_theme()` sets colours, outline, cube depth, and label text. Sizes are relative to a cube, so a figure looks the same at any size.
@@ -161,4 +205,10 @@ x |>
   iso_theme(col_label_style = "flat")
 ```
 
-`iso_save()` writes PNG, PDF, or SVG. Only the width is needed; the height follows from the figure's aspect ratio, available from `iso_asp()`.
+`iso_theme_set()` gives every isotib created afterwards the same starting theme, so a set of figures can share one look without calling `iso_theme()` on each.
+
+```{r, eval = FALSE}
+iso_theme_set(fill = "#EBEBEB", highlight = "#7FCAFF", depth = 0.4)
+```
+
+`iso_save()` writes PNG, PDF, or SVG, to one file or to several at once. Only the width is needed; the height follows from the figure's aspect ratio, available from `iso_asp()`.

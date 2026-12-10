@@ -63,7 +63,6 @@ fill_row_groups <- function(x, fill, cols, call = caller_env()) {
   ids <- match(x$rows$group, unique(x$rows$group))
   palette <- resolve_palette(fill, max(ids), row_palette, call = call)
   x$fill[, cols] <- palette[ids]
-  x$row_palette <- palette
   x
 }
 

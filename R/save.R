@@ -4,7 +4,8 @@
 #' the figure, so the result has no surplus whitespace and needs no cropping.
 #'
 #' @param x An isotib, or a composition made with [iso_compose()].
-#' @param file Output file. The extension picks the format: `.png`, `.pdf`,
+#' @param file Output file, or a vector of files to write the same figure
+#'   to several formats. The extension picks the format: `.png`, `.pdf`,
 #'   or `.svg`. PDFs are written with the Cairo device where it works,
 #'   so that any installed font can be used, and with the standard PDF
 #'   device otherwise.
@@ -19,6 +20,9 @@
 #' @examples
 #' file <- tempfile(fileext = ".png")
 #' iso_save(isotib_dim(3, 4), file, width = 3)
+#'
+#' files <- tempfile(fileext = c(".png", ".pdf"))
+#' iso_save(isotib_dim(3, 4), files, width = 3)
 iso_save <- function(
   x,
   file,
@@ -30,18 +34,13 @@ iso_save <- function(
   check_drawable(x)
   check_positive(width)
   check_positive(height)
+  if (!is.character(file) || length(file) == 0 || anyNA(file)) {
+    cli::cli_abort("{.arg file} must be a character vector of file paths.")
+  }
   height <- height %||% (width * iso_asp(x))
-
-  previous <- grDevices::dev.cur()
-  open_device(file, width, height, dpi, bg)
-  on.exit(
-    {
-      grDevices::dev.off()
-      if (previous > 1) grDevices::dev.set(previous)
-    },
-    add = TRUE
-  )
-  grid::grid.draw(isotib_grob(x))
+  for (f in file) {
+    save_one(x, f, width, height, dpi, bg)
+  }
   invisible(file)
 }
 
@@ -61,6 +60,19 @@ iso_asp <- function(x) {
   check_drawable(x)
   bbox <- scene(x)$bbox
   diff(bbox$v) / diff(bbox$u)
+}
+
+save_one <- function(x, file, width, height, dpi, bg, call = caller_env()) {
+  previous <- grDevices::dev.cur()
+  open_device(file, width, height, dpi, bg, call = call)
+  on.exit(
+    {
+      grDevices::dev.off()
+      if (previous > 1) grDevices::dev.set(previous)
+    },
+    add = TRUE
+  )
+  grid::grid.draw(isotib_grob(x))
 }
 
 open_device <- function(file, width, height, dpi, bg, call = caller_env()) {

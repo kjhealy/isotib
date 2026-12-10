@@ -102,7 +102,6 @@ new_isotib <- function(data, theme = default_theme(), opts = default_opts()) {
         label = names(data)
       ),
       fill = matrix(theme$fill, nrow = n, ncol = p),
-      row_palette = NULL,
       opts = opts,
       theme = theme
     ),
@@ -115,7 +114,8 @@ default_opts <- function() {
     row_gap = 1.5,
     col_gap = 1.5,
     row_labels = FALSE,
-    col_labels = FALSE
+    col_labels = FALSE,
+    col_types = FALSE
   )
 }
 
@@ -132,7 +132,22 @@ set_row_groups <- function(x, ids, by = character()) {
   x$rows$group <- as.integer(ids[ord])
   x$fill <- x$fill[ord, , drop = FALSE]
   x$by <- by
-  x$row_palette <- NULL
+  x
+}
+
+# Remove a column from the data and the picture
+drop_col <- function(x, name, call = caller_env()) {
+  j <- match(name, names(x$data))
+  if (ncol(x$data) == 1) {
+    cli::cli_abort(
+      "Can't remove {.field {name}}, the only column, from the picture.",
+      call = call
+    )
+  }
+  x$data <- x$data[-j]
+  x$cols <- x$cols[-j, , drop = FALSE]
+  x$fill <- x$fill[, -j, drop = FALSE]
+  x$by <- setdiff(x$by, name)
   x
 }
 

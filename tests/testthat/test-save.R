@@ -65,3 +65,11 @@ test_that("opens_device() reports whether a device was opened", {
   grDevices::dev.off()
   expect_true(opened)
 })
+
+test_that("iso_save() writes one figure to several files", {
+  x <- isotib_dim(2, 2)
+  files <- withr::local_tempfile(fileext = c(".png", ".pdf"))
+  expect_equal(iso_save(x, files, width = 1, dpi = 50), files)
+  expect_true(all(file.exists(files)))
+  expect_error(iso_save(x, character()), "character vector")
+})

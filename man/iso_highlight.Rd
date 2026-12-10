@@ -4,7 +4,7 @@
 \alias{iso_highlight}
 \title{Highlight cells}
 \usage{
-iso_highlight(x, rows = NULL, cols = NULL, fill = NULL)
+iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 }
 \arguments{
 \item{x}{An isotib.}
@@ -17,13 +17,19 @@ vector, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
 
 \item{fill}{A single colour, or one colour per selected row. Defaults to
 the highlight colour set in \code{\link[=iso_theme]{iso_theme()}}.}
+
+\item{where}{Optional. A function, or a formula as in \code{\link[rlang:as_function]{rlang::as_function()}},
+applied to each selected column. It must return a logical vector with
+one value per row; cells where it returns \code{TRUE} are painted.}
 }
 \value{
 An isotib.
 }
 \description{
 Paints the cells at the intersection of \code{rows} and \code{cols}. Leaving either
-one out selects all rows or all columns.
+one out selects all rows or all columns. With \code{where}, only the cells in
+that intersection whose values pass a test are painted, which picks out
+single cells, such as missing values, across several columns at once.
 }
 \examples{
 x <- isotib(head(mtcars[, 1:5], 8))
@@ -31,4 +37,8 @@ x <- isotib(head(mtcars[, 1:5], 8))
 x |> iso_highlight(cols = c(mpg, hp))
 x |> iso_highlight(rows = 2:3, fill = "steelblue")
 x |> iso_highlight(rows = cyl == 6, cols = cyl)
+x |> iso_highlight(cols = c(mpg, disp), where = ~ .x > 20)
+
+df <- data.frame(a = c(1, NA, 3), b = c(NA, "y", "z"))
+isotib(df) |> iso_highlight(where = is.na, fill = "firebrick")
 }

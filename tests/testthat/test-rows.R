@@ -28,7 +28,6 @@ test_that("iso_rows() fills groups, optionally in selected columns", {
   )
   expect_equal(x$fill[, 1], rep(c("red", "green", "blue"), c(3, 3, 2)))
   expect_true(all(x$fill[, -1] == x$theme$fill))
-  expect_equal(x$row_palette, c("red", "green", "blue"))
 
   y <- iso_rows(cars_tib(), by = cyl, fill = TRUE)
   expect_length(unique(as.vector(y$fill)), 3)

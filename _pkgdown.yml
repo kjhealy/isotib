@@ -13,9 +13,11 @@ reference:
   contents:
   - iso_rows
   - iso_cols
+  - iso_colour
   - iso_highlight
   - iso_labels
   - iso_theme
+  - iso_theme_set
 - title: Show operations
   desc: Derive the picture of a dplyr step and arrange steps side by side, stacked, or branching.
   contents:

@@ -2,19 +2,21 @@
 % Please edit documentation in R/steps.R
 \name{iso_summarize}
 \alias{iso_summarize}
-\alias{iso_summarise}
 \title{Show the result of a summarize step}
 \usage{
-iso_summarize(x, ..., .gap = 0, .fill = NULL)
-
-iso_summarise(x, ..., .gap = 0, .fill = NULL)
+iso_summarize(x, ..., .groups = NULL, .gap = NULL, .fill = NULL)
 }
 \arguments{
 \item{x}{An isotib.}
 
 \item{...}{Name-value pairs passed on to \code{\link[dplyr:summarise]{dplyr::summarise()}}.}
 
-\item{.gap}{Gap between the rows of the result, in cube units.}
+\item{.groups}{Grouping of the result: \code{"drop_last"} (the default) drops
+the last grouping variable, \code{"drop"} drops them all, and \code{"keep"} keeps
+them all, which puts every row of the result in a group of its own.}
+
+\item{.gap}{Gap between the groups of the result, in cube units. Defaults
+to the gap between row groups in \code{x}.}
 
 \item{.fill}{Colour for the summary columns. Defaults to the highlight
 colour set in \code{\link[=iso_theme]{iso_theme()}}.}
@@ -25,9 +27,15 @@ An isotib.
 \description{
 Runs \code{\link[dplyr:summarise]{dplyr::summarise()}} on the data behind an isotib, by its row groups,
 and returns an isotib of the result: one row per group, with the grouping
-columns followed by the new summary columns. Group colours set with
-\code{\link[=iso_rows]{iso_rows()}} carry over to the grouping columns, and the summary columns
-are highlighted.
+columns followed by the new summary columns. The grouping columns keep the
+colours they had in each group's first row, and the summary columns are
+highlighted.
+}
+\details{
+As in dplyr, the result is by default still grouped by all but the last
+grouping variable, so a chain of summarize steps peels off one grouping
+variable at a time. The groups that remain are separated by the same gap
+as the input's.
 }
 \examples{
 x <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>
@@ -35,4 +43,14 @@ x <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>
   iso_rows(by = cyl, fill = TRUE, cols = cyl)
 
 iso_summarize(x, mpg = mean(mpg), n = dplyr::n())
+
+# Each summarize step drops the last grouping variable
+y <- mtcars[, c("cyl", "am", "gear")] |>
+  isotib() |>
+  iso_rows(by = c(cyl, am, gear), gap = 0.5) |>
+  iso_colour(by = cyl)
+
+y |>
+  iso_summarize(n = dplyr::n()) |>
+  iso_summarize(n = sum(n))
 }

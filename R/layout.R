@@ -23,7 +23,7 @@ scene.isotib <- function(x, ...) {
   texts <- rbind(
     if (x$opts$row_labels) row_label_texts(x$rows$label, row_y, theme),
     if (x$opts$col_labels) {
-      col_label_texts(x$cols$label, col_x, max(row_y), theme)
+      col_label_texts(col_label_strings(x), col_x, max(row_y), theme)
     }
   )
   new_scene(polys, texts %||% empty_texts())

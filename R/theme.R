@@ -42,28 +42,7 @@ iso_theme <- function(
   col_label_style = NULL
 ) {
   check_isotib(x)
-  if (!is.null(fill)) {
-    check_colours(fill)
-    x$fill[x$fill == x$theme$fill] <- fill
-  }
-  check_colours(highlight)
-  check_colours(outline)
-  check_colours(label_colour)
-  if (!is.null(shade) && !(is.numeric(shade) && length(shade) == 2)) {
-    cli::cli_abort("{.arg shade} must be a numeric vector of length 2.")
-  }
-  check_positive(outline_width)
-  check_positive(depth)
-  check_positive(label_size)
-  if (!is.null(col_label_style)) {
-    col_label_style <- rlang::arg_match0(
-      col_label_style,
-      c("slanted", "flat"),
-      arg_nm = "col_label_style"
-    )
-  }
-
-  new <- list(
+  new <- compact(list(
     fill = fill,
     highlight = highlight,
     outline = outline,
@@ -74,12 +53,57 @@ iso_theme <- function(
     label_colour = label_colour,
     label_family = label_family,
     col_label_style = col_label_style
-  )
-  x$theme <- utils::modifyList(x$theme, new[!vapply(new, is.null, logical(1))])
+  ))
+  new <- check_theme(new)
+  if (!is.null(new$fill)) {
+    x$fill[x$fill == x$theme$fill] <- new$fill
+  }
+  x$theme <- utils::modifyList(x$theme, new)
   x
 }
 
+#' Set default appearance for new isotibs
+#'
+#' Sets theme values that every isotib created afterwards in the session
+#' starts with, so that a set of figures can share one look without calling
+#' [iso_theme()] on each. Values not given take the package defaults.
+#' [iso_theme()] still overrides them for a single isotib.
+#'
+#' Each call replaces the previous defaults; it does not add to them. Call
+#' it with no arguments to go back to the package defaults.
+#'
+#' @param ... Named theme values, as in [iso_theme()].
+#'
+#' @return The previous defaults, invisibly, as a list that can be spliced
+#'   back in with `iso_theme_set(!!!old)`.
+#' @export
+#'
+#' @examples
+#' old <- iso_theme_set(fill = "lightyellow", depth = 0.4)
+#' isotib_dim(3, 4)
+#' iso_theme_set(!!!old)
+iso_theme_set <- function(...) {
+  new <- rlang::list2(...)
+  unknown <- setdiff(rlang::names2(new), names(base_theme()))
+  if (length(unknown) > 0) {
+    cli::cli_abort(
+      c(
+        "All arguments must be named theme settings.",
+        "x" = "Unknown or unnamed: {.val {unknown}}."
+      )
+    )
+  }
+  new <- check_theme(compact(new))
+  old <- getOption("isotib.theme", list())
+  options(isotib.theme = new)
+  invisible(old)
+}
+
 default_theme <- function() {
+  utils::modifyList(base_theme(), getOption("isotib.theme", list()))
+}
+
+base_theme <- function() {
   list(
     fill = "#D9DCE1",
     highlight = "#F28E2B",
@@ -92,6 +116,40 @@ default_theme <- function() {
     label_family = "",
     col_label_style = "slanted"
   )
+}
+
+# Check a named list of theme values, returning it unchanged
+check_theme <- function(theme, call = caller_env()) {
+  check_colours(theme$fill, arg = "fill", call = call)
+  check_colours(theme$highlight, arg = "highlight", call = call)
+  check_colours(theme$outline, arg = "outline", call = call)
+  check_colours(theme$label_colour, arg = "label_colour", call = call)
+  shade <- theme$shade
+  if (!is.null(shade) && !(is.numeric(shade) && length(shade) == 2)) {
+    cli::cli_abort(
+      "{.arg shade} must be a numeric vector of length 2.",
+      call = call
+    )
+  }
+  check_positive(theme$outline_width, arg = "outline_width", call = call)
+  check_positive(theme$depth, arg = "depth", call = call)
+  check_positive(theme$label_size, arg = "label_size", call = call)
+  if (!is.null(theme$label_family) && !rlang::is_string(theme$label_family)) {
+    cli::cli_abort("{.arg label_family} must be a single string.", call = call)
+  }
+  if (!is.null(theme$col_label_style)) {
+    theme$col_label_style <- rlang::arg_match0(
+      theme$col_label_style,
+      c("slanted", "flat"),
+      arg_nm = "col_label_style",
+      error_call = call
+    )
+  }
+  theme
+}
+
+compact <- function(x) {
+  x[!vapply(x, is.null, logical(1))]
 }
 
 # The two default palettes interleave their hues, so that row groups and
