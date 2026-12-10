@@ -2,6 +2,11 @@
 
 ## isotib 0.4.0
 
+- Labels are now measured again on the device that draws them, at the
+  size they are drawn, and the figure is refitted to those widths. The
+  Cairo PDF device sets small text wider than its font metrics suggest,
+  which clipped labels at the edge of some PDFs.
+
 - New
   [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
   applies any data frame function to an isotib and follows each row
