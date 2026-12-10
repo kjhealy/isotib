@@ -9,9 +9,9 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 \arguments{
 \item{x}{An isotib.}
 
-\item{rows}{Rows to paint. Either row positions in the displayed order, or
-an expression evaluated in the underlying data that returns a logical
-vector, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
+\item{rows}{Rows to paint. Give row positions in the displayed order, or an
+expression that returns a logical vector. The expression uses the
+underlying data, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
 
 \item{cols}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> Columns to paint.}
 
@@ -19,17 +19,19 @@ vector, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
 the highlight colour set in \code{\link[=iso_theme]{iso_theme()}}.}
 
 \item{where}{Optional. A function, or a formula as in \code{\link[rlang:as_function]{rlang::as_function()}},
-applied to each selected column. It must return a logical vector with
-one value per row; cells where it returns \code{TRUE} are painted.}
+that applies to each selected column. It must return a logical vector with
+one value per row. \code{iso_highlight()} paints the cells where it returns
+\code{TRUE}.}
 }
 \value{
 An isotib.
 }
 \description{
-Paints the cells at the intersection of \code{rows} and \code{cols}. Leaving either
-one out selects all rows or all columns. With \code{where}, only the cells in
-that intersection whose values pass a test are painted, which picks out
-single cells, such as missing values, across several columns at once.
+Paints the cells at the intersection of \code{rows} and \code{cols}. If you leave out
+either one, the selection includes all rows or all columns. With \code{where},
+\code{iso_highlight()} paints only the cells in that intersection whose values
+pass a test. Use this to pick out single cells, such as missing values,
+across several columns at once.
 }
 \examples{
 x <- isotib(head(mtcars[, 1:5], 8))

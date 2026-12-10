@@ -1,12 +1,12 @@
 #' Group, separate, and colour columns
 #'
-#' Splits the columns of an isotib into groups and controls how the groups
-#' are told apart: by a gap between them, by colour, or both. Columns are
-#' never reordered; a gap appears wherever two neighbouring columns belong to
+#' Splits the columns of an isotib into groups and controls how the groups look
+#' different: by a gap between them, by colour, or both. `iso_cols()` never
+#' reorders columns. A gap appears wherever two neighbouring columns belong to
 #' different groups.
 #'
-#' With no selections and no `by`, the existing column groups are kept, so
-#' that `gap` and `fill` can be adjusted on their own.
+#' With no selections and no `by`, `iso_cols()` keeps the existing column
+#' groups, and changes only `gap` and `fill`.
 #'
 #' @param x An isotib.
 #' @param ... <[`tidy-select`][dplyr::dplyr_tidy_select]> One selection per

@@ -1,10 +1,9 @@
 #' Arrange isotibs side by side or stacked
 #'
-#' Lays out several isotibs at a shared cube size, with optional arrows
-#' between them, to show the steps of an operation. Compositions can be
-#' nested: a composition can be a panel of another one, which makes it
-#' possible to stack rows of steps or to place alternatives next to each
-#' other. To send one input to several results, see [iso_branch()].
+#' Lays out several isotibs at a shared cube size, with optional arrows between
+#' them, to show the steps of an operation. A composition can be a panel of
+#' another composition. Use this to stack rows of steps or to put alternatives
+#' next to each other. To send one input to several results, see [iso_branch()].
 #'
 #' @param ... Isotibs or compositions, in order.
 #' @param arrows Draw an arrow between neighbouring panels?
@@ -12,15 +11,14 @@
 #'   panels, one fewer than the number of panels. Drawn beside the arrows.
 #' @param gap Minimum space between neighbouring panels, in cube units. It
 #'   grows where a label needs more room.
-#' @param align Alignment of the panels across the direction of travel:
-#'   `"center"`, or `"top"` or `"bottom"` for a horizontal composition, or
-#'   `"left"` or `"right"` for a vertical one.
-#' @param direction `"horizontal"` places panels from left to right;
+#' @param align Alignment of the panels across the direction of travel.
+#'   `"center"` works for all compositions. Use `"top"` or `"bottom"` for a
+#'   horizontal composition, and `"left"` or `"right"` for a vertical one.
+#' @param direction `"horizontal"` places panels from left to right.
 #'   `"vertical"` stacks them from top to bottom.
 #'
-#' @return An `isotib_compose` object, which is drawn when printed and can be
-#'   passed to [isotib_grob()], [iso_save()], [iso_asp()], and
-#'   `iso_compose()` itself.
+#' @return An `isotib_compose` object. Printing the object draws it. It can also
+#'   go to [isotib_grob()], [iso_save()], [iso_asp()], and [iso_compose()].
 #' @export
 #'
 #' @examples

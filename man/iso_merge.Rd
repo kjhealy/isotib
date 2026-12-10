@@ -19,14 +19,13 @@ grows where the label needs more room.}
 \item{spacing}{Vertical space between inputs, in cube units.}
 }
 \value{
-An \code{isotib_compose} object, which is drawn when printed and can be
-passed to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and
-\code{\link[=iso_compose]{iso_compose()}}.
+An \code{isotib_compose} object. Printing the object draws it. It can also
+go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and \code{\link[=iso_compose]{iso_compose()}}.
 }
 \description{
-Stacks the inputs on the left and places the result on the right, with an
-arrow from each input that joins the others and leads on to the result.
-It is the counterpart of \code{\link[=iso_branch]{iso_branch()}}, for operations that take several
+Stacks the inputs on the left and places the result on the right. An arrow
+from each input joins the others and continues to the result. \code{iso_merge()}
+is the counterpart of \code{\link[=iso_branch]{iso_branch()}}. Use it for operations that take several
 tables and return one, such as \code{\link[=iso_join]{iso_join()}}, \code{\link[=iso_bind_rows]{iso_bind_rows()}}, and
 \code{\link[=iso_bind_cols]{iso_bind_cols()}}.
 }

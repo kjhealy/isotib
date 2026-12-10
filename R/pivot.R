@@ -1,23 +1,24 @@
 #' Show the result of pivoting longer or wider
 #'
-#' `iso_pivot_longer()` and `iso_pivot_wider()` reshape an isotib as
-#' [tidyr::pivot_longer()] and [tidyr::pivot_wider()] reshape a data frame,
-#' and every value keeps the colour of the cell it came from. A value can
-#' be followed from its place in the wide table to its place in the long
-#' one, and back.
+#' `iso_pivot_longer()` and `iso_pivot_wider()` reshape an isotib in the same
+#' way that [tidyr::pivot_longer()] and [tidyr::pivot_wider()] reshape a data
+#' frame. Every value keeps the colour of its source cell. Thus you can follow a
+#' value from its place in the wide table to its place in the long table, and
+#' back.
 #'
-#' In `iso_pivot_longer()`, the columns made from column names (`names_to`)
-#' are new and are highlighted. With `.names_fill = "source"`, each of their
-#' cells instead takes the colour of the value it labels, so a name and its
-#' value match.
+#' In `iso_pivot_longer()`, the columns made from column names (`names_to`) are
+#' new, and get the highlight colour. With `.names_fill = "source"`, each of
+#' their cells takes the colour of the value it labels, so a name and its value
+#' match.
 #'
-#' In `iso_pivot_wider()`, cells for combinations that don't occur in the
-#' data are filled with `NA`, or with `values_fill`, and painted with the
-#' `missing` colour set in [iso_theme()]. A cell whose value is computed by
-#' `values_fn` from several rows is highlighted. Identifying columns take
+#' In `iso_pivot_wider()`, some combinations of values do not occur in the data.
+#' The cells for those combinations get `NA`, or `values_fill`, and the
+#' `missing` colour set in [iso_theme()]. If `values_fn` computes a value from
+#' several rows, its cell gets the highlight colour. Identifying columns take
 #' the colours of the first row with each combination of their values.
 #'
-#' Row groups are kept where their columns survive the pivot.
+#' The result keeps the row groups of `x` if their columns are still present
+#' after the pivot.
 #'
 #' @param x An isotib.
 #' @param cols <[`tidy-select`][dplyr::dplyr_tidy_select]> Columns to pivot

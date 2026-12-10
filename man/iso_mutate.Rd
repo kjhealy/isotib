@@ -18,9 +18,9 @@ colour set in \code{\link[=iso_theme]{iso_theme()}}.}
 An isotib.
 }
 \description{
-Runs \code{\link[dplyr:mutate]{dplyr::mutate()}} on the data behind an isotib, by its row groups,
-and returns an isotib of the result. Columns that are new or whose values
-changed are highlighted; everything else keeps its appearance.
+Runs \code{\link[dplyr:mutate]{dplyr::mutate()}} on the data behind an isotib, by its row groups, and
+returns an isotib of the result. Columns that are new or whose values changed
+get the highlight colour. All other cells keep their appearance.
 }
 \examples{
 x <- isotib(head(mtcars[, c("cyl", "mpg", "hp")]))

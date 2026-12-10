@@ -1,12 +1,12 @@
 #' Create an isotib from a data frame
 #'
-#' An isotib is a specification for an isometric picture of a data frame in
-#' which every cell is a cube. Nothing is drawn until the object is printed,
-#' turned into a grob with [isotib_grob()], or saved with [iso_save()].
+#' An isotib is a specification for an isometric picture of a data frame, in
+#' which every cell is a cube. Nothing appears until you print the object, turn
+#' it into a grob with [isotib_grob()], or save it with [iso_save()].
 #'
-#' If `data` is a grouped data frame, its groups become row groups: rows are
-#' arranged so that each group is contiguous, and groups are separated by a
-#' gap. Use [iso_rows()] to change the gap or to colour the groups.
+#' If `data` is a grouped data frame, its groups become row groups. `isotib()`
+#' arranges the rows so that each group is contiguous, and puts a gap between
+#' groups. Use [iso_rows()] to change the gap or to colour the groups.
 #'
 #' @param data A data frame. Typically a small subset of a larger one, e.g.
 #'   the result of [dplyr::slice_sample()] and [dplyr::select()].
@@ -43,7 +43,8 @@ isotib <- function(data) {
 #' Create an abstract isotib from dimensions
 #'
 #' Makes an isotib that stands for a generic table with `n_rows` rows and
-#' `n_cols` columns, for schematic figures that are not tied to real data.
+#' `n_cols` columns. Use it for schematic figures that do not come from real
+#' data.
 #'
 #' @param n_rows,n_cols Number of rows and columns.
 #' @param col_names Optional character vector of column names. Defaults to

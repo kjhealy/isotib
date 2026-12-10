@@ -1,34 +1,36 @@
 #' Show the result of any step that keeps track of rows
 #'
-#' Applies a function that takes a data frame and returns one, such as
-#' [dplyr::filter()] or [dplyr::arrange()], to the data behind an isotib, and
-#' returns an isotib of the result in which every row keeps its appearance.
-#' Rows that survive the step keep their colours and labels wherever they end
-#' up, so a row can be followed through a sequence of steps. Columns keep
-#' their colours, groups, and labels; columns that are new or whose values
-#' changed are highlighted, as in [iso_mutate()].
+#' Applies a function to the data behind an isotib. The function must take a
+#' data frame and return a data frame, as [dplyr::filter()] and
+#' [dplyr::arrange()] do. The result is an isotib in which every row keeps its
+#' appearance. Rows that stay after the step keep their colours and labels in
+#' their new positions. Thus you can follow a row through a sequence of steps.
+#' Columns keep their colours, groups, and labels. Columns that are new or whose
+#' values changed get the highlight colour, as in [iso_mutate()].
 #'
-#' The function is given the data grouped by the isotib's row groups, so
-#' grouped verbs work by group, and grouping set or removed by the function
-#' (for example with [dplyr::group_by()] or [dplyr::ungroup()]) becomes the
-#' row grouping of the result.
+#' The function gets the data grouped by the row groups of the isotib, so
+#' grouped verbs work by group. If the function sets or removes grouping, for
+#' example with [dplyr::group_by()] or [dplyr::ungroup()], that grouping becomes
+#' the row grouping of the result.
 #'
-#' Rows are followed with a temporary column, `.isotib_row`, added to the data
-#' before the function is called and removed afterwards. A function that
-#' works on every column, such as `dplyr::distinct()` with no columns named,
-#' sees it too; name the columns to leave it out. If the function drops the
-#' column and changes the number of rows, as [dplyr::summarise()] does, rows
-#' can't be followed: the result is drawn afresh with a warning. Use
-#' [iso_summarize()] for summaries.
+#' To follow rows, `iso_step()` adds a temporary column, `.isotib_row`, to the
+#' data before it calls the function, and removes the column after. A function
+#' that works on every column, such as `dplyr::distinct()` with no columns
+#' named, also sees this column. Name the columns to leave it out. Some
+#' functions remove the column and change the number of rows, as
+#' [dplyr::summarise()] does. Then `iso_step()` cannot follow the rows. It draws
+#' the result with new styling and gives a warning. Use [iso_summarize()] for
+#' summaries.
 #'
 #' @param x An isotib.
 #' @param .f A function, or a formula as in [rlang::as_function()], that takes
 #'   a data frame as its first argument and returns a data frame.
 #' @param ... Further arguments passed on to `.f`.
-#' @param .dropped What to do with rows the step removes. `"remove"` leaves
-#'   them out. `"ghost"` keeps them in place as faded cubes, to show what was
-#'   taken away. How faded is set by `ghost` in [iso_theme()]. Ghost rows are
-#'   only for display: the next step that works on the data leaves them out.
+#' @param .dropped What to do with rows that the step removes. `"remove"` leaves
+#'   them out. `"ghost"` keeps them in place as faded cubes, to show what the
+#'   step removed. Set how faded with `ghost` in [iso_theme()]. Ghost rows only
+#'   appear in the picture. The next step that works on the data leaves them
+#'   out.
 #' @param .fill Colour for new and changed columns. Defaults to the highlight
 #'   colour set in [iso_theme()].
 #'
@@ -101,22 +103,22 @@ iso_step <- function(x, .f, ..., .dropped = NULL, .fill = NULL) {
 
 #' Show common row and column steps
 #'
-#' Wrappers around [iso_step()] for the steps that most often come between
-#' a table and its summary: [dplyr::filter()], [dplyr::arrange()],
-#' [dplyr::select()], [dplyr::slice()], and dropping rows with missing
-#' values, as `tidyr::drop_na()` does. Rows keep their colours and labels
-#' through each step.
+#' Wrappers around [iso_step()] for the steps that usually come between a table
+#' and its summary. They apply [dplyr::filter()], [dplyr::arrange()],
+#' [dplyr::select()], and [dplyr::slice()], and remove rows with missing values
+#' as `tidyr::drop_na()` does. Rows keep their colours and labels through each
+#' step.
 #'
-#' `iso_arrange()` follows dplyr in ignoring row groups when sorting, but
-#' the picture of a grouped table always keeps each group together, so rows
-#' are sorted within their groups.
+#' Like dplyr, `iso_arrange()` ignores row groups when it sorts. But the picture
+#' of a grouped table always keeps each group together, so the rows of each
+#' group stay together in sorted order.
 #'
 #' @inheritParams iso_step
-#' @param ... Arguments passed on to the dplyr verb: conditions for
+#' @param ... Arguments for the dplyr verb. These are conditions for
 #'   `iso_filter()`, sort keys for `iso_arrange()`, a selection for
-#'   `iso_select()`, and row positions for `iso_slice()`. For
-#'   `iso_drop_na()`, <[`tidy-select`][dplyr::dplyr_tidy_select]> columns to
-#'   look for missing values in; with none, all columns are checked.
+#'   `iso_select()`, and row positions for `iso_slice()`. For `iso_drop_na()`,
+#'   <[`tidy-select`][dplyr::dplyr_tidy_select]> the columns to check for
+#'   missing values. With none, `iso_drop_na()` checks all columns.
 #'
 #' @return An isotib.
 #' @export

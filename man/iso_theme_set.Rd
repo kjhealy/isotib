@@ -10,18 +10,18 @@ iso_theme_set(...)
 \item{...}{Named theme values, as in \code{\link[=iso_theme]{iso_theme()}}.}
 }
 \value{
-The previous defaults, invisibly, as a list that can be spliced
-back in with \code{iso_theme_set(!!!old)}.
+The previous defaults, invisibly, as a list. Use
+\code{iso_theme_set(!!!old)} to restore them.
 }
 \description{
-Sets theme values that every isotib created afterwards in the session
-starts with, so that a set of figures can share one look without calling
-\code{\link[=iso_theme]{iso_theme()}} on each. Values not given take the package defaults.
-\code{\link[=iso_theme]{iso_theme()}} still overrides them for a single isotib.
+Sets the theme values that every isotib starts with, for the rest of the
+session. Thus a set of figures can share one look without a call to
+\code{\link[=iso_theme]{iso_theme()}} for each. Values that you do not give take the package
+defaults. \code{\link[=iso_theme]{iso_theme()}} still overrides them for a single isotib.
 }
 \details{
-Each call replaces the previous defaults; it does not add to them. Call
-it with no arguments to go back to the package defaults.
+Each call replaces the previous defaults. It does not add to them. Call it
+with no arguments to go back to the package defaults.
 }
 \examples{
 old <- iso_theme_set(fill = "lightyellow", depth = 0.4)

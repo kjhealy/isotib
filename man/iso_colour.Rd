@@ -15,9 +15,10 @@ iso_color(x, by, fill = TRUE, cols = NULL)
 \item{by}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> The column whose
 values set the colours. Must select exactly one column.}
 
-\item{fill}{\code{TRUE} for the default palette, a character vector of colours
-with one per distinct value, a character vector named by value, or a
-function that takes a number of values and returns that many colours.}
+\item{fill}{\code{TRUE} for the default palette. Otherwise, a character vector of
+colours, one per distinct value. A character vector named by value also
+works, as does a function that takes a number of values and returns that
+many colours.}
 
 \item{cols}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> Columns to paint.
 Defaults to all columns.}
@@ -26,17 +27,17 @@ Defaults to all columns.}
 An isotib.
 }
 \description{
-Paints each row according to its value in one column, without grouping or
-reordering rows. Use it to show which group a row belongs to before
-\code{\link[=iso_rows]{iso_rows()}} has separated the groups, or to keep a row's colour through a
-sequence of steps that filter or reorder rows.
+Paints each row according to its value in one column. It does not group or
+reorder rows. Use it to show the group of each row before \code{\link[=iso_rows]{iso_rows()}}
+separates the groups. Use it also to keep the colour of a row through steps
+that filter or reorder rows.
 }
 \details{
-With an unnamed \code{fill}, colours are assigned to values in sorted order, or
-in the order of the levels for a factor. A factor therefore keeps the same
-colours when some of its levels are absent. A named \code{fill} maps each value
-to a colour directly, which also keeps colours stable from one table to
-the next. Rows whose value is \code{NA} are left as they are.
+With an unnamed \code{fill}, \code{iso_colour()} gives colours to values in sorted
+order, or in the order of the levels of a factor. Thus a factor keeps the
+same colours when some of its levels are absent. A named \code{fill} maps each
+value to a colour directly. This also keeps colours stable from one table to
+the next. Rows whose value is \code{NA} keep their current colours.
 }
 \examples{
 x <- isotib(mtcars[c(1:3, 5:7, 19:20), 1:5])

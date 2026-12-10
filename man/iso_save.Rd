@@ -9,11 +9,10 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 \arguments{
 \item{x}{An isotib, or a composition made with \code{\link[=iso_compose]{iso_compose()}}.}
 
-\item{file}{Output file, or a vector of files to write the same figure
-to several formats. The extension picks the format: \code{.png}, \code{.pdf},
-or \code{.svg}. PDFs are written with the Cairo device where it works,
-so that any installed font can be used, and with the standard PDF
-device otherwise.}
+\item{file}{Output file, or a vector of files to write the same figure in
+several formats. The extension sets the format: \code{.png}, \code{.pdf}, or \code{.svg}.
+\code{iso_save()} writes PDFs with the Cairo device where it works, so that any
+installed font is available. Otherwise it uses the standard PDF device.}
 
 \item{width}{Width in inches.}
 
@@ -27,8 +26,9 @@ device otherwise.}
 \code{file}, invisibly.
 }
 \description{
-The height of the image is derived from its width and the aspect ratio of
-the figure, so the result has no surplus whitespace and needs no cropping.
+\code{iso_save()} calculates the height of the image from its width and the aspect
+ratio of the figure. Thus the result has no surplus whitespace and needs no
+cropping.
 }
 \examples{
 file <- tempfile(fileext = ".png")

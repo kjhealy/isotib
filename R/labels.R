@@ -1,13 +1,13 @@
 #' Add row and column labels
 #'
-#' Labels are positioned from the layout, so they follow the cubes when gaps
-#' are added. Label size, colour, and font are set with [iso_theme()].
+#' `iso_labels()` places labels from the layout, so they follow the cubes when
+#' gaps change. Set label size, colour, and font with [iso_theme()].
 #'
-#' `rows` is evaluated in the underlying data, so it can name a column whose
-#' values become the row labels. A bare column name, such as `rows = id`,
-#' also removes that column from the picture: the column is there to identify
-#' rows, not to be drawn. To label rows from a column and keep drawing it,
-#' use an expression such as `rows = as.character(id)`.
+#' `iso_labels()` evaluates `rows` in the underlying data, so `rows` can name a
+#' column whose values become the row labels. A bare column name, such as `rows
+#' = id`, also removes that column from the picture. The column identifies rows
+#' and does not appear as cubes. To label rows from a column and keep the column
+#' in the picture, use an expression such as `rows = as.character(id)`.
 #'
 #' @param x An isotib.
 #' @param rows `TRUE` to show the default labels (row numbers), `FALSE` to
@@ -15,10 +15,11 @@
 #'   underlying data.
 #' @param cols `TRUE` to show the default labels (column names), `FALSE` to
 #'   hide them, or a vector with one label per column.
-#' @param types If `TRUE`, each column label is followed by the column's type
-#'   in the style tibble prints it, as in `year <int>`. Types are looked up
-#'   when the figure is drawn, so a column created by [iso_mutate()] or
-#'   [iso_summarize()] shows its own type. `NULL` leaves the current setting.
+#' @param types If `TRUE`, each column label shows the type of the column after
+#'   its name, as tibble prints it: `year <int>`. `iso_labels()` gets the types
+#'   when it draws the figure. Thus a column that [iso_mutate()] or
+#'   [iso_summarize()] makes shows its own type. `NULL` keeps the current
+#'   setting.
 #'
 #' @return An isotib.
 #' @export

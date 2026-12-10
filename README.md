@@ -9,12 +9,11 @@
 <!-- badges: end -->
 
 isotib draws isometric pictures of tibbles in which every cell is a
-cube. Rows and columns can be split into groups and told apart by gaps,
-by colour, or both, which makes it possible to draw what
-split-apply-combine operations do to a table. The package was inspired
-by the much more general
-[isocubes](https://github.com/coolbutuseless/isocubes) package, which
-I’d been using to implement these diagrams for use in teaching.
+cube. You can split rows and columns into groups, and show the groups
+with gaps, with colour, or with both. Thus isotib can draw what
+split-apply-combine operations do to a table. The much more general
+[isocubes](https://github.com/coolbutuseless/isocubes) package inspired
+isotib. I used isocubes to make these diagrams for teaching.
 
 ## Installation
 
@@ -29,7 +28,7 @@ pak::pak("kjhealy/isotib")
 ## A tibble as cubes
 
 `isotib()` takes a data frame, usually a small piece of a larger one.
-Nothing is drawn until the object is printed.
+isotib draws nothing until you print the object.
 
 ``` r
 library(isotib)
@@ -50,7 +49,8 @@ gss |>
 ## Groups of rows and columns
 
 A grouped data frame becomes an isotib with row groups. `iso_rows()` and
-`iso_cols()` control the grouping and how the groups are separated.
+`iso_cols()` control the grouping, and how gaps and colours show the
+groups.
 
 ``` r
 grouped <- gss |>
@@ -119,7 +119,7 @@ iso_compose(
 
 ## Output
 
-`iso_save()` derives the image height from its width, so saved figures
-need no cropping. In knitr and Quarto documents the same thing happens
-automatically. `isotib_grob()` returns a grid grob for use in other
-layouts.
+`iso_save()` calculates the image height from its width, so saved
+figures need no cropping. knitr and Quarto documents set the figure
+height in the same way, automatically. `isotib_grob()` returns a grid
+grob for use in other layouts.

@@ -14,10 +14,11 @@ a data frame as its first argument and returns a data frame.}
 
 \item{...}{Further arguments passed on to \code{.f}.}
 
-\item{.dropped}{What to do with rows the step removes. \code{"remove"} leaves
-them out. \code{"ghost"} keeps them in place as faded cubes, to show what was
-taken away. How faded is set by \code{ghost} in \code{\link[=iso_theme]{iso_theme()}}. Ghost rows are
-only for display: the next step that works on the data leaves them out.}
+\item{.dropped}{What to do with rows that the step removes. \code{"remove"} leaves
+them out. \code{"ghost"} keeps them in place as faded cubes, to show what the
+step removed. Set how faded with \code{ghost} in \code{\link[=iso_theme]{iso_theme()}}. Ghost rows only
+appear in the picture. The next step that works on the data leaves them
+out.}
 
 \item{.fill}{Colour for new and changed columns. Defaults to the highlight
 colour set in \code{\link[=iso_theme]{iso_theme()}}.}
@@ -26,27 +27,28 @@ colour set in \code{\link[=iso_theme]{iso_theme()}}.}
 An isotib.
 }
 \description{
-Applies a function that takes a data frame and returns one, such as
-\code{\link[dplyr:filter]{dplyr::filter()}} or \code{\link[dplyr:arrange]{dplyr::arrange()}}, to the data behind an isotib, and
-returns an isotib of the result in which every row keeps its appearance.
-Rows that survive the step keep their colours and labels wherever they end
-up, so a row can be followed through a sequence of steps. Columns keep
-their colours, groups, and labels; columns that are new or whose values
-changed are highlighted, as in \code{\link[=iso_mutate]{iso_mutate()}}.
+Applies a function to the data behind an isotib. The function must take a
+data frame and return a data frame, as \code{\link[dplyr:filter]{dplyr::filter()}} and
+\code{\link[dplyr:arrange]{dplyr::arrange()}} do. The result is an isotib in which every row keeps its
+appearance. Rows that stay after the step keep their colours and labels in
+their new positions. Thus you can follow a row through a sequence of steps.
+Columns keep their colours, groups, and labels. Columns that are new or whose
+values changed get the highlight colour, as in \code{\link[=iso_mutate]{iso_mutate()}}.
 }
 \details{
-The function is given the data grouped by the isotib's row groups, so
-grouped verbs work by group, and grouping set or removed by the function
-(for example with \code{\link[dplyr:group_by]{dplyr::group_by()}} or \code{\link[dplyr:ungroup]{dplyr::ungroup()}}) becomes the
-row grouping of the result.
+The function gets the data grouped by the row groups of the isotib, so
+grouped verbs work by group. If the function sets or removes grouping, for
+example with \code{\link[dplyr:group_by]{dplyr::group_by()}} or \code{\link[dplyr:ungroup]{dplyr::ungroup()}}, that grouping becomes
+the row grouping of the result.
 
-Rows are followed with a temporary column, \code{.isotib_row}, added to the data
-before the function is called and removed afterwards. A function that
-works on every column, such as \code{dplyr::distinct()} with no columns named,
-sees it too; name the columns to leave it out. If the function drops the
-column and changes the number of rows, as \code{\link[dplyr:summarise]{dplyr::summarise()}} does, rows
-can't be followed: the result is drawn afresh with a warning. Use
-\code{\link[=iso_summarize]{iso_summarize()}} for summaries.
+To follow rows, \code{iso_step()} adds a temporary column, \code{.isotib_row}, to the
+data before it calls the function, and removes the column after. A function
+that works on every column, such as \code{dplyr::distinct()} with no columns
+named, also sees this column. Name the columns to leave it out. Some
+functions remove the column and change the number of rows, as
+\code{\link[dplyr:summarise]{dplyr::summarise()}} does. Then \code{iso_step()} cannot follow the rows. It draws
+the result with new styling and gives a warning. Use \code{\link[=iso_summarize]{iso_summarize()}} for
+summaries.
 }
 \examples{
 x <- isotib(mtcars[c(1:3, 5:7, 19:20), 1:4]) |>

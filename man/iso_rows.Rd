@@ -28,13 +28,13 @@ that takes a number of groups and returns that many colours.}
 An isotib.
 }
 \description{
-Splits the rows of an isotib into groups and controls how the groups are
-told apart: by a gap between them, by colour, or both. Rows are reordered
-so that each group is contiguous.
+Splits the rows of an isotib into groups and controls how the groups look
+different: by a gap between them, by colour, or both. \code{iso_rows()} reorders
+rows so that each group is contiguous.
 }
 \details{
-Supply at most one of \code{by} and \code{groups}. With neither, the existing row
-groups are kept, so that \code{gap} and \code{fill} can be adjusted on their own.
+Supply at most one of \code{by} and \code{groups}. With neither, \code{iso_rows()} keeps the
+existing row groups, and changes only \code{gap} and \code{fill}.
 }
 \examples{
 x <- isotib(mtcars[c(1:3, 5:7, 19:20), 1:5])

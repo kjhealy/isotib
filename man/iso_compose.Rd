@@ -24,24 +24,22 @@ panels, one fewer than the number of panels. Drawn beside the arrows.}
 \item{gap}{Minimum space between neighbouring panels, in cube units. It
 grows where a label needs more room.}
 
-\item{align}{Alignment of the panels across the direction of travel:
-\code{"center"}, or \code{"top"} or \code{"bottom"} for a horizontal composition, or
-\code{"left"} or \code{"right"} for a vertical one.}
+\item{align}{Alignment of the panels across the direction of travel.
+\code{"center"} works for all compositions. Use \code{"top"} or \code{"bottom"} for a
+horizontal composition, and \code{"left"} or \code{"right"} for a vertical one.}
 
-\item{direction}{\code{"horizontal"} places panels from left to right;
+\item{direction}{\code{"horizontal"} places panels from left to right.
 \code{"vertical"} stacks them from top to bottom.}
 }
 \value{
-An \code{isotib_compose} object, which is drawn when printed and can be
-passed to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and
-\code{iso_compose()} itself.
+An \code{isotib_compose} object. Printing the object draws it. It can also
+go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and \code{\link[=iso_compose]{iso_compose()}}.
 }
 \description{
-Lays out several isotibs at a shared cube size, with optional arrows
-between them, to show the steps of an operation. Compositions can be
-nested: a composition can be a panel of another one, which makes it
-possible to stack rows of steps or to place alternatives next to each
-other. To send one input to several results, see \code{\link[=iso_branch]{iso_branch()}}.
+Lays out several isotibs at a shared cube size, with optional arrows between
+them, to show the steps of an operation. A composition can be a panel of
+another composition. Use this to stack rows of steps or to put alternatives
+next to each other. To send one input to several results, see \code{\link[=iso_branch]{iso_branch()}}.
 }
 \examples{
 before <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>

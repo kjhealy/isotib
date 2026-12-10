@@ -13,9 +13,8 @@
 #'   grows where a label needs more room.
 #' @param spacing Vertical space between results, in cube units.
 #'
-#' @return An `isotib_compose` object, which is drawn when printed and can be
-#'   passed to [isotib_grob()], [iso_save()], [iso_asp()], and
-#'   [iso_compose()].
+#' @return An `isotib_compose` object. Printing the object draws it. It can also
+#'   go to [isotib_grob()], [iso_save()], [iso_asp()], and [iso_compose()].
 #' @export
 #'
 #' @examples

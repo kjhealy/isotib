@@ -11,9 +11,9 @@ iso_summarize(x, ..., .groups = NULL, .gap = NULL, .fill = NULL)
 
 \item{...}{Name-value pairs passed on to \code{\link[dplyr:summarise]{dplyr::summarise()}}.}
 
-\item{.groups}{Grouping of the result: \code{"drop_last"} (the default) drops
-the last grouping variable, \code{"drop"} drops them all, and \code{"keep"} keeps
-them all, which puts every row of the result in a group of its own.}
+\item{.groups}{Grouping of the result. \code{"drop_last"} (the default) drops the
+last grouping variable. \code{"drop"} drops all of them. \code{"keep"} keeps all of
+them, which puts every row of the result in a group of its own.}
 
 \item{.gap}{Gap between the groups of the result, in cube units. Defaults
 to the gap between row groups in \code{x}.}
@@ -25,17 +25,16 @@ colour set in \code{\link[=iso_theme]{iso_theme()}}.}
 An isotib.
 }
 \description{
-Runs \code{\link[dplyr:summarise]{dplyr::summarise()}} on the data behind an isotib, by its row groups,
-and returns an isotib of the result: one row per group, with the grouping
-columns followed by the new summary columns. The grouping columns keep the
-colours they had in each group's first row, and the summary columns are
-highlighted.
+Runs \code{\link[dplyr:summarise]{dplyr::summarise()}} on the data behind an isotib, by its row groups.
+The result is an isotib with one row per group: the grouping columns, then
+the new summary columns. The grouping columns keep the colours they had in
+the first row of each group. The summary columns get the highlight colour.
 }
 \details{
 As in dplyr, the result is by default still grouped by all but the last
-grouping variable, so a chain of summarize steps peels off one grouping
-variable at a time. The groups that remain are separated by the same gap
-as the input's.
+grouping variable. Thus a chain of summarize steps removes one grouping
+variable at a time. The same gap as in the input separates the groups that
+remain.
 }
 \examples{
 x <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>

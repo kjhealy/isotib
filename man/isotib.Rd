@@ -14,14 +14,14 @@ the result of \code{\link[dplyr:slice_sample]{dplyr::slice_sample()}} and \code{
 An \code{isotib} object.
 }
 \description{
-An isotib is a specification for an isometric picture of a data frame in
-which every cell is a cube. Nothing is drawn until the object is printed,
-turned into a grob with \code{\link[=isotib_grob]{isotib_grob()}}, or saved with \code{\link[=iso_save]{iso_save()}}.
+An isotib is a specification for an isometric picture of a data frame, in
+which every cell is a cube. Nothing appears until you print the object, turn
+it into a grob with \code{\link[=isotib_grob]{isotib_grob()}}, or save it with \code{\link[=iso_save]{iso_save()}}.
 }
 \details{
-If \code{data} is a grouped data frame, its groups become row groups: rows are
-arranged so that each group is contiguous, and groups are separated by a
-gap. Use \code{\link[=iso_rows]{iso_rows()}} to change the gap or to colour the groups.
+If \code{data} is a grouped data frame, its groups become row groups. \code{isotib()}
+arranges the rows so that each group is contiguous, and puts a gap between
+groups. Use \code{\link[=iso_rows]{iso_rows()}} to change the gap or to colour the groups.
 }
 \examples{
 isotib(head(mtcars[, 1:4]))

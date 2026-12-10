@@ -18,9 +18,9 @@ iso_join(
 \item{x, y}{Isotibs to join. The result takes its theme and options from
 \code{x}.}
 
-\item{by}{The columns to join by, as in \code{\link[dplyr:left_join]{dplyr::left_join()}}: a character
-vector, a named character vector for keys with different names, or
-\code{\link[dplyr:join_by]{dplyr::join_by()}}. \code{NULL} joins by all columns with the same name.}
+\item{by}{The columns to join by, as in \code{\link[dplyr:left_join]{dplyr::left_join()}}. Give a
+character vector, a named character vector for keys with different names,
+or \code{\link[dplyr:join_by]{dplyr::join_by()}}. \code{NULL} joins by all columns with the same name.}
 
 \item{type}{The kind of join: \code{"left"}, \code{"inner"}, \code{"right"}, \code{"full"},
 \code{"semi"}, or \code{"anti"}.}
@@ -37,12 +37,12 @@ of \code{x} the join drops, as in \code{\link[=iso_step]{iso_step()}}.}
 An isotib.
 }
 \description{
-Joins two isotibs as the dplyr join functions join data frames, and
-returns an isotib of the result in which every cell keeps the colour it
-had in the table it came from. Columns from \code{x} look as they did in \code{x},
-row by row, and columns from \code{y} look as they did in the row of \code{y} that
-matched. Cells that the join fills with \code{NA}, because a row had no match,
-are painted with the \code{missing} colour set in \code{\link[=iso_theme]{iso_theme()}}.
+Joins two isotibs in the same way that the dplyr join functions join data
+frames. The result is an isotib in which every cell keeps the colour it had
+in its source table. Columns from \code{x} look as they did in \code{x}, row by row.
+Columns from \code{y} look as they did in the matching row of \code{y}. When a row has
+no match, the join fills cells with \code{NA}. Those cells get the \code{missing}
+colour set in \code{\link[=iso_theme]{iso_theme()}}.
 }
 \details{
 Key columns take their colours from \code{x}, or from \code{y} for rows that only

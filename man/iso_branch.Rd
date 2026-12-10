@@ -20,9 +20,8 @@ grows where a label needs more room.}
 \item{spacing}{Vertical space between results, in cube units.}
 }
 \value{
-An \code{isotib_compose} object, which is drawn when printed and can be
-passed to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and
-\code{\link[=iso_compose]{iso_compose()}}.
+An \code{isotib_compose} object. Printing the object draws it. It can also
+go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save()}}, \code{\link[=iso_asp]{iso_asp()}}, and \code{\link[=iso_compose]{iso_compose()}}.
 }
 \description{
 Places one input on the left and several results stacked on the right,

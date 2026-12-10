@@ -21,31 +21,32 @@ iso_drop_na(x, ..., .dropped = NULL)
 \arguments{
 \item{x}{An isotib.}
 
-\item{...}{Arguments passed on to the dplyr verb: conditions for
+\item{...}{Arguments for the dplyr verb. These are conditions for
 \code{iso_filter()}, sort keys for \code{iso_arrange()}, a selection for
-\code{iso_select()}, and row positions for \code{iso_slice()}. For
-\code{iso_drop_na()}, <\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> columns to
-look for missing values in; with none, all columns are checked.}
+\code{iso_select()}, and row positions for \code{iso_slice()}. For \code{iso_drop_na()},
+<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> the columns to check for
+missing values. With none, \code{iso_drop_na()} checks all columns.}
 
-\item{.dropped}{What to do with rows the step removes. \code{"remove"} leaves
-them out. \code{"ghost"} keeps them in place as faded cubes, to show what was
-taken away. How faded is set by \code{ghost} in \code{\link[=iso_theme]{iso_theme()}}. Ghost rows are
-only for display: the next step that works on the data leaves them out.}
+\item{.dropped}{What to do with rows that the step removes. \code{"remove"} leaves
+them out. \code{"ghost"} keeps them in place as faded cubes, to show what the
+step removed. Set how faded with \code{ghost} in \code{\link[=iso_theme]{iso_theme()}}. Ghost rows only
+appear in the picture. The next step that works on the data leaves them
+out.}
 }
 \value{
 An isotib.
 }
 \description{
-Wrappers around \code{\link[=iso_step]{iso_step()}} for the steps that most often come between
-a table and its summary: \code{\link[dplyr:filter]{dplyr::filter()}}, \code{\link[dplyr:arrange]{dplyr::arrange()}},
-\code{\link[dplyr:select]{dplyr::select()}}, \code{\link[dplyr:slice]{dplyr::slice()}}, and dropping rows with missing
-values, as \code{tidyr::drop_na()} does. Rows keep their colours and labels
-through each step.
+Wrappers around \code{\link[=iso_step]{iso_step()}} for the steps that usually come between a table
+and its summary. They apply \code{\link[dplyr:filter]{dplyr::filter()}}, \code{\link[dplyr:arrange]{dplyr::arrange()}},
+\code{\link[dplyr:select]{dplyr::select()}}, and \code{\link[dplyr:slice]{dplyr::slice()}}, and remove rows with missing values
+as \code{tidyr::drop_na()} does. Rows keep their colours and labels through each
+step.
 }
 \details{
-\code{iso_arrange()} follows dplyr in ignoring row groups when sorting, but
-the picture of a grouped table always keeps each group together, so rows
-are sorted within their groups.
+Like dplyr, \code{iso_arrange()} ignores row groups when it sorts. But the picture
+of a grouped table always keeps each group together, so the rows of each
+group stay together in sorted order.
 }
 \examples{
 df <- data.frame(

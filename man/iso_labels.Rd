@@ -16,24 +16,24 @@ underlying data.}
 \item{cols}{\code{TRUE} to show the default labels (column names), \code{FALSE} to
 hide them, or a vector with one label per column.}
 
-\item{types}{If \code{TRUE}, each column label is followed by the column's type
-in the style tibble prints it, as in \verb{year <int>}. Types are looked up
-when the figure is drawn, so a column created by \code{\link[=iso_mutate]{iso_mutate()}} or
-\code{\link[=iso_summarize]{iso_summarize()}} shows its own type. \code{NULL} leaves the current setting.}
+\item{types}{If \code{TRUE}, each column label shows the type of the column after
+its name, as tibble prints it: \verb{year <int>}. \code{iso_labels()} gets the types
+when it draws the figure. Thus a column that \code{\link[=iso_mutate]{iso_mutate()}} or
+\code{\link[=iso_summarize]{iso_summarize()}} makes shows its own type. \code{NULL} keeps the current
+setting.}
 }
 \value{
 An isotib.
 }
 \description{
-Labels are positioned from the layout, so they follow the cubes when gaps
-are added. Label size, colour, and font are set with \code{\link[=iso_theme]{iso_theme()}}.
+\code{iso_labels()} places labels from the layout, so they follow the cubes when
+gaps change. Set label size, colour, and font with \code{\link[=iso_theme]{iso_theme()}}.
 }
 \details{
-\code{rows} is evaluated in the underlying data, so it can name a column whose
-values become the row labels. A bare column name, such as \code{rows = id},
-also removes that column from the picture: the column is there to identify
-rows, not to be drawn. To label rows from a column and keep drawing it,
-use an expression such as \code{rows = as.character(id)}.
+\code{iso_labels()} evaluates \code{rows} in the underlying data, so \code{rows} can name a
+column whose values become the row labels. A bare column name, such as \code{rows = id}, also removes that column from the picture. The column identifies rows
+and does not appear as cubes. To label rows from a column and keep the column
+in the picture, use an expression such as \code{rows = as.character(id)}.
 }
 \examples{
 x <- isotib(head(mtcars[, 1:4]))

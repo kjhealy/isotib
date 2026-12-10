@@ -49,25 +49,26 @@ that supply the new column names, and that supply the values, as in
 An isotib.
 }
 \description{
-\code{iso_pivot_longer()} and \code{iso_pivot_wider()} reshape an isotib as
-\code{\link[tidyr:pivot_longer]{tidyr::pivot_longer()}} and \code{\link[tidyr:pivot_wider]{tidyr::pivot_wider()}} reshape a data frame,
-and every value keeps the colour of the cell it came from. A value can
-be followed from its place in the wide table to its place in the long
-one, and back.
+\code{iso_pivot_longer()} and \code{iso_pivot_wider()} reshape an isotib in the same
+way that \code{\link[tidyr:pivot_longer]{tidyr::pivot_longer()}} and \code{\link[tidyr:pivot_wider]{tidyr::pivot_wider()}} reshape a data
+frame. Every value keeps the colour of its source cell. Thus you can follow a
+value from its place in the wide table to its place in the long table, and
+back.
 }
 \details{
-In \code{iso_pivot_longer()}, the columns made from column names (\code{names_to})
-are new and are highlighted. With \code{.names_fill = "source"}, each of their
-cells instead takes the colour of the value it labels, so a name and its
-value match.
+In \code{iso_pivot_longer()}, the columns made from column names (\code{names_to}) are
+new, and get the highlight colour. With \code{.names_fill = "source"}, each of
+their cells takes the colour of the value it labels, so a name and its value
+match.
 
-In \code{iso_pivot_wider()}, cells for combinations that don't occur in the
-data are filled with \code{NA}, or with \code{values_fill}, and painted with the
-\code{missing} colour set in \code{\link[=iso_theme]{iso_theme()}}. A cell whose value is computed by
-\code{values_fn} from several rows is highlighted. Identifying columns take
+In \code{iso_pivot_wider()}, some combinations of values do not occur in the data.
+The cells for those combinations get \code{NA}, or \code{values_fill}, and the
+\code{missing} colour set in \code{\link[=iso_theme]{iso_theme()}}. If \code{values_fn} computes a value from
+several rows, its cell gets the highlight colour. Identifying columns take
 the colours of the first row with each combination of their values.
 
-Row groups are kept where their columns survive the pivot.
+The result keeps the row groups of \code{x} if their columns are still present
+after the pivot.
 }
 \examples{
 \dontshow{if (rlang::is_installed("tidyr")) withAutoprint(\{ # examplesIf}

@@ -1,11 +1,11 @@
 #' Group, separate, and colour rows
 #'
-#' Splits the rows of an isotib into groups and controls how the groups are
-#' told apart: by a gap between them, by colour, or both. Rows are reordered
-#' so that each group is contiguous.
+#' Splits the rows of an isotib into groups and controls how the groups look
+#' different: by a gap between them, by colour, or both. `iso_rows()` reorders
+#' rows so that each group is contiguous.
 #'
-#' Supply at most one of `by` and `groups`. With neither, the existing row
-#' groups are kept, so that `gap` and `fill` can be adjusted on their own.
+#' Supply at most one of `by` and `groups`. With neither, `iso_rows()` keeps the
+#' existing row groups, and changes only `gap` and `fill`.
 #'
 #' @param x An isotib.
 #' @param by <[`tidy-select`][dplyr::dplyr_tidy_select]> Columns of the

@@ -8,9 +8,9 @@
 #'   that still have the previous base colour.
 #' @param highlight Default colour for [iso_highlight()], [iso_mutate()],
 #'   [iso_summarize()], and [iso_across()].
-#' @param missing Colour for cells that a bind, join, or pivot fills with
-#'   `NA` because no input supplied a value, as in [iso_bind_rows()],
-#'   [iso_join()], and [iso_pivot_wider()].
+#' @param missing Colour for cells that a bind, join, or pivot fills with `NA`
+#'   because no input supplied a value. See [iso_bind_rows()], [iso_join()], and
+#'   [iso_pivot_wider()].
 #' @param outline Colour of cube outlines.
 #' @param outline_width Width of cube outlines, as a fraction of a cube side.
 #' @param shade Numeric vector of length two: how much to darken the top and
@@ -20,10 +20,9 @@
 #' @param label_size Height of label text, as a fraction of a cube side.
 #' @param label_colour Colour of label text.
 #' @param label_family Font family of label text.
-#' @param ghost How far ghost rows, left by [iso_step()] with
-#'   `.dropped = "ghost"`, are faded towards white: a number between 0 (not
-#'   at all) and 1 (completely).
-#' @param col_label_style How column labels are placed. `"slanted"` labels
+#' @param ghost How much to fade ghost rows towards white, from 0 (no fade) to 1
+#'   (white). Ghost rows come from [iso_step()] with `.dropped = "ghost"`.
+#' @param col_label_style How to place column labels. `"slanted"` labels
 #'   run out from the back edge of each column's top face along the depth
 #'   axis. `"flat"` labels are horizontal and end at that edge.
 #'
@@ -74,18 +73,18 @@ iso_theme <- function(
 
 #' Set default appearance for new isotibs
 #'
-#' Sets theme values that every isotib created afterwards in the session
-#' starts with, so that a set of figures can share one look without calling
-#' [iso_theme()] on each. Values not given take the package defaults.
-#' [iso_theme()] still overrides them for a single isotib.
+#' Sets the theme values that every isotib starts with, for the rest of the
+#' session. Thus a set of figures can share one look without a call to
+#' [iso_theme()] for each. Values that you do not give take the package
+#' defaults. [iso_theme()] still overrides them for a single isotib.
 #'
-#' Each call replaces the previous defaults; it does not add to them. Call
-#' it with no arguments to go back to the package defaults.
+#' Each call replaces the previous defaults. It does not add to them. Call it
+#' with no arguments to go back to the package defaults.
 #'
 #' @param ... Named theme values, as in [iso_theme()].
 #'
-#' @return The previous defaults, invisibly, as a list that can be spliced
-#'   back in with `iso_theme_set(!!!old)`.
+#' @return The previous defaults, invisibly, as a list. Use
+#'   `iso_theme_set(!!!old)` to restore them.
 #' @export
 #'
 #' @examples

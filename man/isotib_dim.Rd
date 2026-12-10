@@ -17,7 +17,8 @@ An \code{isotib} object.
 }
 \description{
 Makes an isotib that stands for a generic table with \code{n_rows} rows and
-\code{n_cols} columns, for schematic figures that are not tied to real data.
+\code{n_cols} columns. Use it for schematic figures that do not come from real
+data.
 }
 \examples{
 isotib_dim(10, 6) |>

@@ -1,8 +1,8 @@
 #' Merge several isotibs into one result
 #'
-#' Stacks the inputs on the left and places the result on the right, with an
-#' arrow from each input that joins the others and leads on to the result.
-#' It is the counterpart of [iso_branch()], for operations that take several
+#' Stacks the inputs on the left and places the result on the right. An arrow
+#' from each input joins the others and continues to the result. `iso_merge()`
+#' is the counterpart of [iso_branch()]. Use it for operations that take several
 #' tables and return one, such as [iso_join()], [iso_bind_rows()], and
 #' [iso_bind_cols()].
 #'
@@ -13,9 +13,8 @@
 #'   grows where the label needs more room.
 #' @param spacing Vertical space between inputs, in cube units.
 #'
-#' @return An `isotib_compose` object, which is drawn when printed and can be
-#'   passed to [isotib_grob()], [iso_save()], [iso_asp()], and
-#'   [iso_compose()].
+#' @return An `isotib_compose` object. Printing the object draws it. It can also
+#'   go to [isotib_grob()], [iso_save()], [iso_asp()], and [iso_compose()].
 #' @export
 #'
 #' @examples
