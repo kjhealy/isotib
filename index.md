@@ -1,9 +1,12 @@
-# isotib
+# isotib ![isotib hex logo](reference/figures/isotib.png)
 
 isotib draws isometric pictures of tibbles in which every cell is a
 cube. Rows and columns can be split into groups and told apart by gaps,
 by colour, or both, which makes it possible to draw what
-split-apply-combine operations do to a table.
+split-apply-combine operations do to a table. The package was inspired
+by the much more general
+[isocubes](https://github.com/coolbutuseless/isocubes) package, which
+I’d been using to implement these diagrams for use in teaching.
 
 ## Installation
 

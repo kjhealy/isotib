@@ -1,12 +1,15 @@
 # Highlight cells
 
 Paints the cells at the intersection of `rows` and `cols`. Leaving
-either one out selects all rows or all columns.
+either one out selects all rows or all columns. With `where`, only the
+cells in that intersection whose values pass a test are painted, which
+picks out single cells, such as missing values, across several columns
+at once.
 
 ## Usage
 
 ``` r
-iso_highlight(x, rows = NULL, cols = NULL, fill = NULL)
+iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 ```
 
 ## Arguments
@@ -33,6 +36,13 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL)
   highlight colour set in
   [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
 
+- where:
+
+  Optional. A function, or a formula as in
+  [`rlang::as_function()`](https://rlang.r-lib.org/reference/as_function.html),
+  applied to each selected column. It must return a logical vector with
+  one value per row; cells where it returns `TRUE` are painted.
+
 ## Value
 
 An isotib.
@@ -47,4 +57,10 @@ x |> iso_highlight(cols = c(mpg, hp))
 x |> iso_highlight(rows = 2:3, fill = "steelblue")
 
 x |> iso_highlight(rows = cyl == 6, cols = cyl)
+
+x |> iso_highlight(cols = c(mpg, disp), where = ~ .x > 20)
+
+
+df <- data.frame(a = c(1, NA, 3), b = c(NA, "y", "z"))
+isotib(df) |> iso_highlight(where = is.na, fill = "firebrick")
 ```

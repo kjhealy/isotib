@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">isotib</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,6 +34,16 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.4.0" id="isotib-040">isotib 0.4.0<a class="anchor" aria-label="anchor" href="#isotib-040"></a></h2>
+<ul><li><p>New <code><a href="../reference/iso_step.html">iso_step()</a></code> applies any data frame function to an isotib and follows each row through it, so rows keep their colours and labels after being filtered, sorted, or sliced. New and changed columns are highlighted. With <code>.dropped = "ghost"</code>, removed rows stay in place as faded cubes; how faded is set by the new <code>ghost</code> setting in <code><a href="../reference/iso_theme.html">iso_theme()</a></code>. New <code><a href="../reference/iso_filter.html">iso_filter()</a></code>, <code><a href="../reference/iso_filter.html">iso_arrange()</a></code>, <code><a href="../reference/iso_filter.html">iso_select()</a></code>, <code><a href="../reference/iso_filter.html">iso_slice()</a></code>, and <code><a href="../reference/iso_filter.html">iso_drop_na()</a></code> wrap the common cases.</p></li>
+<li><p>New <code><a href="../reference/iso_colour.html">iso_colour()</a></code> (and <code><a href="../reference/iso_colour.html">iso_color()</a></code>) paints rows by their value in one column without grouping or reordering them. A colour vector named by value keeps colours the same from one table to the next.</p></li>
+<li><p><code><a href="../reference/iso_highlight.html">iso_highlight()</a></code> gains <code>where</code>, a function applied to each selected column, so that single cells such as missing values can be painted across several columns at once.</p></li>
+<li><p><code><a href="../reference/iso_labels.html">iso_labels()</a></code> gains <code>types</code> to show each column’s type after its name, as in <code>year &lt;int&gt;</code>. <code>rows</code> can now name a column, whose values become the row labels; a bare column name also removes that column from the picture.</p></li>
+<li><p><code><a href="../reference/iso_summarize.html">iso_summarize()</a></code> now follows <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code> in dropping only the last grouping variable by default, so a chain of summaries peels off one grouping variable at a time. The new <code>.groups</code> argument changes this, and <code>.gap</code> now sets the gap between the groups that remain. Grouping columns keep the colours they had in the input, from <code><a href="../reference/iso_rows.html">iso_rows()</a></code>, <code><a href="../reference/iso_colour.html">iso_colour()</a></code>, or <code><a href="../reference/iso_highlight.html">iso_highlight()</a></code> alike.</p></li>
+<li><p>New <code><a href="../reference/iso_theme_set.html">iso_theme_set()</a></code> sets a default theme for every isotib created afterwards in the session.</p></li>
+<li><p><code><a href="../reference/iso_save.html">iso_save()</a></code> accepts several files, to write one figure in several formats.</p></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="isotib-030">isotib 0.3.0<a class="anchor" aria-label="anchor" href="#isotib-030"></a></h2>
 <ul><li><p>New <code><a href="../reference/iso_branch.html">iso_branch()</a></code> places one input on the left and several results stacked on the right, with an elbowed arrow to each, to show different operations applied to the same table.</p></li>
 <li><p><code><a href="../reference/iso_compose.html">iso_compose()</a></code> gains a <code>direction</code> argument for stacking panels vertically, and accepts compositions as panels, so that rows of steps can be stacked or alternatives placed side by side at one cube size.</p></li>
@@ -46,7 +56,8 @@
 <li><p>New <code><a href="../reference/iso_summarize.html">iso_summarize()</a></code>, <code><a href="../reference/iso_mutate.html">iso_mutate()</a></code>, and <code><a href="../reference/iso_across.html">iso_across()</a></code> derive the picture of a dplyr step from the picture of its input, and <code><a href="../reference/iso_compose.html">iso_compose()</a></code> arranges the steps side by side with arrows.</p></li>
 <li><p>New <code><a href="../reference/isotib_grob.html">isotib_grob()</a></code>, <code><a href="../reference/iso_save.html">iso_save()</a></code>, and <code><a href="../reference/iso_asp.html">iso_asp()</a></code> handle output. Figures scale to fit their device and are saved without surplus whitespace. In knitr and Quarto documents, figure height is set automatically.</p></li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

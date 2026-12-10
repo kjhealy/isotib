@@ -19,9 +19,10 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 
 - file:
 
-  Output file. The extension picks the format: `.png`, `.pdf`, or
-  `.svg`. PDFs are written with the Cairo device where it works, so that
-  any installed font can be used, and with the standard PDF device
+  Output file, or a vector of files to write the same figure to several
+  formats. The extension picks the format: `.png`, `.pdf`, or `.svg`.
+  PDFs are written with the Cairo device where it works, so that any
+  installed font can be used, and with the standard PDF device
   otherwise.
 
 - width:
@@ -49,4 +50,7 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 ``` r
 file <- tempfile(fileext = ".png")
 iso_save(isotib_dim(3, 4), file, width = 3)
+
+files <- tempfile(fileext = c(".png", ".pdf"))
+iso_save(isotib_dim(3, 4), files, width = 3)
 ```

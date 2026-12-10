@@ -9,7 +9,7 @@ the side of a cube, so a figure looks the same at any output size."></head><body
 
     <a class="navbar-brand me-2" href="../index.html">isotib</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,6 +54,7 @@ the side of a cube, so a figure looks the same at any output size.</p>
 <span>  label_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label_colour <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label_family <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ghost <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_label_style <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -104,6 +105,12 @@ lighten.</p></dd>
 
 <dt id="arg-label-family">label_family<a class="anchor" aria-label="anchor" href="#arg-label-family"></a></dt>
 <dd><p>Font family of label text.</p></dd>
+
+
+<dt id="arg-ghost">ghost<a class="anchor" aria-label="anchor" href="#arg-ghost"></a></dt>
+<dd><p>How far ghost rows, left by <code><a href="iso_step.html">iso_step()</a></code> with
+<code>.dropped = "ghost"</code>, are faded towards white: a number between 0 (not
+at all) and 1 (completely).</p></dd>
 
 
 <dt id="arg-col-label-style">col_label_style<a class="anchor" aria-label="anchor" href="#arg-col-label-style"></a></dt>

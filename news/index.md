@@ -1,5 +1,65 @@
 # Changelog
 
+## isotib 0.4.0
+
+- New
+  [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
+  applies any data frame function to an isotib and follows each row
+  through it, so rows keep their colours and labels after being
+  filtered, sorted, or sliced. New and changed columns are highlighted.
+  With `.dropped = "ghost"`, removed rows stay in place as faded cubes;
+  how faded is set by the new `ghost` setting in
+  [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
+  New
+  [`iso_filter()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+  [`iso_arrange()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+  [`iso_select()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+  [`iso_slice()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+  and
+  [`iso_drop_na()`](https://kjhealy.github.io/isotib/reference/iso_filter.md)
+  wrap the common cases.
+
+- New
+  [`iso_colour()`](https://kjhealy.github.io/isotib/reference/iso_colour.md)
+  (and
+  [`iso_color()`](https://kjhealy.github.io/isotib/reference/iso_colour.md))
+  paints rows by their value in one column without grouping or
+  reordering them. A colour vector named by value keeps colours the same
+  from one table to the next.
+
+- [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md)
+  gains `where`, a function applied to each selected column, so that
+  single cells such as missing values can be painted across several
+  columns at once.
+
+- [`iso_labels()`](https://kjhealy.github.io/isotib/reference/iso_labels.md)
+  gains `types` to show each column’s type after its name, as in
+  `year <int>`. `rows` can now name a column, whose values become the
+  row labels; a bare column name also removes that column from the
+  picture.
+
+- [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
+  now follows
+  [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  in dropping only the last grouping variable by default, so a chain of
+  summaries peels off one grouping variable at a time. The new `.groups`
+  argument changes this, and `.gap` now sets the gap between the groups
+  that remain. Grouping columns keep the colours they had in the input,
+  from
+  [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md),
+  [`iso_colour()`](https://kjhealy.github.io/isotib/reference/iso_colour.md),
+  or
+  [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md)
+  alike.
+
+- New
+  [`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
+  sets a default theme for every isotib created afterwards in the
+  session.
+
+- [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
+  accepts several files, to write one figure in several formats.
+
 ## isotib 0.3.0
 
 - New

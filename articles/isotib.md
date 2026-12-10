@@ -50,6 +50,27 @@ x |> iso_rows(by = sex, gap = 0, fill = TRUE, cols = sex)
 
 ![](isotib_files/figure-html/unnamed-chunk-3-1.png)![](isotib_files/figure-html/unnamed-chunk-3-2.png)
 
+## Colouring rows without moving them
+
+[`iso_colour()`](https://kjhealy.github.io/isotib/reference/iso_colour.md)
+paints each row by its value in one column, and leaves the rows where
+they are. It shows group membership before the groups are separated, and
+keeps rows recognisable through steps that filter or reorder them. A
+colour vector named by value gives each value the same colour in every
+table.
+
+``` r
+
+sex_fill <- c(Male = "#FFFFBF", Female = "#FFBFFF")
+
+x |> iso_colour(by = sex, fill = sex_fill, cols = sex)
+x |>
+  iso_rows(by = sex, gap = 0.5) |>
+  iso_colour(by = sex, fill = sex_fill)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-4-1.png)![](isotib_files/figure-html/unnamed-chunk-4-2.png)
+
 ## Separating columns
 
 [`iso_cols()`](https://kjhealy.github.io/isotib/reference/iso_cols.md)
@@ -63,7 +84,43 @@ x |> iso_cols(by = "type", fill = TRUE)
 x |> iso_cols(c(year, age), gap = 0, fill = "lightblue")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-4-1.png)![](isotib_files/figure-html/unnamed-chunk-4-2.png)
+![](isotib_files/figure-html/unnamed-chunk-5-1.png)![](isotib_files/figure-html/unnamed-chunk-5-2.png)
+
+## Following rows through a pipeline
+
+[`iso_filter()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+[`iso_arrange()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+[`iso_select()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+[`iso_slice()`](https://kjhealy.github.io/isotib/reference/iso_filter.md),
+and
+[`iso_drop_na()`](https://kjhealy.github.io/isotib/reference/iso_filter.md)
+show the steps that usually come before grouping. Every row keeps its
+colour and label wherever it ends up, so it can be followed from one
+panel to the next. With `.dropped = "ghost"`, rows that a step removes
+stay in place as faded cubes.
+[`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
+does the same for any function that takes and returns a data frame.
+
+``` r
+
+tracked <- gss |>
+  mutate(id = row_number()) |>
+  isotib() |>
+  iso_colour(by = sex, fill = sex_fill, cols = sex) |>
+  iso_highlight(where = is.na, fill = "#F2A0A0") |>
+  iso_labels(rows = id)
+
+older <- iso_filter(tracked, age > 40)
+
+iso_compose(
+  tracked,
+  iso_filter(tracked, age > 40, .dropped = "ghost"),
+  iso_arrange(older, sex, age),
+  labels = c("filter(age > 40)", "arrange(sex, age)")
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-6-1.png)
 
 ## Split, apply, combine
 
@@ -87,7 +144,7 @@ iso_compose(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-5-1.png)
+![](isotib_files/figure-html/unnamed-chunk-7-1.png)
 
 ``` r
 
@@ -98,7 +155,32 @@ iso_compose(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-6-1.png)
+![](isotib_files/figure-html/unnamed-chunk-8-1.png)
+
+Like
+[`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html),
+[`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
+drops the last grouping variable by default, so a chain of summaries
+peels the groups off one at a time. The groups that are left keep their
+gaps. `.groups` changes this as it does in dplyr.
+
+``` r
+
+counted <- gss |>
+  count(sex, degree) |>
+  isotib() |>
+  iso_rows(by = c(sex, degree), gap = 0.5) |>
+  iso_colour(by = sex, fill = sex_fill) |>
+  iso_labels(rows = FALSE)
+
+iso_compose(
+  counted,
+  iso_summarize(counted, n = sum(n)),
+  labels = "summarize()"
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-9-1.png)
 
 ## Working across columns
 
@@ -117,7 +199,7 @@ iso_compose(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-7-1.png)
+![](isotib_files/figure-html/unnamed-chunk-10-1.png)
 
 ## Stacking and branching
 
@@ -146,7 +228,7 @@ iso_compose(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-8-1.png)
+![](isotib_files/figure-html/unnamed-chunk-11-1.png)
 
 [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
 shows the same comparison while drawing the input once, with an arrow to
@@ -162,7 +244,7 @@ iso_branch(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-9-1.png)
+![](isotib_files/figure-html/unnamed-chunk-12-1.png)
 
 ## Schematic tables
 
@@ -180,7 +262,27 @@ isotib_dim(8, 6) |>
   iso_labels()
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-10-1.png)
+![](isotib_files/figure-html/unnamed-chunk-13-1.png)
+
+## Picking out cells
+
+[`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md)
+paints a block of rows and columns. With `where`, it paints only the
+cells in that block whose values pass a test, such as the missing ones.
+
+``` r
+
+gss |>
+  mutate(id = row_number(), childs = if_else(age > 50, NA, childs)) |>
+  isotib() |>
+  iso_highlight(where = is.na, fill = "#F2A0A0") |>
+  iso_labels(rows = id, types = TRUE)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-14-1.png)
+
+`types = TRUE` adds each column’s type to its label. A column named in
+`rows` supplies the row labels and is left out of the picture.
 
 ## Appearance and output
 
@@ -195,7 +297,7 @@ x |>
   iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-11-1.png)
+![](isotib_files/figure-html/unnamed-chunk-15-1.png)
 
 Column labels are slanted along the depth axis by default, so that each
 one lines up with its own column. `col_label_style = "flat"` makes them
@@ -207,9 +309,21 @@ x |>
   iso_theme(col_label_style = "flat")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-12-1.png)
+![](isotib_files/figure-html/unnamed-chunk-16-1.png)
+
+[`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
+gives every isotib created afterwards the same starting theme, so a set
+of figures can share one look without calling
+[`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
+on each.
+
+``` r
+
+iso_theme_set(fill = "#EBEBEB", highlight = "#7FCAFF", depth = 0.4)
+```
 
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
-writes PNG, PDF, or SVG. Only the width is needed; the height follows
-from the figure’s aspect ratio, available from
+writes PNG, PDF, or SVG, to one file or to several at once. Only the
+width is needed; the height follows from the figure’s aspect ratio,
+available from
 [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md).

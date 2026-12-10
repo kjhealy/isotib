@@ -17,6 +17,7 @@ iso_theme(
   label_size = NULL,
   label_colour = NULL,
   label_family = NULL,
+  ghost = NULL,
   col_label_style = NULL
 )
 ```
@@ -69,6 +70,13 @@ iso_theme(
 - label_family:
 
   Font family of label text.
+
+- ghost:
+
+  How far ghost rows, left by
+  [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
+  with `.dropped = "ghost"`, are faded towards white: a number between 0
+  (not at all) and 1 (completely).
 
 - col_label_style:
 
