@@ -52,17 +52,18 @@ plot.isotib_compose <- print.isotib
 
 #' @exportS3Method grid::makeContent
 makeContent.isotib_grob <- function(x) {
-  scene <- x$scene
-  bbox <- scene$bbox
   width <- grid::convertWidth(grid::unit(1, "npc"), "inches", valueOnly = TRUE)
   height <- grid::convertHeight(
     grid::unit(1, "npc"),
     "inches",
     valueOnly = TRUE
   )
+  fitted <- fit_scene(x$scene, width, height)
+  scene <- fitted$scene
+  scale <- fitted$scale
+  bbox <- scene$bbox
 
-  # Inches per cube unit, and the mapping from cube units to the page
-  scale <- min(width / diff(bbox$u), height / diff(bbox$v))
+  # Map cube units to the page
   to_x <- function(u) {
     grid::unit(width / 2 + (u - mean(bbox$u)) * scale, "inches")
   }
@@ -77,6 +78,51 @@ makeContent.isotib_grob <- function(x) {
       text_grob(scene$texts, to_x, to_y, scale),
       arrow_grob(scene$arrows, to_x, to_y, scale)
     )
+  )
+}
+
+# Scale a scene to fit the viewport, in inches per cube unit. Label widths
+# are first estimated from font metrics alone, but some devices set text
+# wider or narrower than that at small sizes (the Cairo PDF device rounds
+# glyph advances, for example). So labels are measured again on the device
+# at the size they will be drawn, and the scene is refitted to those widths.
+fit_scene <- function(scene, width, height, iterations = 3) {
+  scale <- fit_scale(scene$bbox, width, height)
+  if (nrow(scene$texts) == 0) {
+    return(list(scene = scene, scale = scale))
+  }
+  for (i in seq_len(iterations)) {
+    scene$texts$width <- device_text_width(scene$texts, scale) / scale
+    scene$bbox <- scene_bbox(scene)
+    new_scale <- fit_scale(scene$bbox, width, height)
+    converged <- abs(new_scale - scale) < 1e-3 * scale
+    scale <- new_scale
+    if (converged) {
+      break
+    }
+  }
+  list(scene = scene, scale = scale)
+}
+
+fit_scale <- function(bbox, width, height) {
+  min(width / diff(bbox$u), height / diff(bbox$v))
+}
+
+# Width in inches of each label as the current device sets it
+device_text_width <- function(texts, scale) {
+  vapply(
+    seq_len(nrow(texts)),
+    function(i) {
+      g <- grid::textGrob(
+        texts$label[i],
+        gp = grid::gpar(
+          fontsize = texts$size[i] * scale * 72,
+          fontfamily = texts$family[i]
+        )
+      )
+      grid::convertWidth(grid::grobWidth(g), "inches", valueOnly = TRUE)
+    },
+    numeric(1)
   )
 }
 

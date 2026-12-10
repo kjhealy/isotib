@@ -34,3 +34,34 @@ test_that("the figure is scaled to fit and centred", {
   expect_equal(mean(range(x)), 2)
   expect_equal(mean(range(y)), 1)
 })
+
+test_that("fit_scene() refits to label widths measured on the device", {
+  x <- iso_compose(
+    isotib_dim(2, 3) |> iso_labels(),
+    isotib_dim(2, 3),
+    labels = "a long label for the arrow",
+    direction = "vertical"
+  )
+  with_null_device({
+    s <- scene(x)
+    fitted <- fit_scene(s, width = 3, height = 3 * iso_asp(x))
+    texts <- fitted$scene$texts
+    expect_equal(
+      texts$width,
+      device_text_width(texts, fitted$scale) / fitted$scale,
+      tolerance = 0.01
+    )
+    corners <- text_corners(texts)
+    bbox <- fitted$scene$bbox
+    expect_true(all(corners$u >= bbox$u[1] & corners$u <= bbox$u[2]))
+    expect_lte(diff(bbox$u) * fitted$scale, 3 + 1e-8)
+    expect_lte(diff(bbox$v) * fitted$scale, 3 * iso_asp(x) + 1e-8)
+  })
+})
+
+test_that("fit_scene() leaves scenes without text alone", {
+  s <- scene(isotib_dim(2, 2))
+  fitted <- fit_scene(s, width = 2, height = 2)
+  expect_equal(fitted$scene, s)
+  expect_equal(fitted$scale, fit_scale(s$bbox, 2, 2))
+})

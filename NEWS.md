@@ -1,5 +1,7 @@
 # isotib 0.4.0
 
+* Labels are now measured again on the device that draws them, at the size they are drawn, and the figure is refitted to those widths. The Cairo PDF device sets small text wider than its font metrics suggest, which clipped labels at the edge of some PDFs.
+
 * New `iso_step()` applies any data frame function to an isotib and follows each row through it, so rows keep their colours and labels after being filtered, sorted, or sliced. New and changed columns are highlighted. With `.dropped = "ghost"`, removed rows stay in place as faded cubes; how faded is set by the new `ghost` setting in `iso_theme()`. New `iso_filter()`, `iso_arrange()`, `iso_select()`, `iso_slice()`, and `iso_drop_na()` wrap the common cases.
 
 * New `iso_colour()` (and `iso_color()`) paints rows by their value in one column without grouping or reordering them. A colour vector named by value keeps colours the same from one table to the next.
