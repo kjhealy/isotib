@@ -184,6 +184,46 @@ iso_branch(
 )
 ```
 
+## Combining and reshaping tables
+
+`iso_bind_rows()`, `iso_bind_cols()`, `iso_join()`, `iso_pivot_longer()`, and `iso_pivot_wider()` take isotibs and return the picture of the result. Every cell keeps the colour of the cell it came from, so the parts of a result can be traced back to its inputs. Cells the operation fills with `NA` get the theme's `missing` colour. `iso_merge()` draws several inputs leading into one result.
+
+```{r, fig.width = 7}
+people <- tibble(name = c("Ana", "Ben", "Cai", "Dee"), dept = c("A", "B", "C", "A")) |>
+  isotib() |>
+  iso_highlight(fill = "#FFFFBF") |>
+  iso_labels(rows = FALSE)
+depts <- tibble(dept = c("A", "B", "D"), floor = c(1, 2, 4)) |>
+  isotib() |>
+  iso_highlight(fill = "#FFBFFF") |>
+  iso_labels(rows = FALSE)
+
+iso_merge(
+  people,
+  depts,
+  into = iso_join(people, depts, by = "dept", type = "full"),
+  label = "full_join()"
+)
+```
+
+Pivoting moves each value with its colour, so a value can be followed from the wide table to the long one and back.
+
+```{r, fig.width = 8, eval = requireNamespace("socviz", quietly = TRUE) && requireNamespace("tidyr", quietly = TRUE)}
+wide <- tibble(country = c("Australia", "Japan"), `2016` = c(82.5, 84.1), `2017` = c(82.6, 84.2)) |>
+  isotib() |>
+  iso_highlight(cols = `2016`, fill = "#FFFFBF") |>
+  iso_highlight(cols = `2017`, fill = "#FFBFFF") |>
+  iso_labels(rows = FALSE)
+long <- iso_pivot_longer(wide, -country, names_to = "year", values_to = "life_exp")
+
+iso_compose(
+  wide,
+  long,
+  iso_pivot_wider(long, names_from = year, values_from = life_exp),
+  labels = c("pivot_longer()", "pivot_wider()")
+)
+```
+
 ## Schematic tables
 
 `isotib_dim()` makes a table from dimensions alone. `iso_highlight()` paints any block of cells.

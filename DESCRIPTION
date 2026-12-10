@@ -38,6 +38,7 @@ Suggests:
     socviz,
     svglite (< 2.3.0),
     testthat (>= 3.0.0),
+    tidyr,
     withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr

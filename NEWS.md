@@ -1,5 +1,9 @@
 # isotib 0.4.0
 
+* New `iso_bind_rows()`, `iso_bind_cols()`, `iso_join()`, `iso_pivot_longer()`, and `iso_pivot_wider()` combine and reshape isotibs. Every cell of the result keeps the colour of the cell it came from, and cells the operation fills with `NA` are painted with the new `missing` colour in `iso_theme()`. `iso_join()` covers left, inner, right, full, semi, and anti joins; the filtering joins can leave the rows they drop as ghosts. The pivots need tidyr.
+
+* New `iso_merge()` stacks several inputs on the left with arrows that converge on one result, the counterpart of `iso_branch()` for joins and binds.
+
 * Labels are now measured again on the device that draws them, at the size they are drawn, and the figure is refitted to those widths. The Cairo PDF device sets small text wider than its font metrics suggest, which clipped labels at the edge of some PDFs.
 
 * New `iso_step()` applies any data frame function to an isotib and follows each row through it, so rows keep their colours and labels after being filtered, sorted, or sliced. New and changed columns are highlighted. With `.dropped = "ghost"`, removed rows stay in place as faded cubes; how faded is set by the new `ghost` setting in `iso_theme()`. New `iso_filter()`, `iso_arrange()`, `iso_select()`, `iso_slice()`, and `iso_drop_na()` wrap the common cases.

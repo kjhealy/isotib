@@ -28,6 +28,13 @@ reference:
   - iso_across
   - iso_compose
   - iso_branch
+- title: Combine and reshape
+  desc: Bind, join, and pivot tables, with every cell keeping the colour of the cell it came from.
+  contents:
+  - iso_bind_rows
+  - iso_join
+  - iso_pivot_longer
+  - iso_merge
 - title: Output
   desc: Draw, save, and size figures.
   contents:

@@ -8,6 +8,7 @@ iso_theme(
   x,
   fill = NULL,
   highlight = NULL,
+  missing = NULL,
   outline = NULL,
   outline_width = NULL,
   shade = NULL,
@@ -27,6 +28,10 @@ that still have the previous base colour.}
 
 \item{highlight}{Default colour for \code{\link[=iso_highlight]{iso_highlight()}}, \code{\link[=iso_mutate]{iso_mutate()}},
 \code{\link[=iso_summarize]{iso_summarize()}}, and \code{\link[=iso_across]{iso_across()}}.}
+
+\item{missing}{Colour for cells that a bind, join, or pivot fills with
+\code{NA} because no input supplied a value, as in \code{\link[=iso_bind_rows]{iso_bind_rows()}},
+\code{\link[=iso_join]{iso_join()}}, and \code{\link[=iso_pivot_wider]{iso_pivot_wider()}}.}
 
 \item{outline}{Colour of cube outlines.}
 

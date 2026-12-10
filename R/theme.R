@@ -8,6 +8,9 @@
 #'   that still have the previous base colour.
 #' @param highlight Default colour for [iso_highlight()], [iso_mutate()],
 #'   [iso_summarize()], and [iso_across()].
+#' @param missing Colour for cells that a bind, join, or pivot fills with
+#'   `NA` because no input supplied a value, as in [iso_bind_rows()],
+#'   [iso_join()], and [iso_pivot_wider()].
 #' @param outline Colour of cube outlines.
 #' @param outline_width Width of cube outlines, as a fraction of a cube side.
 #' @param shade Numeric vector of length two: how much to darken the top and
@@ -35,6 +38,7 @@ iso_theme <- function(
   x,
   fill = NULL,
   highlight = NULL,
+  missing = NULL,
   outline = NULL,
   outline_width = NULL,
   shade = NULL,
@@ -49,6 +53,7 @@ iso_theme <- function(
   new <- compact(list(
     fill = fill,
     highlight = highlight,
+    missing = missing,
     outline = outline,
     outline_width = outline_width,
     shade = shade,
@@ -112,6 +117,7 @@ base_theme <- function() {
   list(
     fill = "#D9DCE1",
     highlight = "#F28E2B",
+    missing = "#F2A0A0",
     outline = "#22262B",
     outline_width = 0.03,
     shade = c(0.12, 0.3),
@@ -128,6 +134,7 @@ base_theme <- function() {
 check_theme <- function(theme, call = caller_env()) {
   check_colours(theme$fill, arg = "fill", call = call)
   check_colours(theme$highlight, arg = "highlight", call = call)
+  check_colours(theme$missing, arg = "missing", call = call)
   check_colours(theme$outline, arg = "outline", call = call)
   check_colours(theme$label_colour, arg = "label_colour", call = call)
   shade <- theme$shade
