@@ -10,6 +10,7 @@ iso_theme(
   x,
   fill = NULL,
   highlight = NULL,
+  missing = NULL,
   outline = NULL,
   outline_width = NULL,
   shade = NULL,
@@ -41,6 +42,15 @@ iso_theme(
   [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md),
   and
   [`iso_across()`](https://kjhealy.github.io/isotib/reference/iso_across.md).
+
+- missing:
+
+  Colour for cells that a bind, join, or pivot fills with `NA` because
+  no input supplied a value, as in
+  [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
+  [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
+  and
+  [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md).
 
 - outline:
 

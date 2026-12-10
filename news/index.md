@@ -2,6 +2,28 @@
 
 ## isotib 0.4.0
 
+- New
+  [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
+  [`iso_bind_cols()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
+  [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
+  [`iso_pivot_longer()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md),
+  and
+  [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
+  combine and reshape isotibs. Every cell of the result keeps the colour
+  of the cell it came from, and cells the operation fills with `NA` are
+  painted with the new `missing` colour in
+  [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
+  [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md)
+  covers left, inner, right, full, semi, and anti joins; the filtering
+  joins can leave the rows they drop as ghosts. The pivots need tidyr.
+
+- New
+  [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
+  stacks several inputs on the left with arrows that converge on one
+  result, the counterpart of
+  [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
+  for joins and binds.
+
 - Labels are now measured again on the device that draws them, at the
   size they are drawn, and the figure is refitted to those widths. The
   Cairo PDF device sets small text wider than its font metrics suggest,

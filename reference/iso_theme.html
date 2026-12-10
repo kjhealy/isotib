@@ -47,6 +47,7 @@ the side of a cube, so a figure looks the same at any output size.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  fill <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  highlight <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  missing <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  outline <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  outline_width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  shade <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -75,6 +76,12 @@ that still have the previous base colour.</p></dd>
 <dt id="arg-highlight">highlight<a class="anchor" aria-label="anchor" href="#arg-highlight"></a></dt>
 <dd><p>Default colour for <code><a href="iso_highlight.html">iso_highlight()</a></code>, <code><a href="iso_mutate.html">iso_mutate()</a></code>,
 <code><a href="iso_summarize.html">iso_summarize()</a></code>, and <code><a href="iso_across.html">iso_across()</a></code>.</p></dd>
+
+
+<dt id="arg-missing">missing<a class="anchor" aria-label="anchor" href="#arg-missing"></a></dt>
+<dd><p>Colour for cells that a bind, join, or pivot fills with
+<code>NA</code> because no input supplied a value, as in <code><a href="iso_bind_rows.html">iso_bind_rows()</a></code>,
+<code><a href="iso_join.html">iso_join()</a></code>, and <code><a href="iso_pivot_longer.html">iso_pivot_wider()</a></code>.</p></dd>
 
 
 <dt id="arg-outline">outline<a class="anchor" aria-label="anchor" href="#arg-outline"></a></dt>

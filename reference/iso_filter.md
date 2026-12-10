@@ -7,8 +7,9 @@ for the steps that most often come between a table and its summary:
 [`dplyr::arrange()`](https://dplyr.tidyverse.org/reference/arrange.html),
 [`dplyr::select()`](https://dplyr.tidyverse.org/reference/select.html),
 [`dplyr::slice()`](https://dplyr.tidyverse.org/reference/slice.html),
-and dropping rows with missing values, as `tidyr::drop_na()` does. Rows
-keep their colours and labels through each step.
+and dropping rows with missing values, as
+[`tidyr::drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
+does. Rows keep their colours and labels through each step.
 
 ## Usage
 

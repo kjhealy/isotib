@@ -246,6 +246,64 @@ iso_branch(
 
 ![](isotib_files/figure-html/unnamed-chunk-12-1.png)
 
+## Combining and reshaping tables
+
+[`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
+[`iso_bind_cols()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
+[`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
+[`iso_pivot_longer()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md),
+and
+[`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
+take isotibs and return the picture of the result. Every cell keeps the
+colour of the cell it came from, so the parts of a result can be traced
+back to its inputs. Cells the operation fills with `NA` get the theme’s
+`missing` colour.
+[`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
+draws several inputs leading into one result.
+
+``` r
+
+people <- tibble(name = c("Ana", "Ben", "Cai", "Dee"), dept = c("A", "B", "C", "A")) |>
+  isotib() |>
+  iso_highlight(fill = "#FFFFBF") |>
+  iso_labels(rows = FALSE)
+depts <- tibble(dept = c("A", "B", "D"), floor = c(1, 2, 4)) |>
+  isotib() |>
+  iso_highlight(fill = "#FFBFFF") |>
+  iso_labels(rows = FALSE)
+
+iso_merge(
+  people,
+  depts,
+  into = iso_join(people, depts, by = "dept", type = "full"),
+  label = "full_join()"
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-13-1.png)
+
+Pivoting moves each value with its colour, so a value can be followed
+from the wide table to the long one and back.
+
+``` r
+
+wide <- tibble(country = c("Australia", "Japan"), `2016` = c(82.5, 84.1), `2017` = c(82.6, 84.2)) |>
+  isotib() |>
+  iso_highlight(cols = `2016`, fill = "#FFFFBF") |>
+  iso_highlight(cols = `2017`, fill = "#FFBFFF") |>
+  iso_labels(rows = FALSE)
+long <- iso_pivot_longer(wide, -country, names_to = "year", values_to = "life_exp")
+
+iso_compose(
+  wide,
+  long,
+  iso_pivot_wider(long, names_from = year, values_from = life_exp),
+  labels = c("pivot_longer()", "pivot_wider()")
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-14-1.png)
+
 ## Schematic tables
 
 [`isotib_dim()`](https://kjhealy.github.io/isotib/reference/isotib_dim.md)
@@ -262,7 +320,7 @@ isotib_dim(8, 6) |>
   iso_labels()
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-13-1.png)
+![](isotib_files/figure-html/unnamed-chunk-15-1.png)
 
 ## Picking out cells
 
@@ -279,7 +337,7 @@ gss |>
   iso_labels(rows = id, types = TRUE)
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-14-1.png)
+![](isotib_files/figure-html/unnamed-chunk-16-1.png)
 
 `types = TRUE` adds each column’s type to its label. A column named in
 `rows` supplies the row labels and is left out of the picture.
@@ -297,7 +355,7 @@ x |>
   iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-15-1.png)
+![](isotib_files/figure-html/unnamed-chunk-17-1.png)
 
 Column labels are slanted along the depth axis by default, so that each
 one lines up with its own column. `col_label_style = "flat"` makes them
@@ -309,7 +367,7 @@ x |>
   iso_theme(col_label_style = "flat")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-16-1.png)
+![](isotib_files/figure-html/unnamed-chunk-18-1.png)
 
 [`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
 gives every isotib created afterwards the same starting theme, so a set

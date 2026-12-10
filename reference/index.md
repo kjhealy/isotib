@@ -55,6 +55,22 @@ stacked, or branching.
 - [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md)
   : Branch from one isotib to several results
 
+## Combine and reshape
+
+Bind, join, and pivot tables, with every cell keeping the colour of the
+cell it came from.
+
+- [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md)
+  [`iso_bind_cols()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md)
+  : Show the result of binding tables by rows or by columns
+- [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md)
+  : Show the result of a join
+- [`iso_pivot_longer()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
+  [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
+  : Show the result of pivoting longer or wider
+- [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
+  : Merge several isotibs into one result
+
 ## Output
 
 Draw, save, and size figures.
