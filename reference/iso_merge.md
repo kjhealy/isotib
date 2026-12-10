@@ -1,10 +1,10 @@
 # Merge several isotibs into one result
 
-Stacks the inputs on the left and places the result on the right, with
-an arrow from each input that joins the others and leads on to the
-result. It is the counterpart of
-[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md),
-for operations that take several tables and return one, such as
+Stacks the inputs on the left and places the result on the right. An
+arrow from each input joins the others and continues to the result.
+`iso_merge()` is the counterpart of
+[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md).
+Use it for operations that take several tables and return one, such as
 [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
 [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
 and
@@ -41,8 +41,8 @@ iso_merge(..., into, label = NULL, gap = 2, spacing = 1.5)
 
 ## Value
 
-An `isotib_compose` object, which is drawn when printed and can be
-passed to
+An `isotib_compose` object. Printing the object draws it. It can also go
+to
 [`isotib_grob()`](https://kjhealy.github.io/isotib/reference/isotib_grob.md),
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md),
 [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md),

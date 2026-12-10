@@ -63,9 +63,9 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://kjhealy.github.io/isotib">isotib</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 <p>An isotib is a description of a picture: a table whose cells are
-cubes, with rows and columns that can be grouped. Functions that start
-with <code>iso_</code> take an isotib and return a modified one, so a
-figure is built up with the pipe.</p>
+cubes, with rows and columns that you can group. Functions whose names
+start with <code>iso_</code> take an isotib and return a changed one.
+Thus you build a figure one step at a time with the pipe.</p>
 <div class="section level2">
 <h2 id="from-data-to-a-picture">From data to a picture<a class="anchor" aria-label="anchor" href="#from-data-to-a-picture"></a>
 </h2>
@@ -85,10 +85,10 @@ from a subset of the data.</p>
 <div class="section level2">
 <h2 id="separating-rows">Separating rows<a class="anchor" aria-label="anchor" href="#separating-rows"></a>
 </h2>
-<p>Rows are separated into groups with <code><a href="../reference/iso_rows.html">iso_rows()</a></code>, or by
-passing a grouped data frame to <code><a href="../reference/isotib.html">isotib()</a></code>. Groups are shown
-by a gap, by colour, or both. Rows are rearranged so that the members of
-a group sit together.</p>
+<p>To separate rows into groups, use <code><a href="../reference/iso_rows.html">iso_rows()</a></code>, or give a
+grouped data frame to <code><a href="../reference/isotib.html">isotib()</a></code>. A gap, a colour, or both
+show the groups. The rows move so that the members of each group sit
+together.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="va">gss</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_labels.html">iso_labels</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -101,10 +101,11 @@ a group sit together.</p>
 <h2 id="colouring-rows-without-moving-them">Colouring rows without moving them<a class="anchor" aria-label="anchor" href="#colouring-rows-without-moving-them"></a>
 </h2>
 <p><code><a href="../reference/iso_colour.html">iso_colour()</a></code> paints each row by its value in one column,
-and leaves the rows where they are. It shows group membership before the
-groups are separated, and keeps rows recognisable through steps that
-filter or reorder them. A colour vector named by value gives each value
-the same colour in every table.</p>
+and leaves the rows where they are. Use it to show the group of each row
+before <code><a href="../reference/iso_rows.html">iso_rows()</a></code> separates the groups. Use it also to keep
+rows recognisable through steps that filter or reorder them. A colour
+vector named by value gives each value the same colour in every
+table.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sex_fill</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Male <span class="op">=</span> <span class="st">"#FFFFBF"</span>, Female <span class="op">=</span> <span class="st">"#FFBFFF"</span><span class="op">)</span></span>
 <span></span>
@@ -118,8 +119,8 @@ the same colour in every table.</p>
 <h2 id="separating-columns">Separating columns<a class="anchor" aria-label="anchor" href="#separating-columns"></a>
 </h2>
 <p><code><a href="../reference/iso_cols.html">iso_cols()</a></code> takes one tidyselect expression per group, or
-groups columns by their type. Columns stay where they are; gaps open
-wherever neighbouring columns are in different groups.</p>
+groups columns by their type. Columns stay where they are. A gap opens
+wherever two neighbouring columns are in different groups.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/iso_cols.html">iso_cols</a></span><span class="op">(</span>by <span class="op">=</span> <span class="st">"type"</span>, fill <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/iso_cols.html">iso_cols</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">age</span><span class="op">)</span>, gap <span class="op">=</span> <span class="fl">0</span>, fill <span class="op">=</span> <span class="st">"lightblue"</span><span class="op">)</span></span></code></pre></div>
@@ -131,8 +132,8 @@ wherever neighbouring columns are in different groups.</p>
 <p><code><a href="../reference/iso_filter.html">iso_filter()</a></code>, <code><a href="../reference/iso_filter.html">iso_arrange()</a></code>,
 <code><a href="../reference/iso_filter.html">iso_select()</a></code>, <code><a href="../reference/iso_filter.html">iso_slice()</a></code>, and
 <code><a href="../reference/iso_filter.html">iso_drop_na()</a></code> show the steps that usually come before
-grouping. Every row keeps its colour and label wherever it ends up, so
-it can be followed from one panel to the next. With
+grouping. Every row keeps its colour and label in its new position, so
+you can follow it from one panel to the next. With
 <code>.dropped = "ghost"</code>, rows that a step removes stay in place
 as faded cubes. <code><a href="../reference/iso_step.html">iso_step()</a></code> does the same for any function
 that takes and returns a data frame.</p>
@@ -159,8 +160,8 @@ that takes and returns a data frame.</p>
 </h2>
 <p><code><a href="../reference/iso_summarize.html">iso_summarize()</a></code> and <code><a href="../reference/iso_mutate.html">iso_mutate()</a></code> apply the
 dplyr verb to the data behind the isotib, by its row groups, and return
-an isotib of the result. Group colours carry through, and new or changed
-columns are highlighted.</p>
+an isotib of the result. Group colours stay the same, and new or changed
+columns get the highlight colour.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">split</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="va">gss</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, fill <span class="op">=</span> <span class="cn">TRUE</span>, cols <span class="op">=</span> <span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -180,9 +181,9 @@ columns are highlighted.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="768"></p>
 <p>Like <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code>, <code><a href="../reference/iso_summarize.html">iso_summarize()</a></code>
-drops the last grouping variable by default, so a chain of summaries
-peels the groups off one at a time. The groups that are left keep their
-gaps. <code>.groups</code> changes this as it does in dplyr.</p>
+drops the last grouping variable by default. Thus a chain of summaries
+removes one grouping variable at a time. The groups that remain keep
+their gaps. <code>.groups</code> changes this as it does in dplyr.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">counted</span> <span class="op">&lt;-</span> <span class="va">gss</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">sex</span>, <span class="va">degree</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -216,9 +217,9 @@ on.</p>
 <div class="section level2">
 <h2 id="stacking-and-branching">Stacking and branching<a class="anchor" aria-label="anchor" href="#stacking-and-branching"></a>
 </h2>
-<p>Compositions can be panels of other compositions, and
+<p>A composition can be a panel of another composition.
 <code>direction = "vertical"</code> stacks panels from top to bottom.
-Everything in the figure is drawn at one cube size.</p>
+All panels in the figure use one cube size.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">small</span> <span class="op">&lt;-</span> <span class="va">gss</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -255,8 +256,8 @@ input once, with an arrow to each result.</p>
 <p><code><a href="../reference/iso_bind_rows.html">iso_bind_rows()</a></code>, <code><a href="../reference/iso_bind_rows.html">iso_bind_cols()</a></code>,
 <code><a href="../reference/iso_join.html">iso_join()</a></code>, <code><a href="../reference/iso_pivot_longer.html">iso_pivot_longer()</a></code>, and
 <code><a href="../reference/iso_pivot_longer.html">iso_pivot_wider()</a></code> take isotibs and return the picture of
-the result. Every cell keeps the colour of the cell it came from, so the
-parts of a result can be traced back to its inputs. Cells the operation
+the result. Every cell keeps the colour of the cell it came from, so you
+can trace each part of a result back to its input. Cells the operation
 fills with <code>NA</code> get the theme’s <code>missing</code> colour.
 <code><a href="../reference/iso_merge.html">iso_merge()</a></code> draws several inputs leading into one
 result.</p>
@@ -277,8 +278,8 @@ result.</p>
 <span>  label <span class="op">=</span> <span class="st">"full_join()"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="672"></p>
-<p>Pivoting moves each value with its colour, so a value can be followed
-from the wide table to the long one and back.</p>
+<p>Each value moves with its colour when you pivot, so you can follow a
+value from the wide table to the long table and back.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Australia"</span>, <span class="st">"Japan"</span><span class="op">)</span>, `2016` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.5</span>, <span class="fl">84.1</span><span class="op">)</span>, `2017` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.6</span>, <span class="fl">84.2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -322,8 +323,8 @@ pass a test, such as the missing ones.</p>
 <span>  <span class="fu"><a href="../reference/iso_labels.html">iso_labels</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="va">id</span>, types <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="45%"></p>
 <p><code>types = TRUE</code> adds each column’s type to its label. A
-column named in <code>rows</code> supplies the row labels and is left
-out of the picture.</p>
+column named in <code>rows</code> supplies the row labels, and
+<code><a href="../reference/iso_labels.html">iso_labels()</a></code> removes it from the picture.</p>
 </div>
 <div class="section level2">
 <h2 id="appearance-and-output">Appearance and output<a class="anchor" aria-label="anchor" href="#appearance-and-output"></a>
@@ -336,21 +337,22 @@ size.</p>
 <span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, gap <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_theme.html">iso_theme</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#F3E9D2"</span>, depth <span class="op">=</span> <span class="fl">0.4</span>, outline <span class="op">=</span> <span class="st">"#5B4636"</span>, label_colour <span class="op">=</span> <span class="st">"#5B4636"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="45%"></p>
-<p>Column labels are slanted along the depth axis by default, so that
-each one lines up with its own column.
-<code>col_label_style = "flat"</code> makes them horizontal.</p>
+<p>By default, column labels slant along the depth axis, so that each
+label lines up with its column. <code>col_label_style = "flat"</code>
+makes them horizontal.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_theme.html">iso_theme</a></span><span class="op">(</span>col_label_style <span class="op">=</span> <span class="st">"flat"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="45%"></p>
-<p><code><a href="../reference/iso_theme_set.html">iso_theme_set()</a></code> gives every isotib created afterwards
-the same starting theme, so a set of figures can share one look without
-calling <code><a href="../reference/iso_theme.html">iso_theme()</a></code> on each.</p>
+<p><code><a href="../reference/iso_theme_set.html">iso_theme_set()</a></code> gives the same starting theme to every
+isotib that you make after the call. Thus a set of figures can share one
+look without a call to <code><a href="../reference/iso_theme.html">iso_theme()</a></code> for each.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_theme_set.html">iso_theme_set</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#EBEBEB"</span>, highlight <span class="op">=</span> <span class="st">"#7FCAFF"</span>, depth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/iso_save.html">iso_save()</a></code> writes PNG, PDF, or SVG, to one file or to
-several at once. Only the width is needed; the height follows from the
-figure’s aspect ratio, available from <code><a href="../reference/iso_asp.html">iso_asp()</a></code>.</p>
+several at once. Give only the width. <code><a href="../reference/iso_save.html">iso_save()</a></code> calculates
+the height from the aspect ratio of the figure, which
+<code><a href="../reference/iso_asp.html">iso_asp()</a></code> also returns.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

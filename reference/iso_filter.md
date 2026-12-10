@@ -2,12 +2,14 @@
 
 Wrappers around
 [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
-for the steps that most often come between a table and its summary:
+for the steps that usually come between a table and its summary. They
+apply
 [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html),
 [`dplyr::arrange()`](https://dplyr.tidyverse.org/reference/arrange.html),
 [`dplyr::select()`](https://dplyr.tidyverse.org/reference/select.html),
+and
 [`dplyr::slice()`](https://dplyr.tidyverse.org/reference/slice.html),
-and dropping rows with missing values, as
+and remove rows with missing values as
 [`tidyr::drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
 does. Rows keep their colours and labels through each step.
 
@@ -33,21 +35,21 @@ iso_drop_na(x, ..., .dropped = NULL)
 
 - ...:
 
-  Arguments passed on to the dplyr verb: conditions for `iso_filter()`,
+  Arguments for the dplyr verb. These are conditions for `iso_filter()`,
   sort keys for `iso_arrange()`, a selection for `iso_select()`, and row
   positions for `iso_slice()`. For `iso_drop_na()`,
   \<[`tidy-select`](https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html)\>
-  columns to look for missing values in; with none, all columns are
-  checked.
+  the columns to check for missing values. With none, `iso_drop_na()`
+  checks all columns.
 
 - .dropped:
 
-  What to do with rows the step removes. `"remove"` leaves them out.
-  `"ghost"` keeps them in place as faded cubes, to show what was taken
-  away. How faded is set by `ghost` in
+  What to do with rows that the step removes. `"remove"` leaves them
+  out. `"ghost"` keeps them in place as faded cubes, to show what the
+  step removed. Set how faded with `ghost` in
   [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
-  Ghost rows are only for display: the next step that works on the data
-  leaves them out.
+  Ghost rows only appear in the picture. The next step that works on the
+  data leaves them out.
 
 ## Value
 
@@ -55,9 +57,9 @@ An isotib.
 
 ## Details
 
-`iso_arrange()` follows dplyr in ignoring row groups when sorting, but
-the picture of a grouped table always keeps each group together, so rows
-are sorted within their groups.
+Like dplyr, `iso_arrange()` ignores row groups when it sorts. But the
+picture of a grouped table always keeps each group together, so the rows
+of each group stay together in sorted order.
 
 ## Examples
 

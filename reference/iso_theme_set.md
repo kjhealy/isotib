@@ -1,9 +1,9 @@
 # Set default appearance for new isotibs
 
-Sets theme values that every isotib created afterwards in the session
-starts with, so that a set of figures can share one look without calling
+Sets the theme values that every isotib starts with, for the rest of the
+session. Thus a set of figures can share one look without a call to
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
-on each. Values not given take the package defaults.
+for each. Values that you do not give take the package defaults.
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
 still overrides them for a single isotib.
 
@@ -22,12 +22,12 @@ iso_theme_set(...)
 
 ## Value
 
-The previous defaults, invisibly, as a list that can be spliced back in
-with `iso_theme_set(!!!old)`.
+The previous defaults, invisibly, as a list. Use `iso_theme_set(!!!old)`
+to restore them.
 
 ## Details
 
-Each call replaces the previous defaults; it does not add to them. Call
+Each call replaces the previous defaults. It does not add to them. Call
 it with no arguments to go back to the package defaults.
 
 ## Examples

@@ -1,8 +1,8 @@
 # Turn an isotib into a grob
 
-The grob scales itself to fill the viewport it is drawn in while keeping
-its aspect ratio, so cubes, outlines, and labels stay in proportion at
-any size. Use
+The grob scales itself to fill the viewport that holds it, and keeps its
+aspect ratio. Thus cubes, outlines, and labels stay in proportion at any
+size. Use
 [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md) to
 get that aspect ratio.
 

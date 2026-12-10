@@ -1,11 +1,11 @@
 # Show the result of binding tables by rows or by columns
 
-`iso_bind_rows()` stacks isotibs as
+`iso_bind_rows()` stacks isotibs in the same way that
 [`dplyr::bind_rows()`](https://dplyr.tidyverse.org/reference/bind_rows.html)
-stacks data frames, and `iso_bind_cols()` puts them side by side as
+stacks data frames. `iso_bind_cols()` puts isotibs side by side, as
 [`dplyr::bind_cols()`](https://dplyr.tidyverse.org/reference/bind_cols.html)
-does. Every cell of the result keeps the colour it had in the table it
-came from, so the pieces can still be told apart.
+does. Every cell of the result keeps the colour it had in its source
+table, so the pieces stay distinct.
 
 ## Usage
 
@@ -19,8 +19,8 @@ iso_bind_cols(...)
 
 - ...:
 
-  Isotibs to bind, or a single list of them. For `iso_bind_rows()`,
-  names are used as the values of the `.id` column.
+  Isotibs to bind, or a single list of them. For `iso_bind_rows()`, the
+  names become the values of the `.id` column.
 
 - .id:
 
@@ -40,11 +40,11 @@ An isotib.
 
 ## Details
 
-`iso_bind_rows()` matches columns by name. Where a table lacks a column
-that another has, its rows get `NA` in that column, and those cells are
-painted with the `missing` colour set in
+`iso_bind_rows()` matches columns by name. If a table does not have a
+column that another table has, its rows get `NA` in that column. Those
+cells get the `missing` colour set in
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
-A column made by `.id` is new and is highlighted.
+A column that `.id` makes is new, and gets the highlight colour.
 
 The result takes its theme and options from the first isotib.
 

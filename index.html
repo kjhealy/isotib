@@ -51,7 +51,7 @@
 </h1></div>
 <!-- badges: start -->
 
-<p>isotib draws isometric pictures of tibbles in which every cell is a cube. Rows and columns can be split into groups and told apart by gaps, by colour, or both, which makes it possible to draw what split-apply-combine operations do to a table. The package was inspired by the much more general <a href="https://github.com/coolbutuseless/isocubes" class="external-link">isocubes</a> package, which I’d been using to implement these diagrams for use in teaching.</p>
+<p>isotib draws isometric pictures of tibbles in which every cell is a cube. You can split rows and columns into groups, and show the groups with gaps, with colour, or with both. Thus isotib can draw what split-apply-combine operations do to a table. The much more general <a href="https://github.com/coolbutuseless/isocubes" class="external-link">isocubes</a> package inspired isotib. I used isocubes to make these diagrams for teaching.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -63,7 +63,7 @@
 <div class="section level2">
 <h2 id="a-tibble-as-cubes">A tibble as cubes<a class="anchor" aria-label="anchor" href="#a-tibble-as-cubes"></a>
 </h2>
-<p><code><a href="reference/isotib.html">isotib()</a></code> takes a data frame, usually a small piece of a larger one. Nothing is drawn until the object is printed.</p>
+<p><code><a href="reference/isotib.html">isotib()</a></code> takes a data frame, usually a small piece of a larger one. isotib draws nothing until you print the object.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://kjhealy.github.io/isotib">isotib</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -81,7 +81,7 @@
 <div class="section level2">
 <h2 id="groups-of-rows-and-columns">Groups of rows and columns<a class="anchor" aria-label="anchor" href="#groups-of-rows-and-columns"></a>
 </h2>
-<p>A grouped data frame becomes an isotib with row groups. <code><a href="reference/iso_rows.html">iso_rows()</a></code> and <code><a href="reference/iso_cols.html">iso_cols()</a></code> control the grouping and how the groups are separated.</p>
+<p>A grouped data frame becomes an isotib with row groups. <code><a href="reference/iso_rows.html">iso_rows()</a></code> and <code><a href="reference/iso_cols.html">iso_cols()</a></code> control the grouping, and how gaps and colours show the groups.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grouped</span> <span class="op">&lt;-</span> <span class="va">gss</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -136,7 +136,7 @@
 <div class="section level2">
 <h2 id="output">Output<a class="anchor" aria-label="anchor" href="#output"></a>
 </h2>
-<p><code><a href="reference/iso_save.html">iso_save()</a></code> derives the image height from its width, so saved figures need no cropping. In knitr and Quarto documents the same thing happens automatically. <code><a href="reference/isotib_grob.html">isotib_grob()</a></code> returns a grid grob for use in other layouts.</p>
+<p><code><a href="reference/iso_save.html">iso_save()</a></code> calculates the image height from its width, so saved figures need no cropping. knitr and Quarto documents set the figure height in the same way, automatically. <code><a href="reference/isotib_grob.html">isotib_grob()</a></code> returns a grid grob for use in other layouts.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

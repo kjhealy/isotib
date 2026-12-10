@@ -79,9 +79,9 @@ that still have the previous base colour.</p></dd>
 
 
 <dt id="arg-missing">missing<a class="anchor" aria-label="anchor" href="#arg-missing"></a></dt>
-<dd><p>Colour for cells that a bind, join, or pivot fills with
-<code>NA</code> because no input supplied a value, as in <code><a href="iso_bind_rows.html">iso_bind_rows()</a></code>,
-<code><a href="iso_join.html">iso_join()</a></code>, and <code><a href="iso_pivot_longer.html">iso_pivot_wider()</a></code>.</p></dd>
+<dd><p>Colour for cells that a bind, join, or pivot fills with <code>NA</code>
+because no input supplied a value. See <code><a href="iso_bind_rows.html">iso_bind_rows()</a></code>, <code><a href="iso_join.html">iso_join()</a></code>, and
+<code><a href="iso_pivot_longer.html">iso_pivot_wider()</a></code>.</p></dd>
 
 
 <dt id="arg-outline">outline<a class="anchor" aria-label="anchor" href="#arg-outline"></a></dt>
@@ -115,13 +115,12 @@ lighten.</p></dd>
 
 
 <dt id="arg-ghost">ghost<a class="anchor" aria-label="anchor" href="#arg-ghost"></a></dt>
-<dd><p>How far ghost rows, left by <code><a href="iso_step.html">iso_step()</a></code> with
-<code>.dropped = "ghost"</code>, are faded towards white: a number between 0 (not
-at all) and 1 (completely).</p></dd>
+<dd><p>How much to fade ghost rows towards white, from 0 (no fade) to 1
+(white). Ghost rows come from <code><a href="iso_step.html">iso_step()</a></code> with <code>.dropped = "ghost"</code>.</p></dd>
 
 
 <dt id="arg-col-label-style">col_label_style<a class="anchor" aria-label="anchor" href="#arg-col-label-style"></a></dt>
-<dd><p>How column labels are placed. <code>"slanted"</code> labels
+<dd><p>How to place column labels. <code>"slanted"</code> labels
 run out from the back edge of each column's top face along the depth
 axis. <code>"flat"</code> labels are horizontal and end at that edge.</p></dd>
 

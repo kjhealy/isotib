@@ -3,8 +3,8 @@
 Runs
 [`dplyr::mutate()`](https://dplyr.tidyverse.org/reference/mutate.html)
 on the data behind an isotib, by its row groups, and returns an isotib
-of the result. Columns that are new or whose values changed are
-highlighted; everything else keeps its appearance.
+of the result. Columns that are new or whose values changed get the
+highlight colour. All other cells keep their appearance.
 
 ## Usage
 

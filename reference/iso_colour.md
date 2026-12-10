@@ -1,10 +1,10 @@
 # Colour rows by the values of a column
 
-Paints each row according to its value in one column, without grouping
-or reordering rows. Use it to show which group a row belongs to before
+Paints each row according to its value in one column. It does not group
+or reorder rows. Use it to show the group of each row before
 [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
-has separated the groups, or to keep a row's colour through a sequence
-of steps that filter or reorder rows.
+separates the groups. Use it also to keep the colour of a row through
+steps that filter or reorder rows.
 
 ## Usage
 
@@ -28,9 +28,10 @@ iso_color(x, by, fill = TRUE, cols = NULL)
 
 - fill:
 
-  `TRUE` for the default palette, a character vector of colours with one
-  per distinct value, a character vector named by value, or a function
-  that takes a number of values and returns that many colours.
+  `TRUE` for the default palette. Otherwise, a character vector of
+  colours, one per distinct value. A character vector named by value
+  also works, as does a function that takes a number of values and
+  returns that many colours.
 
 - cols:
 
@@ -43,11 +44,11 @@ An isotib.
 
 ## Details
 
-With an unnamed `fill`, colours are assigned to values in sorted order,
-or in the order of the levels for a factor. A factor therefore keeps the
-same colours when some of its levels are absent. A named `fill` maps
-each value to a colour directly, which also keeps colours stable from
-one table to the next. Rows whose value is `NA` are left as they are.
+With an unnamed `fill`, `iso_colour()` gives colours to values in sorted
+order, or in the order of the levels of a factor. Thus a factor keeps
+the same colours when some of its levels are absent. A named `fill` maps
+each value to a colour directly. This also keeps colours stable from one
+table to the next. Rows whose value is `NA` keep their current colours.
 
 ## Examples
 

@@ -1,8 +1,8 @@
 # Save an isotib to a file
 
-The height of the image is derived from its width and the aspect ratio
-of the figure, so the result has no surplus whitespace and needs no
-cropping.
+`iso_save()` calculates the height of the image from its width and the
+aspect ratio of the figure. Thus the result has no surplus whitespace
+and needs no cropping.
 
 ## Usage
 
@@ -19,11 +19,11 @@ iso_save(x, file, width = 6, height = NULL, dpi = 300, bg = "white")
 
 - file:
 
-  Output file, or a vector of files to write the same figure to several
-  formats. The extension picks the format: `.png`, `.pdf`, or `.svg`.
-  PDFs are written with the Cairo device where it works, so that any
-  installed font can be used, and with the standard PDF device
-  otherwise.
+  Output file, or a vector of files to write the same figure in several
+  formats. The extension sets the format: `.png`, `.pdf`, or `.svg`.
+  `iso_save()` writes PDFs with the Cairo device where it works, so that
+  any installed font is available. Otherwise it uses the standard PDF
+  device.
 
 - width:
 

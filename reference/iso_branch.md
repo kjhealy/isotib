@@ -37,8 +37,8 @@ iso_branch(from, ..., labels = NULL, gap = 2, spacing = 1.5)
 
 ## Value
 
-An `isotib_compose` object, which is drawn when printed and can be
-passed to
+An `isotib_compose` object. Printing the object draws it. It can also go
+to
 [`isotib_grob()`](https://kjhealy.github.io/isotib/reference/isotib_grob.md),
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md),
 [`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md),

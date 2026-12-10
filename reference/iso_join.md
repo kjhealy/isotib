@@ -1,11 +1,11 @@
 # Show the result of a join
 
-Joins two isotibs as the dplyr join functions join data frames, and
-returns an isotib of the result in which every cell keeps the colour it
-had in the table it came from. Columns from `x` look as they did in `x`,
-row by row, and columns from `y` look as they did in the row of `y` that
-matched. Cells that the join fills with `NA`, because a row had no
-match, are painted with the `missing` colour set in
+Joins two isotibs in the same way that the dplyr join functions join
+data frames. The result is an isotib in which every cell keeps the
+colour it had in its source table. Columns from `x` look as they did in
+`x`, row by row. Columns from `y` look as they did in the matching row
+of `y`. When a row has no match, the join fills cells with `NA`. Those
+cells get the `missing` colour set in
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md).
 
 ## Usage
@@ -31,9 +31,9 @@ iso_join(
 - by:
 
   The columns to join by, as in
-  [`dplyr::left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html):
-  a character vector, a named character vector for keys with different
-  names, or
+  [`dplyr::left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html).
+  Give a character vector, a named character vector for keys with
+  different names, or
   [`dplyr::join_by()`](https://dplyr.tidyverse.org/reference/join_by.html).
   `NULL` joins by all columns with the same name.
 

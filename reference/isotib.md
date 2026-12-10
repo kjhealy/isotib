@@ -1,10 +1,10 @@
 # Create an isotib from a data frame
 
-An isotib is a specification for an isometric picture of a data frame in
-which every cell is a cube. Nothing is drawn until the object is
-printed, turned into a grob with
+An isotib is a specification for an isometric picture of a data frame,
+in which every cell is a cube. Nothing appears until you print the
+object, turn it into a grob with
 [`isotib_grob()`](https://kjhealy.github.io/isotib/reference/isotib_grob.md),
-or saved with
+or save it with
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md).
 
 ## Usage
@@ -29,9 +29,9 @@ An `isotib` object.
 
 ## Details
 
-If `data` is a grouped data frame, its groups become row groups: rows
-are arranged so that each group is contiguous, and groups are separated
-by a gap. Use
+If `data` is a grouped data frame, its groups become row groups.
+`isotib()` arranges the rows so that each group is contiguous, and puts
+a gap between groups. Use
 [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
 to change the gap or to colour the groups.
 

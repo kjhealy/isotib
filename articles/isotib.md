@@ -7,9 +7,9 @@ library(dplyr)
 ```
 
 An isotib is a description of a picture: a table whose cells are cubes,
-with rows and columns that can be grouped. Functions that start with
-`iso_` take an isotib and return a modified one, so a figure is built up
-with the pipe.
+with rows and columns that you can group. Functions whose names start
+with `iso_` take an isotib and return a changed one. Thus you build a
+figure one step at a time with the pipe.
 
 ## From data to a picture
 
@@ -32,12 +32,12 @@ gss |>
 
 ## Separating rows
 
-Rows are separated into groups with
+To separate rows into groups, use
 [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md),
-or by passing a grouped data frame to
-[`isotib()`](https://kjhealy.github.io/isotib/reference/isotib.md).
-Groups are shown by a gap, by colour, or both. Rows are rearranged so
-that the members of a group sit together.
+or give a grouped data frame to
+[`isotib()`](https://kjhealy.github.io/isotib/reference/isotib.md). A
+gap, a colour, or both show the groups. The rows move so that the
+members of each group sit together.
 
 ``` r
 
@@ -54,10 +54,11 @@ x |> iso_rows(by = sex, gap = 0, fill = TRUE, cols = sex)
 
 [`iso_colour()`](https://kjhealy.github.io/isotib/reference/iso_colour.md)
 paints each row by its value in one column, and leaves the rows where
-they are. It shows group membership before the groups are separated, and
-keeps rows recognisable through steps that filter or reorder them. A
-colour vector named by value gives each value the same colour in every
-table.
+they are. Use it to show the group of each row before
+[`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
+separates the groups. Use it also to keep rows recognisable through
+steps that filter or reorder them. A colour vector named by value gives
+each value the same colour in every table.
 
 ``` r
 
@@ -75,7 +76,7 @@ x |>
 
 [`iso_cols()`](https://kjhealy.github.io/isotib/reference/iso_cols.md)
 takes one tidyselect expression per group, or groups columns by their
-type. Columns stay where they are; gaps open wherever neighbouring
+type. Columns stay where they are. A gap opens wherever two neighbouring
 columns are in different groups.
 
 ``` r
@@ -95,7 +96,7 @@ x |> iso_cols(c(year, age), gap = 0, fill = "lightblue")
 and
 [`iso_drop_na()`](https://kjhealy.github.io/isotib/reference/iso_filter.md)
 show the steps that usually come before grouping. Every row keeps its
-colour and label wherever it ends up, so it can be followed from one
+colour and label in its new position, so you can follow it from one
 panel to the next. With `.dropped = "ghost"`, rows that a step removes
 stay in place as faded cubes.
 [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
@@ -128,8 +129,8 @@ iso_compose(
 and
 [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md)
 apply the dplyr verb to the data behind the isotib, by its row groups,
-and return an isotib of the result. Group colours carry through, and new
-or changed columns are highlighted.
+and return an isotib of the result. Group colours stay the same, and new
+or changed columns get the highlight colour.
 
 ``` r
 
@@ -160,9 +161,9 @@ iso_compose(
 Like
 [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html),
 [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
-drops the last grouping variable by default, so a chain of summaries
-peels the groups off one at a time. The groups that are left keep their
-gaps. `.groups` changes this as it does in dplyr.
+drops the last grouping variable by default. Thus a chain of summaries
+removes one grouping variable at a time. The groups that remain keep
+their gaps. `.groups` changes this as it does in dplyr.
 
 ``` r
 
@@ -203,9 +204,9 @@ iso_compose(
 
 ## Stacking and branching
 
-Compositions can be panels of other compositions, and
-`direction = "vertical"` stacks panels from top to bottom. Everything in
-the figure is drawn at one cube size.
+A composition can be a panel of another composition.
+`direction = "vertical"` stacks panels from top to bottom. All panels in
+the figure use one cube size.
 
 ``` r
 
@@ -255,8 +256,8 @@ iso_branch(
 and
 [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
 take isotibs and return the picture of the result. Every cell keeps the
-colour of the cell it came from, so the parts of a result can be traced
-back to its inputs. Cells the operation fills with `NA` get the theme’s
+colour of the cell it came from, so you can trace each part of a result
+back to its input. Cells the operation fills with `NA` get the theme’s
 `missing` colour.
 [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
 draws several inputs leading into one result.
@@ -282,8 +283,8 @@ iso_merge(
 
 ![](isotib_files/figure-html/unnamed-chunk-13-1.png)
 
-Pivoting moves each value with its colour, so a value can be followed
-from the wide table to the long one and back.
+Each value moves with its colour when you pivot, so you can follow a
+value from the wide table to the long table and back.
 
 ``` r
 
@@ -340,7 +341,9 @@ gss |>
 ![](isotib_files/figure-html/unnamed-chunk-16-1.png)
 
 `types = TRUE` adds each column’s type to its label. A column named in
-`rows` supplies the row labels and is left out of the picture.
+`rows` supplies the row labels, and
+[`iso_labels()`](https://kjhealy.github.io/isotib/reference/iso_labels.md)
+removes it from the picture.
 
 ## Appearance and output
 
@@ -357,8 +360,8 @@ x |>
 
 ![](isotib_files/figure-html/unnamed-chunk-17-1.png)
 
-Column labels are slanted along the depth axis by default, so that each
-one lines up with its own column. `col_label_style = "flat"` makes them
+By default, column labels slant along the depth axis, so that each label
+lines up with its column. `col_label_style = "flat"` makes them
 horizontal.
 
 ``` r
@@ -370,10 +373,10 @@ x |>
 ![](isotib_files/figure-html/unnamed-chunk-18-1.png)
 
 [`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
-gives every isotib created afterwards the same starting theme, so a set
-of figures can share one look without calling
+gives the same starting theme to every isotib that you make after the
+call. Thus a set of figures can share one look without a call to
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
-on each.
+for each.
 
 ``` r
 
@@ -381,7 +384,9 @@ iso_theme_set(fill = "#EBEBEB", highlight = "#7FCAFF", depth = 0.4)
 ```
 
 [`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
-writes PNG, PDF, or SVG, to one file or to several at once. Only the
-width is needed; the height follows from the figure’s aspect ratio,
-available from
-[`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md).
+writes PNG, PDF, or SVG, to one file or to several at once. Give only
+the width.
+[`iso_save()`](https://kjhealy.github.io/isotib/reference/iso_save.md)
+calculates the height from the aspect ratio of the figure, which
+[`iso_asp()`](https://kjhealy.github.io/isotib/reference/iso_asp.md)
+also returns.

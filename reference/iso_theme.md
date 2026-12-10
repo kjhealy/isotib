@@ -46,7 +46,7 @@ iso_theme(
 - missing:
 
   Colour for cells that a bind, join, or pivot fills with `NA` because
-  no input supplied a value, as in
+  no input supplied a value. See
   [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
   [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
   and
@@ -83,14 +83,14 @@ iso_theme(
 
 - ghost:
 
-  How far ghost rows, left by
+  How much to fade ghost rows towards white, from 0 (no fade) to 1
+  (white). Ghost rows come from
   [`iso_step()`](https://kjhealy.github.io/isotib/reference/iso_step.md)
-  with `.dropped = "ghost"`, are faded towards white: a number between 0
-  (not at all) and 1 (completely).
+  with `.dropped = "ghost"`.
 
 - col_label_style:
 
-  How column labels are placed. `"slanted"` labels run out from the back
+  How to place column labels. `"slanted"` labels run out from the back
   edge of each column's top face along the depth axis. `"flat"` labels
   are horizontal and end at that edge.
 

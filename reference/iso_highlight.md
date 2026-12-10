@@ -1,10 +1,10 @@
 # Highlight cells
 
-Paints the cells at the intersection of `rows` and `cols`. Leaving
-either one out selects all rows or all columns. With `where`, only the
-cells in that intersection whose values pass a test are painted, which
-picks out single cells, such as missing values, across several columns
-at once.
+Paints the cells at the intersection of `rows` and `cols`. If you leave
+out either one, the selection includes all rows or all columns. With
+`where`, `iso_highlight()` paints only the cells in that intersection
+whose values pass a test. Use this to pick out single cells, such as
+missing values, across several columns at once.
 
 ## Usage
 
@@ -20,9 +20,9 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 
 - rows:
 
-  Rows to paint. Either row positions in the displayed order, or an
-  expression evaluated in the underlying data that returns a logical
-  vector, as in
+  Rows to paint. Give row positions in the displayed order, or an
+  expression that returns a logical vector. The expression uses the
+  underlying data, as in
   [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html).
 
 - cols:
@@ -40,8 +40,9 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 
   Optional. A function, or a formula as in
   [`rlang::as_function()`](https://rlang.r-lib.org/reference/as_function.html),
-  applied to each selected column. It must return a logical vector with
-  one value per row; cells where it returns `TRUE` are painted.
+  that applies to each selected column. It must return a logical vector
+  with one value per row. `iso_highlight()` paints the cells where it
+  returns `TRUE`.
 
 ## Value
 
