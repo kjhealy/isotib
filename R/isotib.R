@@ -93,7 +93,8 @@ new_isotib <- function(data, theme = default_theme(), opts = default_opts()) {
       by = character(),
       rows = tibble::tibble(
         group = rep(0L, n),
-        label = as.character(seq_len(n))
+        label = as.character(seq_len(n)),
+        ghost = rep(FALSE, n)
       ),
       cols = tibble::tibble(
         name = names(data),

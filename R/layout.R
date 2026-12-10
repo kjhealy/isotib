@@ -10,14 +10,20 @@ scene.isotib <- function(x, ...) {
   row_down <- positions(x$rows$group, x$opts$row_gap)
   row_y <- max(row_down) - row_down
 
+  ghost <- rep(x$rows$ghost, times = length(col_x))
+  fill <- as.vector(x$fill)
+  fill[ghost] <- shade_colour(fill[ghost], -theme$ghost)
+  outline <- rep(theme$outline, length(fill))
+  # Outlines fade less than fills, so ghost cubes keep their shape
+  outline[ghost] <- shade_colour(outline[ghost], -theme$ghost * 0.6)
   polys <- cube_polygons(
     x = rep(col_x, each = length(row_y)),
     y = rep(row_y, times = length(col_x)),
-    fill = as.vector(x$fill),
+    fill = fill,
     depth = theme$depth,
-    shade = theme$shade
+    shade = theme$shade,
+    outline = outline
   )
-  polys$col <- theme$outline
   polys$lwd <- theme$outline_width
 
   texts <- rbind(

@@ -17,6 +17,9 @@
 #' @param label_size Height of label text, as a fraction of a cube side.
 #' @param label_colour Colour of label text.
 #' @param label_family Font family of label text.
+#' @param ghost How far ghost rows, left by [iso_step()] with
+#'   `.dropped = "ghost"`, are faded towards white: a number between 0 (not
+#'   at all) and 1 (completely).
 #' @param col_label_style How column labels are placed. `"slanted"` labels
 #'   run out from the back edge of each column's top face along the depth
 #'   axis. `"flat"` labels are horizontal and end at that edge.
@@ -39,6 +42,7 @@ iso_theme <- function(
   label_size = NULL,
   label_colour = NULL,
   label_family = NULL,
+  ghost = NULL,
   col_label_style = NULL
 ) {
   check_isotib(x)
@@ -52,6 +56,7 @@ iso_theme <- function(
     label_size = label_size,
     label_colour = label_colour,
     label_family = label_family,
+    ghost = ghost,
     col_label_style = col_label_style
   ))
   new <- check_theme(new)
@@ -114,6 +119,7 @@ base_theme <- function() {
     label_size = 0.42,
     label_colour = "#22262B",
     label_family = "",
+    ghost = 0.8,
     col_label_style = "slanted"
   )
 }
@@ -136,6 +142,18 @@ check_theme <- function(theme, call = caller_env()) {
   check_positive(theme$label_size, arg = "label_size", call = call)
   if (!is.null(theme$label_family) && !rlang::is_string(theme$label_family)) {
     cli::cli_abort("{.arg label_family} must be a single string.", call = call)
+  }
+  ghost <- theme$ghost
+  ok_ghost <- is.numeric(ghost) &&
+    length(ghost) == 1 &&
+    !is.na(ghost) &&
+    ghost >= 0 &&
+    ghost <= 1
+  if (!is.null(ghost) && !ok_ghost) {
+    cli::cli_abort(
+      "{.arg ghost} must be a single number between 0 and 1.",
+      call = call
+    )
   }
   if (!is.null(theme$col_label_style)) {
     theme$col_label_style <- rlang::arg_match0(

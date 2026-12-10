@@ -31,7 +31,14 @@ face_template <- function(depth) {
 
 # Projected face polygons for unit cubes with minimum corners at (x, y, 0).
 # Each polygon has four vertices; there are three polygons per cube.
-cube_polygons <- function(x, y, fill, depth = 1, shade = c(0.12, 0.3)) {
+cube_polygons <- function(
+  x,
+  y,
+  fill,
+  depth = 1,
+  shade = c(0.12, 0.3),
+  outline = NULL
+) {
   ord <- paint_order(x, y)
   x <- x[ord]
   y <- y[ord]
@@ -48,7 +55,11 @@ cube_polygons <- function(x, y, fill, depth = 1, shade = c(0.12, 0.3)) {
     shade_colour(fill, shade[2]),
     fill
   )
-  list(u = proj$u, v = proj$v, fill = as.vector(face_fill))
+  polys <- list(u = proj$u, v = proj$v, fill = as.vector(face_fill))
+  if (!is.null(outline)) {
+    polys$col <- rep(rep_len(outline, length(ord))[ord], each = 3)
+  }
+  polys
 }
 
 # Back-to-front order: larger x is further away, and lower cubes are drawn

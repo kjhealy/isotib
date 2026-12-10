@@ -15,6 +15,7 @@ iso_theme(
   label_size = NULL,
   label_colour = NULL,
   label_family = NULL,
+  ghost = NULL,
   col_label_style = NULL
 )
 }
@@ -42,6 +43,10 @@ lighten.}
 \item{label_colour}{Colour of label text.}
 
 \item{label_family}{Font family of label text.}
+
+\item{ghost}{How far ghost rows, left by \code{\link[=iso_step]{iso_step()}} with
+\code{.dropped = "ghost"}, are faded towards white: a number between 0 (not
+at all) and 1 (completely).}
 
 \item{col_label_style}{How column labels are placed. \code{"slanted"} labels
 run out from the back edge of each column's top face along the depth

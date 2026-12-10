@@ -43,6 +43,9 @@ iso_rows <- function(
     cli::cli_abort("Supply only one of {.arg by} and {.arg groups}.")
   }
 
+  if (!quo_is_null(by) || !is.null(groups)) {
+    x <- drop_ghosts(x)
+  }
   if (!quo_is_null(by)) {
     by <- names(tidyselect::eval_select(by, x$data))
     x <- set_row_groups(x, group_ids(x$data, by), by)

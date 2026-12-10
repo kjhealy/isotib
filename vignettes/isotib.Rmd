@@ -73,6 +73,28 @@ x |> iso_cols(by = "type", fill = TRUE)
 x |> iso_cols(c(year, age), gap = 0, fill = "lightblue")
 ```
 
+## Following rows through a pipeline
+
+`iso_filter()`, `iso_arrange()`, `iso_select()`, `iso_slice()`, and `iso_drop_na()` show the steps that usually come before grouping. Every row keeps its colour and label wherever it ends up, so it can be followed from one panel to the next. With `.dropped = "ghost"`, rows that a step removes stay in place as faded cubes. `iso_step()` does the same for any function that takes and returns a data frame.
+
+```{r, fig.width = 8}
+tracked <- gss |>
+  mutate(id = row_number()) |>
+  isotib() |>
+  iso_colour(by = sex, fill = sex_fill, cols = sex) |>
+  iso_highlight(where = is.na, fill = "#F2A0A0") |>
+  iso_labels(rows = id)
+
+older <- iso_filter(tracked, age > 40)
+
+iso_compose(
+  tracked,
+  iso_filter(tracked, age > 40, .dropped = "ghost"),
+  iso_arrange(older, sex, age),
+  labels = c("filter(age > 40)", "arrange(sex, age)")
+)
+```
+
 ## Split, apply, combine
 
 `iso_summarize()` and `iso_mutate()` apply the dplyr verb to the data behind the isotib, by its row groups, and return an isotib of the result. Group colours carry through, and new or changed columns are highlighted.

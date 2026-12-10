@@ -48,6 +48,7 @@ iso_summarize <- function(x, ..., .groups = NULL, .gap = NULL, .fill = NULL) {
     c("drop_last", "drop", "keep"),
     arg_nm = ".groups"
   )
+  x <- drop_ghosts(x)
   grouped <- dplyr::group_by(x$data, dplyr::across(dplyr::all_of(x$by)))
   result <- dplyr::summarise(grouped, ..., .groups = .groups)
   by <- dplyr::group_vars(result)
@@ -95,6 +96,7 @@ iso_summarise <- iso_summarize
 iso_mutate <- function(x, ..., .fill = NULL) {
   check_isotib(x)
   check_colours(.fill)
+  x <- drop_ghosts(x)
   grouped <- dplyr::group_by(x$data, dplyr::across(dplyr::all_of(x$by)))
   result <- dplyr::ungroup(dplyr::mutate(grouped, ...))
 

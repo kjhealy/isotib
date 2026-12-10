@@ -1,4 +1,6 @@
-# isotib 0.3.0
+# isotib 0.4.0
+
+* New `iso_step()` applies any data frame function to an isotib and follows each row through it, so rows keep their colours and labels after being filtered, sorted, or sliced. New and changed columns are highlighted. With `.dropped = "ghost"`, removed rows stay in place as faded cubes; how faded is set by the new `ghost` setting in `iso_theme()`. New `iso_filter()`, `iso_arrange()`, `iso_select()`, `iso_slice()`, and `iso_drop_na()` wrap the common cases.
 
 * New `iso_colour()` (and `iso_color()`) paints rows by their value in one column without grouping or reordering them. A colour vector named by value keeps colours the same from one table to the next.
 
@@ -11,6 +13,8 @@
 * New `iso_theme_set()` sets a default theme for every isotib created afterwards in the session.
 
 * `iso_save()` accepts several files, to write one figure in several formats.
+
+# isotib 0.3.0
 
 * New `iso_branch()` places one input on the left and several results stacked on the right, with an elbowed arrow to each, to show different operations applied to the same table.
 
