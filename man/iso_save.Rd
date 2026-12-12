@@ -27,7 +27,7 @@ installed font is available. Otherwise it uses the standard PDF device.}
 }
 \description{
 \code{iso_save()} calculates the height of the image from its width and the aspect
-ratio of the figure. Thus the result has no surplus whitespace and needs no
+ratio of the figure, so the image has no surplus whitespace and needs no
 cropping.
 }
 \examples{

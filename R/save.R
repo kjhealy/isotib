@@ -1,7 +1,7 @@
 #' Save an isotib to a file
 #'
 #' `iso_save()` calculates the height of the image from its width and the aspect
-#' ratio of the figure. Thus the result has no surplus whitespace and needs no
+#' ratio of the figure, so the image has no surplus whitespace and needs no
 #' cropping.
 #'
 #' @param x An isotib, or a composition made with [iso_compose()].

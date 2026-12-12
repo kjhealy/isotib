@@ -33,6 +33,7 @@ Imports:
 Suggests:
     knitr (>= 1.37),
     png,
+    purrr,
     ragg,
     rmarkdown,
     socviz,

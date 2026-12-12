@@ -1,9 +1,8 @@
 #' Branch from one isotib to several results
 #'
 #' Places one input on the left and several results stacked on the right,
-#' with an elbowed arrow from the input to each result. Use it to show
-#' different operations applied to the same table without drawing the table
-#' more than once.
+#' with an elbowed arrow from the input to each result. It shows several
+#' operations on one table while drawing that table only once.
 #'
 #' @param from The input: an isotib or a composition.
 #' @param ... The results: isotibs or compositions, from top to bottom.

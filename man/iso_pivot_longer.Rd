@@ -51,9 +51,8 @@ An isotib.
 \description{
 \code{iso_pivot_longer()} and \code{iso_pivot_wider()} reshape an isotib in the same
 way that \code{\link[tidyr:pivot_longer]{tidyr::pivot_longer()}} and \code{\link[tidyr:pivot_wider]{tidyr::pivot_wider()}} reshape a data
-frame. Every value keeps the colour of its source cell. Thus you can follow a
-value from its place in the wide table to its place in the long table, and
-back.
+frame. Every value keeps the colour of its source cell, so you can follow a
+value from the wide table to the long table and back.
 }
 \details{
 In \code{iso_pivot_longer()}, the columns made from column names (\code{names_to}) are

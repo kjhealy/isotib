@@ -1,8 +1,8 @@
 #' Draw the tables inside list-column cells at full size
 #'
 #' Draws an isotib with some of its list-column cells pulled out: each
-#' chosen cell gets an arrow to a picture of the table it holds. Use it to
-#' show what [iso_nest()] puts in each cell.
+#' chosen cell gets an arrow to a picture of the table it holds. It shows
+#' what [iso_nest()] puts in each cell.
 #'
 #' The expanded tables keep the colours of their cells. Each table sits level
 #' with its row, or below its cell for `direction = "below"`, where there is
@@ -15,8 +15,8 @@
 #' @param x An isotib.
 #' @param col <[`tidy-select`][dplyr::dplyr_tidy_select]> The list-column
 #'   whose cells to expand. Must select exactly one column.
-#' @param rows Rows whose cells to expand. Give row positions in the displayed
-#'   order, or an expression that returns a logical vector, as in
+#' @param rows Rows whose cells to expand. Give row positions as they appear
+#'   in the picture, or an expression that returns a logical vector, as in
 #'   [iso_highlight()]. Defaults to all rows.
 #' @param labels Optional character vector with one label per expanded table,
 #'   drawn above the table, or below it for `direction = "below"`.

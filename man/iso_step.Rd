@@ -29,9 +29,9 @@ An isotib.
 \description{
 Applies a function to the data behind an isotib. The function must take a
 data frame and return a data frame, as \code{\link[dplyr:filter]{dplyr::filter()}} and
-\code{\link[dplyr:arrange]{dplyr::arrange()}} do. The result is an isotib in which every row keeps its
-appearance. Rows that stay after the step keep their colours and labels in
-their new positions. Thus you can follow a row through a sequence of steps.
+\code{\link[dplyr:arrange]{dplyr::arrange()}} do. Rows that stay after the step keep their colours and
+labels in their new positions, so you can follow a row through a sequence of
+steps.
 Columns keep their colours, groups, and labels. Columns that are new or whose
 values changed get the highlight colour, as in \code{\link[=iso_mutate]{iso_mutate()}}.
 }

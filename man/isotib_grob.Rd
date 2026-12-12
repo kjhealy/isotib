@@ -13,8 +13,8 @@ isotib_grob(x)
 A grid grob.
 }
 \description{
-The grob scales itself to fill the viewport that holds it, and keeps its
-aspect ratio. Thus cubes, outlines, and labels stay in proportion at any
+The grob scales itself to fill the viewport that holds it and keeps its
+aspect ratio, so cubes, outlines, and labels stay in proportion at any
 size. Use \code{\link[=iso_asp]{iso_asp()}} to get that aspect ratio.
 }
 \examples{

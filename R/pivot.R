@@ -2,9 +2,8 @@
 #'
 #' `iso_pivot_longer()` and `iso_pivot_wider()` reshape an isotib in the same
 #' way that [tidyr::pivot_longer()] and [tidyr::pivot_wider()] reshape a data
-#' frame. Every value keeps the colour of its source cell. Thus you can follow a
-#' value from its place in the wide table to its place in the long table, and
-#' back.
+#' frame. Every value keeps the colour of its source cell, so you can follow a
+#' value from the wide table to the long table and back.
 #'
 #' In `iso_pivot_longer()`, the columns made from column names (`names_to`) are
 #' new, and get the highlight colour. With `.names_fill = "source"`, each of

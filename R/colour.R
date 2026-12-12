@@ -1,12 +1,12 @@
 #' Colour rows by the values of a column
 #'
 #' Paints each row according to its value in one column. It does not group or
-#' reorder rows. Use it to show the group of each row before [iso_rows()]
-#' separates the groups. Use it also to keep the colour of a row through steps
-#' that filter or reorder rows.
+#' reorder rows. It can show the group of each row before [iso_rows()]
+#' separates the groups, or keep the colour of a row through steps that filter
+#' or reorder rows.
 #'
 #' With an unnamed `fill`, `iso_colour()` gives colours to values in sorted
-#' order, or in the order of the levels of a factor. Thus a factor keeps the
+#' order, or in the order of the levels of a factor, so a factor keeps the
 #' same colours when some of its levels are absent. A named `fill` maps each
 #' value to a colour directly. This also keeps colours stable from one table to
 #' the next. Rows whose value is `NA` keep their current colours.

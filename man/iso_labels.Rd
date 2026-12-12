@@ -18,7 +18,7 @@ hide them, or a vector with one label per column.}
 
 \item{types}{If \code{TRUE}, each column label shows the type of the column after
 its name, as tibble prints it: \verb{year <int>}. \code{iso_labels()} gets the types
-when it draws the figure. Thus a column that \code{\link[=iso_mutate]{iso_mutate()}} or
+when it draws the figure, so a column that \code{\link[=iso_mutate]{iso_mutate()}} or
 \code{\link[=iso_summarize]{iso_summarize()}} makes shows its own type. \code{NULL} keeps the current
 setting.}
 }

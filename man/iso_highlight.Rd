@@ -9,9 +9,9 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 \arguments{
 \item{x}{An isotib.}
 
-\item{rows}{Rows to paint. Give row positions in the displayed order, or an
-expression that returns a logical vector. The expression uses the
-underlying data, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
+\item{rows}{Rows to paint. Give row positions as they appear in the
+picture, or an expression that returns a logical vector. The expression
+uses the underlying data, as in \code{\link[dplyr:filter]{dplyr::filter()}}.}
 
 \item{cols}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> Columns to paint.}
 

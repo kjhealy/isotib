@@ -7,9 +7,9 @@
 #' across several columns at once.
 #'
 #' @param x An isotib.
-#' @param rows Rows to paint. Give row positions in the displayed order, or an
-#'   expression that returns a logical vector. The expression uses the
-#'   underlying data, as in [dplyr::filter()].
+#' @param rows Rows to paint. Give row positions as they appear in the
+#'   picture, or an expression that returns a logical vector. The expression
+#'   uses the underlying data, as in [dplyr::filter()].
 #' @param cols <[`tidy-select`][dplyr::dplyr_tidy_select]> Columns to paint.
 #' @param fill A single colour, or one colour per selected row. Defaults to
 #'   the highlight colour set in [iso_theme()].

@@ -17,7 +17,7 @@ separated by \code{"\\n"}. The last line sits just above the arrow.}
 
 \item{label_wrap}{Optional width in characters at which to wrap labels
 that have no newlines of their own. Lines break only at spaces, and each
-line after the first is indented by two spaces. A word longer than the
+line after the first starts with two spaces. A word longer than the
 width stays whole. \code{NULL} does not wrap.}
 
 \item{gap}{Minimum length of the arrow into each result, in cube units. It
@@ -31,9 +31,8 @@ go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save
 }
 \description{
 Places one input on the left and several results stacked on the right,
-with an elbowed arrow from the input to each result. Use it to show
-different operations applied to the same table without drawing the table
-more than once.
+with an elbowed arrow from the input to each result. It shows several
+operations on one table while drawing that table only once.
 }
 \examples{
 before <- mtcars[c(1:3, 5:7, 19:20), c("cyl", "mpg", "hp")] |>

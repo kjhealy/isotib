@@ -15,7 +15,7 @@ The previous defaults, invisibly, as a list. Use
 }
 \description{
 Sets the theme values that every isotib starts with, for the rest of the
-session. Thus a set of figures can share one look without a call to
+session. A set of figures can then share one look without a call to
 \code{\link[=iso_theme]{iso_theme()}} for each. Values that you do not give take the package
 defaults. \code{\link[=iso_theme]{iso_theme()}} still overrides them for a single isotib.
 }

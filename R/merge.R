@@ -1,10 +1,9 @@
 #' Merge several isotibs into one result
 #'
 #' Stacks the inputs on the left and places the result on the right. An arrow
-#' from each input joins the others and continues to the result. `iso_merge()`
-#' is the counterpart of [iso_branch()]. Use it for operations that take several
-#' tables and return one, such as [iso_join()], [iso_bind_rows()], and
-#' [iso_bind_cols()].
+#' from each input joins the others and continues to the result. It is the
+#' counterpart of [iso_branch()], for operations that take several tables and
+#' return one, such as [iso_join()], [iso_bind_rows()], and [iso_bind_cols()].
 #'
 #' @param ... The inputs: isotibs or compositions, from top to bottom.
 #' @param into The result: an isotib or a composition.

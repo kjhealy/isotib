@@ -22,12 +22,12 @@ iso_compose(
 \item{labels}{Optional character vector of labels for the steps between
 panels, one fewer than the number of panels. Drawn beside the arrows. A
 label can have several lines, separated by \code{"\\n"}. The lines are
-left-aligned, and their leading spaces are kept, so indented code keeps
-its shape.}
+left-aligned and keep their leading spaces, so indented code keeps its
+shape.}
 
 \item{label_wrap}{Optional width in characters at which to wrap labels
 that have no newlines of their own. Lines break only at spaces, and each
-line after the first is indented by two spaces. A word longer than the
+line after the first starts with two spaces. A word longer than the
 width stays whole. \code{NULL} does not wrap.}
 
 \item{gap}{Minimum space between neighbouring panels, in cube units. It

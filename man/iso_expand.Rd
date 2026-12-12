@@ -21,8 +21,8 @@ iso_expand(
 \item{col}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> The list-column
 whose cells to expand. Must select exactly one column.}
 
-\item{rows}{Rows whose cells to expand. Give row positions in the displayed
-order, or an expression that returns a logical vector, as in
+\item{rows}{Rows whose cells to expand. Give row positions as they appear
+in the picture, or an expression that returns a logical vector, as in
 \code{\link[=iso_highlight]{iso_highlight()}}. Defaults to all rows.}
 
 \item{labels}{Optional character vector with one label per expanded table,
@@ -45,8 +45,8 @@ go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save
 }
 \description{
 Draws an isotib with some of its list-column cells pulled out: each
-chosen cell gets an arrow to a picture of the table it holds. Use it to
-show what \code{\link[=iso_nest]{iso_nest()}} puts in each cell.
+chosen cell gets an arrow to a picture of the table it holds. It shows
+what \code{\link[=iso_nest]{iso_nest()}} puts in each cell.
 }
 \details{
 The expanded tables keep the colours of their cells. Each table sits level

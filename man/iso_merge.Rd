@@ -17,7 +17,7 @@ the arrow.}
 
 \item{label_wrap}{Optional width in characters at which to wrap labels
 that have no newlines of their own. Lines break only at spaces, and each
-line after the first is indented by two spaces. A word longer than the
+line after the first starts with two spaces. A word longer than the
 width stays whole. \code{NULL} does not wrap.}
 
 \item{gap}{Minimum length of the arrow into the result, in cube units. It
@@ -31,10 +31,9 @@ go to \code{\link[=isotib_grob]{isotib_grob()}}, \code{\link[=iso_save]{iso_save
 }
 \description{
 Stacks the inputs on the left and places the result on the right. An arrow
-from each input joins the others and continues to the result. \code{iso_merge()}
-is the counterpart of \code{\link[=iso_branch]{iso_branch()}}. Use it for operations that take several
-tables and return one, such as \code{\link[=iso_join]{iso_join()}}, \code{\link[=iso_bind_rows]{iso_bind_rows()}}, and
-\code{\link[=iso_bind_cols]{iso_bind_cols()}}.
+from each input joins the others and continues to the result. It is the
+counterpart of \code{\link[=iso_branch]{iso_branch()}}, for operations that take several tables and
+return one, such as \code{\link[=iso_join]{iso_join()}}, \code{\link[=iso_bind_rows]{iso_bind_rows()}}, and \code{\link[=iso_bind_cols]{iso_bind_cols()}}.
 }
 \examples{
 a <- isotib(data.frame(x = 1:3, y = c("a", "b", "c"))) |>

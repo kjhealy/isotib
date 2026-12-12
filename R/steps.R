@@ -5,9 +5,9 @@
 #' the new summary columns. The grouping columns keep the colours they had in
 #' the first row of each group. The summary columns get the highlight colour.
 #'
-#' As in dplyr, the result is by default still grouped by all but the last
-#' grouping variable. Thus a chain of summarize steps removes one grouping
-#' variable at a time. The same gap as in the input separates the groups that
+#' As in dplyr, the result stays grouped by all but the last grouping variable
+#' by default. A chain of summarize steps removes one grouping variable at a
+#' time. The same gap as in the input separates the groups that
 #' remain.
 #'
 #' @param x An isotib.
