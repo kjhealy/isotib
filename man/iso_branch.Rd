@@ -4,7 +4,7 @@
 \alias{iso_branch}
 \title{Branch from one isotib to several results}
 \usage{
-iso_branch(from, ..., labels = NULL, gap = 2, spacing = 1.5)
+iso_branch(from, ..., labels = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 }
 \arguments{
 \item{from}{The input: an isotib or a composition.}
@@ -12,7 +12,13 @@ iso_branch(from, ..., labels = NULL, gap = 2, spacing = 1.5)
 \item{...}{The results: isotibs or compositions, from top to bottom.}
 
 \item{labels}{Optional character vector with one label per result, drawn
-above the arrow that leads to it.}
+above the arrow that leads to it. A label can have several lines,
+separated by \code{"\\n"}. The last line sits just above the arrow.}
+
+\item{label_wrap}{Optional width in characters at which to wrap labels
+that have no newlines of their own. Lines break only at spaces, and each
+line after the first is indented by two spaces. A word longer than the
+width stays whole. \code{NULL} does not wrap.}
 
 \item{gap}{Minimum length of the arrow into each result, in cube units. It
 grows where a label needs more room.}

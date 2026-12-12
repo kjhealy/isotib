@@ -8,7 +8,10 @@
 #'
 #' @param ... The inputs: isotibs or compositions, from top to bottom.
 #' @param into The result: an isotib or a composition.
-#' @param label Optional label drawn above the arrow into the result.
+#' @param label Optional label drawn above the arrow into the result. It can
+#'   have several lines, separated by `"\n"`. The last line sits just above
+#'   the arrow.
+#' @inheritParams iso_compose
 #' @param gap Minimum length of the arrow into the result, in cube units. It
 #'   grows where the label needs more room.
 #' @param spacing Vertical space between inputs, in cube units.
@@ -24,7 +27,14 @@
 #'   iso_highlight(fill = "#FFBFFF")
 #'
 #' iso_merge(a, b, into = iso_bind_rows(a, b), label = "bind_rows()")
-iso_merge <- function(..., into, label = NULL, gap = 2, spacing = 1.5) {
+iso_merge <- function(
+  ...,
+  into,
+  label = NULL,
+  label_wrap = NULL,
+  gap = 2,
+  spacing = 1.5
+) {
   inputs <- list(...)
   if (length(inputs) == 0) {
     cli::cli_abort("{.arg ...} must contain at least one isotib to merge.")
@@ -40,7 +50,7 @@ iso_merge <- function(..., into, label = NULL, gap = 2, spacing = 1.5) {
   structure(
     list(
       panels = c(inputs, list(into)),
-      labels = label,
+      labels = wrap_labels(label, label_wrap),
       gap = check_gap(gap),
       spacing = check_gap(spacing)
     ),
@@ -86,7 +96,7 @@ scene.isotib_merge <- function(x, ...) {
   )
   if (nrow(labels) > 0) {
     labels$u <- (trunk + tip) / 2
-    labels$v <- root + 0.3 + labels$size / 2
+    labels$v <- root + 0.3 + text_height(labels) / 2
   }
 
   merge_scenes(c(inputs, list(into)), labels, arrows)

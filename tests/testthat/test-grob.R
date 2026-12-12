@@ -59,6 +59,48 @@ test_that("fit_scene() refits to label widths measured on the device", {
   })
 })
 
+test_that("fit_scene() keeps long labels on a Cairo PDF page at any width", {
+  skip_if_not(capabilities("cairo"))
+  withr::defer(iso_theme_set())
+  iso_theme_set(label_family = "mono", depth = 0.4)
+  d <- data.frame(
+    country = "a",
+    year = 1,
+    health_ppp = 1,
+    life_exp = 1,
+    region = "b"
+  )
+  input <- isotib(d[rep(1, 6), ]) |> iso_labels(rows = FALSE)
+  result <- isotib(d) |> iso_labels(rows = FALSE)
+  x <- iso_compose(
+    input,
+    result,
+    labels = "summarize(across(everything(), n_distinct))",
+    direction = "vertical",
+    align = "left"
+  )
+  for (width in seq(2, 7, by = 0.25)) {
+    height <- width * iso_asp(x)
+    grDevices::cairo_pdf(withr::local_tempfile(fileext = ".pdf"), width, height)
+    fitted <- fit_scene(scene(x), width, height)
+    texts <- fitted$scene$texts
+    texts$width <- device_text_width(texts, fitted$scale) / fitted$scale
+    grDevices::dev.off()
+    corners <- text_corners(texts)
+    bbox <- fitted$scene$bbox
+    page_u <- width / 2 + (corners$u - mean(bbox$u)) * fitted$scale
+    page_v <- height / 2 + (corners$v - mean(bbox$v)) * fitted$scale
+    expect_true(
+      all(page_u >= -1e-6 & page_u <= width + 1e-6),
+      label = paste("labels within the page width at", width, "in")
+    )
+    expect_true(
+      all(page_v >= -1e-6 & page_v <= height + 1e-6),
+      label = paste("labels within the page height at", width, "in")
+    )
+  }
+})
+
 test_that("fit_scene() leaves scenes without text alone", {
   s <- scene(isotib_dim(2, 2))
   fitted <- fit_scene(s, width = 2, height = 2)

@@ -49,6 +49,15 @@ test_that("arms grow for long labels and a single result gives a straight arrow"
   expect_length(unique(c(short$arrows$v0, short$arrows$v1)), 1)
 })
 
+test_that("multi-line labels end just above their arrows", {
+  x <- isotib_dim(2, 2)
+  flat <- scene(iso_branch(x, x, x, labels = c("a", "b")))
+  tall <- scene(iso_branch(x, x, x, labels = c("a\n  b\nc", "b")))
+  bottom <- function(sc) sc$texts$v - text_height(sc$texts) / 2
+  ends <- function(sc) sc$arrows$v0[sc$arrows$head]
+  expect_equal(bottom(tall) - ends(tall), bottom(flat) - ends(flat))
+})
+
 test_that("branches nest in compositions and draw", {
   x <- isotib_dim(2, 2)
   branch <- iso_branch(x, x, iso_compose(x, x))

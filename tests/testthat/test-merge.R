@@ -32,6 +32,15 @@ test_that("inputs are stacked on the left and arrows converge on the result", {
   expect_true(sc$texts$u > trunk && sc$texts$u < arrows$u1[5])
 })
 
+test_that("a multi-line label ends just above the arrow into the result", {
+  x <- isotib_dim(2, 2)
+  flat <- scene(iso_merge(x, x, into = x, label = "a"))
+  tall <- scene(iso_merge(x, x, into = x, label = "full_join(\n  by = id\n)"))
+  bottom <- function(sc) sc$texts$v - text_height(sc$texts) / 2
+  root <- function(sc) sc$arrows$v0[sc$arrows$head]
+  expect_equal(bottom(tall) - root(tall), bottom(flat) - root(flat))
+})
+
 test_that("merges nest in compositions and draw", {
   x <- isotib_dim(2, 2)
   m <- iso_merge(x, x, into = x)

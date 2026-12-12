@@ -8,7 +8,9 @@
 #' @param from The input: an isotib or a composition.
 #' @param ... The results: isotibs or compositions, from top to bottom.
 #' @param labels Optional character vector with one label per result, drawn
-#'   above the arrow that leads to it.
+#'   above the arrow that leads to it. A label can have several lines,
+#'   separated by `"\n"`. The last line sits just above the arrow.
+#' @inheritParams iso_compose
 #' @param gap Minimum length of the arrow into each result, in cube units. It
 #'   grows where a label needs more room.
 #' @param spacing Vertical space between results, in cube units.
@@ -29,7 +31,14 @@
 #'   iso_summarize(before, mpg = mean(mpg)),
 #'   labels = c("mutate()", "summarize()")
 #' )
-iso_branch <- function(from, ..., labels = NULL, gap = 2, spacing = 1.5) {
+iso_branch <- function(
+  from,
+  ...,
+  labels = NULL,
+  label_wrap = NULL,
+  gap = 2,
+  spacing = 1.5
+) {
   check_drawable(from)
   results <- list(...)
   if (length(results) == 0) {
@@ -48,7 +57,7 @@ iso_branch <- function(from, ..., labels = NULL, gap = 2, spacing = 1.5) {
   structure(
     list(
       panels = c(list(from), results),
-      labels = labels,
+      labels = wrap_labels(labels, label_wrap),
       gap = check_gap(gap),
       spacing = check_gap(spacing)
     ),
@@ -93,7 +102,7 @@ scene.isotib_branch <- function(x, ...) {
   )
   if (nrow(labels) > 0) {
     labels$u <- (trunk + tip) / 2
-    labels$v <- ends + 0.3 + labels$size / 2
+    labels$v <- ends + 0.3 + text_height(labels) / 2
   }
 
   merge_scenes(c(list(from), results), labels, arrows)

@@ -4,14 +4,21 @@
 \alias{iso_merge}
 \title{Merge several isotibs into one result}
 \usage{
-iso_merge(..., into, label = NULL, gap = 2, spacing = 1.5)
+iso_merge(..., into, label = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 }
 \arguments{
 \item{...}{The inputs: isotibs or compositions, from top to bottom.}
 
 \item{into}{The result: an isotib or a composition.}
 
-\item{label}{Optional label drawn above the arrow into the result.}
+\item{label}{Optional label drawn above the arrow into the result. It can
+have several lines, separated by \code{"\\n"}. The last line sits just above
+the arrow.}
+
+\item{label_wrap}{Optional width in characters at which to wrap labels
+that have no newlines of their own. Lines break only at spaces, and each
+line after the first is indented by two spaces. A word longer than the
+width stays whole. \code{NULL} does not wrap.}
 
 \item{gap}{Minimum length of the arrow into the result, in cube units. It
 grows where the label needs more room.}

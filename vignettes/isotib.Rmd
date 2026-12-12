@@ -184,6 +184,18 @@ iso_branch(
 )
 ```
 
+A step label can have several lines. Put `"\n"` between the lines. The lines stay left-aligned and keep their leading spaces, so a label can show code as it is written. `label_wrap` wraps labels without newlines at a width in characters.
+
+```{r, fig.width = 4}
+iso_compose(
+  small,
+  summarized,
+  labels = "summarize(\n  age = mean(age, na.rm = TRUE)\n)",
+  direction = "vertical",
+  align = "left"
+)
+```
+
 ## Combining and reshaping tables
 
 `iso_bind_rows()`, `iso_bind_cols()`, `iso_join()`, `iso_pivot_longer()`, and `iso_pivot_wider()` take isotibs and return the picture of the result. Every cell keeps the colour of the cell it came from, so you can trace each part of a result back to its input. Cells the operation fills with `NA` get the theme's `missing` colour. `iso_merge()` draws several inputs leading into one result.

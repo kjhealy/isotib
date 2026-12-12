@@ -86,7 +86,12 @@ makeContent.isotib_grob <- function(x) {
 # wider or narrower than that at small sizes (the Cairo PDF device rounds
 # glyph advances, for example). So labels are measured again on the device
 # at the size they will be drawn, and the scene is refitted to those widths.
-fit_scene <- function(scene, width, height, iterations = 3) {
+#
+# The scale only ever shrinks, and a scale is accepted only when the labels,
+# measured at that same scale, fit. Device widths are a step function of
+# font size, so a loop that could also grow the scale might oscillate across
+# a step and stop at a scale where the labels do not fit.
+fit_scene <- function(scene, width, height, iterations = 20) {
   scale <- fit_scale(scene$bbox, width, height)
   if (nrow(scene$texts) == 0) {
     return(list(scene = scene, scale = scale))
@@ -94,12 +99,11 @@ fit_scene <- function(scene, width, height, iterations = 3) {
   for (i in seq_len(iterations)) {
     scene$texts$width <- device_text_width(scene$texts, scale) / scale
     scene$bbox <- scene_bbox(scene)
-    new_scale <- fit_scale(scene$bbox, width, height)
-    converged <- abs(new_scale - scale) < 1e-3 * scale
-    scale <- new_scale
-    if (converged) {
+    allowed <- fit_scale(scene$bbox, width, height)
+    if (allowed >= scale * (1 - 1e-9)) {
       break
     }
+    scale <- allowed
   }
   list(scene = scene, scale = scale)
 }
@@ -144,11 +148,15 @@ text_grob <- function(texts, to_x, to_y, scale) {
   if (nrow(texts) == 0) {
     return(grid::nullGrob())
   }
+  # grid justifies each line of a label on its own. Draw labels of several
+  # lines from their left edge so that the lines stay aligned with one another
+  block <- text_lines(texts$label) > 1 & texts$angle == 0
+  u <- ifelse(block, texts$u - texts$hjust * texts$width, texts$u)
   grid::textGrob(
     label = texts$label,
-    x = to_x(texts$u),
+    x = to_x(u),
     y = to_y(texts$v),
-    hjust = texts$hjust,
+    hjust = ifelse(block, 0, texts$hjust),
     vjust = 0.5,
     rot = texts$angle,
     gp = grid::gpar(

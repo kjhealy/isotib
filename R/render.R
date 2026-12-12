@@ -149,11 +149,23 @@ text_corners <- function(texts) {
   theta <- texts$angle * pi / 180
   along <- cbind(-texts$hjust, 1 - texts$hjust, 1 - texts$hjust, -texts$hjust) *
     texts$width
-  across <- outer(texts$size / 2, c(-1, -1, 1, 1))
+  across <- outer(text_height(texts) / 2, c(-1, -1, 1, 1))
   list(
     u = as.vector(texts$u + along * cos(theta) - across * sin(theta)),
     v = as.vector(texts$v + along * sin(theta) + across * cos(theta))
   )
+}
+
+# Height of each label in cube units: one line, plus a line height for each
+# further line, as grid sets them
+text_height <- function(texts) {
+  texts$size * (1 + line_height * (text_lines(texts$label) - 1))
+}
+
+line_height <- 1.2
+
+text_lines <- function(labels) {
+  lengths(regmatches(labels, gregexpr("\n", labels))) + 1L
 }
 
 # Move a scene on the page
@@ -171,14 +183,28 @@ shift_scene <- function(scene, du = 0, dv = 0) {
   scene
 }
 
-# Width of strings in ems. Measured with systemfonts, which resolves font
-# families the same way the ragg, svglite, and Cairo devices do, so that
-# installed fonts are measured as themselves and not as a substitute.
+# Width of strings in ems: the width of the widest line. Measured with
+# systemfonts, which resolves font families the same way the ragg, svglite,
+# and Cairo devices do, so that installed fonts are measured as themselves
+# and not as a substitute.
 text_em_width <- function(labels, family = "") {
   if (length(labels) == 0) {
     return(numeric())
   }
+  lines <- strsplit(labels, "\n", fixed = TRUE)
+  lines[lengths(lines) == 0] <- ""
+  family <- rep_len(family, length(labels))
   size <- 72
-  systemfonts::string_width(labels, family = family, size = size, res = 72) /
-    size
+  widths <- systemfonts::string_width(
+    unlist(lines),
+    family = rep(family, lengths(lines)),
+    size = size,
+    res = 72
+  )
+  widest <- vapply(
+    split(widths, rep(seq_along(lines), lengths(lines))),
+    max,
+    numeric(1)
+  )
+  unname(widest) / size
 }

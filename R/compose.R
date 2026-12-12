@@ -8,7 +8,14 @@
 #' @param ... Isotibs or compositions, in order.
 #' @param arrows Draw an arrow between neighbouring panels?
 #' @param labels Optional character vector of labels for the steps between
-#'   panels, one fewer than the number of panels. Drawn beside the arrows.
+#'   panels, one fewer than the number of panels. Drawn beside the arrows. A
+#'   label can have several lines, separated by `"\n"`. The lines are
+#'   left-aligned, and their leading spaces are kept, so indented code keeps
+#'   its shape.
+#' @param label_wrap Optional width in characters at which to wrap labels
+#'   that have no newlines of their own. Lines break only at spaces, and each
+#'   line after the first is indented by two spaces. A word longer than the
+#'   width stays whole. `NULL` does not wrap.
 #' @param gap Minimum space between neighbouring panels, in cube units. It
 #'   grows where a label needs more room.
 #' @param align Alignment of the panels across the direction of travel.
@@ -43,6 +50,7 @@ iso_compose <- function(
   ...,
   arrows = TRUE,
   labels = NULL,
+  label_wrap = NULL,
   gap = 2,
   align = "center",
   direction = c("horizontal", "vertical")
@@ -77,7 +85,7 @@ iso_compose <- function(
     list(
       panels = panels,
       arrows = arrows,
-      labels = labels,
+      labels = wrap_labels(labels, label_wrap),
       gap = check_gap(gap),
       align = align,
       direction = direction
@@ -102,8 +110,9 @@ scene.isotib_compose <- function(x, ...) {
   )
   inset <- 0.4
   gaps <- rep(x$gap, n_steps)
-  if (horizontal && nrow(labels) > 0) {
-    gaps <- pmax(gaps, labels$width + 2 * inset)
+  if (nrow(labels) > 0) {
+    room <- if (horizontal) labels$width else text_height(labels)
+    gaps <- pmax(gaps, room + 2 * inset)
   }
 
   scenes <- place_panels(scenes, gaps, x$align, horizontal)
@@ -123,10 +132,46 @@ scene.isotib_compose <- function(x, ...) {
     labels$u <- (steps$u0 + steps$u1) / 2 + if (horizontal) 0 else offset
     labels$v <- (steps$v0 + steps$v1) /
       2 +
-      if (horizontal) offset + labels$size / 2 else 0
+      if (horizontal) offset + text_height(labels) / 2 else 0
   }
 
   merge_scenes(scenes, labels, arrows)
+}
+
+# Wrap step labels at `width` characters, breaking only at spaces. Labels
+# with newlines of their own are left as they are.
+wrap_labels <- function(labels, width, call = caller_env()) {
+  if (is.null(width)) {
+    return(labels)
+  }
+  if (!rlang::is_scalar_integerish(width) || width < 1) {
+    cli::cli_abort(
+      "{.arg label_wrap} must be a single positive whole number or {.code NULL}.",
+      call = call
+    )
+  }
+  if (is.null(labels)) {
+    return(labels)
+  }
+  vapply(labels, wrap_label, character(1), width = width, USE.NAMES = FALSE)
+}
+
+wrap_label <- function(label, width) {
+  if (grepl("\n", label, fixed = TRUE) || nchar(label) <= width) {
+    return(label)
+  }
+  words <- strsplit(trimws(label), " +")[[1]]
+  lines <- character()
+  line <- words[1]
+  for (word in words[-1]) {
+    if (nchar(line) + 1 + nchar(word) <= width) {
+      line <- paste(line, word)
+    } else {
+      lines <- c(lines, line)
+      line <- paste0("  ", word)
+    }
+  }
+  paste(c(lines, line), collapse = "\n")
 }
 
 # The theme that styles arrows and step labels: that of the first isotib

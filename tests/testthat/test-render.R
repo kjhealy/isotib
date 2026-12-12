@@ -33,6 +33,21 @@ test_that("text_em_width() measures without touching the current device", {
   expect_equal(text_em_width(character()), numeric())
 })
 
+test_that("multi-line labels are as wide as their widest line", {
+  one <- text_em_width(c("abc", "abcdef"))
+  expect_equal(text_em_width("abc\nabcdef\nab"), one[2])
+  expect_equal(text_em_width(c("abc\nabcdef", "abc")), rev(one))
+  expect_equal(text_lines(c("a", "a\nb", "a\n  b\nc")), c(1, 2, 3))
+})
+
+test_that("multi-line labels are as tall as their lines", {
+  texts <- text_rows(0, 0, c("a", "a\nb\nc"), hjust = 0, base_theme())
+  size <- base_theme()$label_size
+  expect_equal(text_height(texts), size * c(1, 1 + 2 * line_height))
+  corners <- text_corners(texts[2, ])
+  expect_equal(diff(range(corners$v)), size * (1 + 2 * line_height))
+})
+
 test_that("shift_scene() moves the bounding box", {
   sc <- scene(isotib_dim(2, 2))
   moved <- shift_scene(sc, du = 3, dv = -1)

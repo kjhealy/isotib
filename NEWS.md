@@ -1,3 +1,11 @@
+# isotib 0.5.0
+
+* Step labels in `iso_compose()`, `iso_branch()`, and `iso_merge()` can have several lines, separated by `"\n"`. The lines are left-aligned and keep their leading spaces, so indented code keeps its shape. A label is as wide as its widest line and as tall as its lines. In a vertical composition the gap between panels grows to fit the label, and above a horizontal arrow the last line sits where a one-line label does.
+
+* New `label_wrap` argument to `iso_compose()`, `iso_branch()`, and `iso_merge()` wraps labels that have no newlines of their own at a width in characters. Lines break only at spaces, and each line after the first is indented by two spaces.
+
+* Fitting a figure to its labels no longer oscillates on the Cairo PDF device, which could leave a long label clipped at the edge of a PDF. The fit now only shrinks the figure, and accepts a size only when the labels, measured at that size, fit. Some PDFs may come out slightly smaller than before.
+
 # isotib 0.4.0
 
 * New `iso_bind_rows()`, `iso_bind_cols()`, `iso_join()`, `iso_pivot_longer()`, and `iso_pivot_wider()` combine and reshape isotibs. Every cell of the result keeps the colour of the cell it came from, and cells the operation fills with `NA` are painted with the new `missing` colour in `iso_theme()`. `iso_join()` covers left, inner, right, full, semi, and anti joins; the filtering joins can leave the rows they drop as ghosts. The pivots need tidyr.

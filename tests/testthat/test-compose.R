@@ -50,6 +50,74 @@ test_that("panels can be stacked vertically with downward arrows", {
   expect_error(iso_compose(x, x, align = "left"))
 })
 
+test_that("multi-line labels widen or lengthen the step", {
+  x <- isotib_dim(2, 2)
+  label <- "summarize(\n  n = n()\n)"
+  one <- scene(iso_compose(x, x, labels = "n", direction = "vertical"))
+  three <- scene(iso_compose(x, x, labels = label, direction = "vertical"))
+  height <- text_height(three$texts)
+  expect_gte(three$arrows$v0 - three$arrows$v1, height)
+  expect_gt(diff(three$bbox$v), diff(one$bbox$v))
+
+  # Above a horizontal arrow, the last line sits where a single line does
+  flat <- scene(iso_compose(x, x, labels = "n"))
+  tall <- scene(iso_compose(x, x, labels = label))
+  bottom <- function(sc) sc$texts$v - text_height(sc$texts) / 2
+  expect_equal(bottom(tall) - tall$arrows$v0, bottom(flat) - flat$arrows$v0)
+  expect_gte(tall$arrows$u1 - tall$arrows$u0 + 1e-9, tall$texts$width)
+})
+
+test_that("multi-line labels are drawn from their left edge", {
+  x <- isotib_dim(2, 2)
+  g <- isotib_grob(iso_compose(x, x, labels = "summarize(\n  n = n()\n)"))
+  with_null_device({
+    built <- grid::makeContent(g)
+    text <- built$children[[2]]
+  })
+  step <- text$label == "summarize(\n  n = n()\n)"
+  expect_equal(text$hjust[step], 0)
+})
+
+test_that("label_wrap wraps long labels at spaces", {
+  expect_equal(
+    wrap_labels("group_by(x) then summarize(n)", 12),
+    "group_by(x)\n  then\n  summarize(n)"
+  )
+  expect_equal(wrap_labels("short", 12), "short")
+  expect_equal(
+    wrap_labels("keep\nmy lines as they are", 5),
+    "keep\nmy lines as they are"
+  )
+  expect_equal(
+    wrap_labels("averyveryverylongword x", 5),
+    "averyveryverylongword\n  x"
+  )
+  expect_null(wrap_labels(NULL, 5))
+  expect_equal(wrap_labels("a b c", NULL), "a b c")
+  expect_error(wrap_labels("a", 0), "positive whole number")
+  expect_error(
+    iso_compose(
+      isotib_dim(1, 1),
+      isotib_dim(1, 1),
+      labels = "a",
+      label_wrap = "x"
+    ),
+    "label_wrap"
+  )
+
+  x <- isotib_dim(2, 2)
+  composed <- iso_compose(x, x, labels = "one two three", label_wrap = 4)
+  expect_equal(composed$labels, "one\n  two\n  three")
+  expect_equal(
+    iso_branch(x, x, labels = "one two", label_wrap = 4)$labels,
+    "one\n  two"
+  )
+  expect_equal(
+    iso_merge(x, into = x, label = "one two", label_wrap = 4)$labels,
+    "one\n  two"
+  )
+})
+
 test_that("compositions nest and keep their arrows and labels", {
   x <- isotib_dim(2, 2)
   row <- iso_compose(x, x, labels = "step")
