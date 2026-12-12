@@ -1,10 +1,10 @@
 # Merge several isotibs into one result
 
 Stacks the inputs on the left and places the result on the right. An
-arrow from each input joins the others and continues to the result.
-`iso_merge()` is the counterpart of
-[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md).
-Use it for operations that take several tables and return one, such as
+arrow from each input joins the others and continues to the result. It
+is the counterpart of
+[`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md),
+for operations that take several tables and return one, such as
 [`iso_join()`](https://kjhealy.github.io/isotib/reference/iso_join.md),
 [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
 and
@@ -36,8 +36,8 @@ iso_merge(..., into, label = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 
   Optional width in characters at which to wrap labels that have no
   newlines of their own. Lines break only at spaces, and each line after
-  the first is indented by two spaces. A word longer than the width
-  stays whole. `NULL` does not wrap.
+  the first starts with two spaces. A word longer than the width stays
+  whole. `NULL` does not wrap.
 
 - gap:
 

@@ -2,7 +2,7 @@
 
 isotib draws isometric pictures of tibbles in which every cell is a
 cube. You can split rows and columns into groups, and show the groups
-with gaps, with colour, or with both. Thus isotib can draw what
+with gaps, with colour, or with both. With these, isotib can draw what
 split-apply-combine operations do to a table. The much more general
 [isocubes](https://github.com/coolbutuseless/isocubes) package inspired
 isotib. I used isocubes to make these diagrams for teaching.

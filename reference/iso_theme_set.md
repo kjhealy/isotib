@@ -1,7 +1,7 @@
 # Set default appearance for new isotibs
 
 Sets the theme values that every isotib starts with, for the rest of the
-session. Thus a set of figures can share one look without a call to
+session. A set of figures can then share one look without a call to
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
 for each. Values that you do not give take the package defaults.
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)

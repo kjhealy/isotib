@@ -5,9 +5,9 @@ same way that
 [`tidyr::pivot_longer()`](https://tidyr.tidyverse.org/reference/pivot_longer.html)
 and
 [`tidyr::pivot_wider()`](https://tidyr.tidyverse.org/reference/pivot_wider.html)
-reshape a data frame. Every value keeps the colour of its source cell.
-Thus you can follow a value from its place in the wide table to its
-place in the long table, and back.
+reshape a data frame. Every value keeps the colour of its source cell,
+so you can follow a value from the wide table to the long table and
+back.
 
 ## Usage
 

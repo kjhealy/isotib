@@ -1,8 +1,8 @@
 # Draw the tables inside list-column cells at full size
 
 Draws an isotib with some of its list-column cells pulled out: each
-chosen cell gets an arrow to a picture of the table it holds. Use it to
-show what
+chosen cell gets an arrow to a picture of the table it holds. It shows
+what
 [`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
 puts in each cell.
 
@@ -34,8 +34,8 @@ iso_expand(
 
 - rows:
 
-  Rows whose cells to expand. Give row positions in the displayed order,
-  or an expression that returns a logical vector, as in
+  Rows whose cells to expand. Give row positions as they appear in the
+  picture, or an expression that returns a logical vector, as in
   [`iso_highlight()`](https://kjhealy.github.io/isotib/reference/iso_highlight.md).
   Defaults to all rows.
 

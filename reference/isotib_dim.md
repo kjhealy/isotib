@@ -1,8 +1,7 @@
 # Create an abstract isotib from dimensions
 
 Makes an isotib that stands for a generic table with `n_rows` rows and
-`n_cols` columns. Use it for schematic figures that do not come from
-real data.
+`n_cols` columns, for schematic figures that do not come from real data.
 
 ## Usage
 

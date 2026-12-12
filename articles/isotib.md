@@ -8,8 +8,8 @@ library(dplyr)
 
 An isotib is a description of a picture: a table whose cells are cubes,
 with rows and columns that you can group. Functions whose names start
-with `iso_` take an isotib and return a changed one. Thus you build a
-figure one step at a time with the pipe.
+with `iso_` take an isotib and return a changed one, so you build a
+figure step by step with the pipe.
 
 ## From data to a picture
 
@@ -54,11 +54,11 @@ x |> iso_rows(by = sex, gap = 0, fill = TRUE, cols = sex)
 
 [`iso_colour()`](https://kjhealy.github.io/isotib/reference/iso_colour.md)
 paints each row by its value in one column, and leaves the rows where
-they are. Use it to show the group of each row before
+they are. It can show the group of each row before
 [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md)
-separates the groups. Use it also to keep rows recognisable through
-steps that filter or reorder them. A colour vector named by value gives
-each value the same colour in every table.
+separates the groups, or keep rows recognisable through steps that
+filter or reorder them. A colour vector named by value gives each value
+the same colour in every table.
 
 ``` r
 
@@ -161,7 +161,7 @@ iso_compose(
 Like
 [`dplyr::summarise()`](https://dplyr.tidyverse.org/reference/summarise.html),
 [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)
-drops the last grouping variable by default. Thus a chain of summaries
+drops the last grouping variable by default. A chain of summaries
 removes one grouping variable at a time. The groups that remain keep
 their gaps. `.groups` changes this as it does in dplyr.
 
@@ -249,8 +249,8 @@ iso_branch(
 
 A step label can have several lines. Put `"\n"` between the lines. The
 lines stay left-aligned and keep their leading spaces, so a label can
-show code as it is written. `label_wrap` wraps labels without newlines
-at a width in characters.
+keep the layout of the code it shows. `label_wrap` wraps labels without
+newlines at a width in characters.
 
 ``` r
 
@@ -274,9 +274,8 @@ iso_compose(
 and
 [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
 take isotibs and return the picture of the result. Every cell keeps the
-colour of the cell it came from, so you can trace each part of a result
-back to its input. Cells the operation fills with `NA` get the theme’s
-`missing` colour.
+colour of the cell it came from. Cells the operation fills with `NA` get
+the theme’s `missing` colour.
 [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
 draws several inputs leading into one result.
 
@@ -301,8 +300,8 @@ iso_merge(
 
 ![](isotib_files/figure-html/unnamed-chunk-14-1.png)
 
-Each value moves with its colour when you pivot, so you can follow a
-value from the wide table to the long table and back.
+Each value keeps its colour when you pivot, from the wide table to the
+long table and back.
 
 ``` r
 
@@ -332,8 +331,8 @@ marks it.
 [`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
 and
 [`iso_unnest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
-keep the colour of every value, so you can see which rows go into each
-nested table and where they come back.
+keep the colour of every value, which shows the rows that go into each
+nested table and where they come back out.
 
 ``` r
 
@@ -344,8 +343,8 @@ nested <- iso_nest(by_sex)
 iso_compose(
   by_sex,
   nested,
-  iso_mutate(nested, model = lapply(data, \(d) lm(childs ~ age, data = d))),
-  labels = c("nest()", "mutate(model = ...)")
+  iso_mutate(nested, model = purrr::map(data, \(d) lm(childs ~ age, data = d))),
+  labels = c("nest()", "mutate(model = map(data, ...))")
 )
 ```
 
@@ -437,7 +436,7 @@ x |>
 
 [`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
 gives the same starting theme to every isotib that you make after the
-call. Thus a set of figures can share one look without a call to
+call. A set of figures can then share one look without a call to
 [`iso_theme()`](https://kjhealy.github.io/isotib/reference/iso_theme.md)
 for each.
 

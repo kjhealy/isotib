@@ -1,9 +1,8 @@
 # Branch from one isotib to several results
 
 Places one input on the left and several results stacked on the right,
-with an elbowed arrow from the input to each result. Use it to show
-different operations applied to the same table without drawing the table
-more than once.
+with an elbowed arrow from the input to each result. It shows several
+operations on one table while drawing that table only once.
 
 ## Usage
 
@@ -31,8 +30,8 @@ iso_branch(from, ..., labels = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 
   Optional width in characters at which to wrap labels that have no
   newlines of their own. Lines break only at spaces, and each line after
-  the first is indented by two spaces. A word longer than the width
-  stays whole. `NULL` does not wrap.
+  the first starts with two spaces. A word longer than the width stays
+  whole. `NULL` does not wrap.
 
 - gap:
 

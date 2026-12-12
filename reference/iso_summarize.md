@@ -47,8 +47,8 @@ An isotib.
 
 ## Details
 
-As in dplyr, the result is by default still grouped by all but the last
-grouping variable. Thus a chain of summarize steps removes one grouping
+As in dplyr, the result stays grouped by all but the last grouping
+variable by default. A chain of summarize steps removes one grouping
 variable at a time. The same gap as in the input separates the groups
 that remain.
 

@@ -30,7 +30,7 @@ iso_labels(x, rows = TRUE, cols = TRUE, types = NULL)
 
   If `TRUE`, each column label shows the type of the column after its
   name, as tibble prints it: `year <int>`. `iso_labels()` gets the types
-  when it draws the figure. Thus a column that
+  when it draws the figure, so a column that
   [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md)
   or
   [`iso_summarize()`](https://kjhealy.github.io/isotib/reference/iso_summarize.md)

@@ -20,7 +20,7 @@ iso_highlight(x, rows = NULL, cols = NULL, fill = NULL, where = NULL)
 
 - rows:
 
-  Rows to paint. Give row positions in the displayed order, or an
+  Rows to paint. Give row positions as they appear in the picture, or an
   expression that returns a logical vector. The expression uses the
   underlying data, as in
   [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html).

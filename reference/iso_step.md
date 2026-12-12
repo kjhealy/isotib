@@ -5,9 +5,8 @@ a data frame and return a data frame, as
 [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html)
 and
 [`dplyr::arrange()`](https://dplyr.tidyverse.org/reference/arrange.html)
-do. The result is an isotib in which every row keeps its appearance.
-Rows that stay after the step keep their colours and labels in their new
-positions. Thus you can follow a row through a sequence of steps.
+do. Rows that stay after the step keep their colours and labels in their
+new positions, so you can follow a row through a sequence of steps.
 Columns keep their colours, groups, and labels. Columns that are new or
 whose values changed get the highlight colour, as in
 [`iso_mutate()`](https://kjhealy.github.io/isotib/reference/iso_mutate.md).

@@ -64,8 +64,8 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 <p>An isotib is a description of a picture: a table whose cells are
 cubes, with rows and columns that you can group. Functions whose names
-start with <code>iso_</code> take an isotib and return a changed one.
-Thus you build a figure one step at a time with the pipe.</p>
+start with <code>iso_</code> take an isotib and return a changed one, so
+you build a figure step by step with the pipe.</p>
 <div class="section level2">
 <h2 id="from-data-to-a-picture">From data to a picture<a class="anchor" aria-label="anchor" href="#from-data-to-a-picture"></a>
 </h2>
@@ -101,11 +101,10 @@ together.</p>
 <h2 id="colouring-rows-without-moving-them">Colouring rows without moving them<a class="anchor" aria-label="anchor" href="#colouring-rows-without-moving-them"></a>
 </h2>
 <p><code><a href="../reference/iso_colour.html">iso_colour()</a></code> paints each row by its value in one column,
-and leaves the rows where they are. Use it to show the group of each row
-before <code><a href="../reference/iso_rows.html">iso_rows()</a></code> separates the groups. Use it also to keep
-rows recognisable through steps that filter or reorder them. A colour
-vector named by value gives each value the same colour in every
-table.</p>
+and leaves the rows where they are. It can show the group of each row
+before <code><a href="../reference/iso_rows.html">iso_rows()</a></code> separates the groups, or keep rows
+recognisable through steps that filter or reorder them. A colour vector
+named by value gives each value the same colour in every table.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sex_fill</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Male <span class="op">=</span> <span class="st">"#FFFFBF"</span>, Female <span class="op">=</span> <span class="st">"#FFBFFF"</span><span class="op">)</span></span>
 <span></span>
@@ -181,7 +180,7 @@ columns get the highlight colour.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="768"></p>
 <p>Like <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">dplyr::summarise()</a></code>, <code><a href="../reference/iso_summarize.html">iso_summarize()</a></code>
-drops the last grouping variable by default. Thus a chain of summaries
+drops the last grouping variable by default. A chain of summaries
 removes one grouping variable at a time. The groups that remain keep
 their gaps. <code>.groups</code> changes this as it does in dplyr.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -251,8 +250,9 @@ input once, with an arrow to each result.</p>
 <p><img src="isotib_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="672"></p>
 <p>A step label can have several lines. Put <code>"\n"</code> between
 the lines. The lines stay left-aligned and keep their leading spaces, so
-a label can show code as it is written. <code>label_wrap</code> wraps
-labels without newlines at a width in characters.</p>
+a label can keep the layout of the code it shows.
+<code>label_wrap</code> wraps labels without newlines at a width in
+characters.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_compose.html">iso_compose</a></span><span class="op">(</span></span>
 <span>  <span class="va">small</span>,</span>
@@ -269,11 +269,10 @@ labels without newlines at a width in characters.</p>
 <p><code><a href="../reference/iso_bind_rows.html">iso_bind_rows()</a></code>, <code><a href="../reference/iso_bind_rows.html">iso_bind_cols()</a></code>,
 <code><a href="../reference/iso_join.html">iso_join()</a></code>, <code><a href="../reference/iso_pivot_longer.html">iso_pivot_longer()</a></code>, and
 <code><a href="../reference/iso_pivot_longer.html">iso_pivot_wider()</a></code> take isotibs and return the picture of
-the result. Every cell keeps the colour of the cell it came from, so you
-can trace each part of a result back to its input. Cells the operation
-fills with <code>NA</code> get the theme’s <code>missing</code> colour.
-<code><a href="../reference/iso_merge.html">iso_merge()</a></code> draws several inputs leading into one
-result.</p>
+the result. Every cell keeps the colour of the cell it came from. Cells
+the operation fills with <code>NA</code> get the theme’s
+<code>missing</code> colour. <code><a href="../reference/iso_merge.html">iso_merge()</a></code> draws several
+inputs leading into one result.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">people</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Ana"</span>, <span class="st">"Ben"</span>, <span class="st">"Cai"</span>, <span class="st">"Dee"</span><span class="op">)</span>, dept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"A"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -291,8 +290,8 @@ result.</p>
 <span>  label <span class="op">=</span> <span class="st">"full_join()"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="672"></p>
-<p>Each value moves with its colour when you pivot, so you can follow a
-value from the wide table to the long table and back.</p>
+<p>Each value keeps its colour when you pivot, from the wide table to
+the long table and back.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Australia"</span>, <span class="st">"Japan"</span><span class="op">)</span>, `2016` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.5</span>, <span class="fl">84.1</span><span class="op">)</span>, `2017` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.6</span>, <span class="fl">84.2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -316,8 +315,8 @@ value from the wide table to the long table and back.</p>
 data frame, a small grid on its front shows the rows and columns of that
 table. If the cell holds something else, such as a model, a diamond
 marks it. <code><a href="../reference/iso_nest.html">iso_nest()</a></code> and <code><a href="../reference/iso_nest.html">iso_unnest()</a></code> keep the
-colour of every value, so you can see which rows go into each nested
-table and where they come back.</p>
+colour of every value, which shows the rows that go into each nested
+table and where they come back out.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">by_sex</span> <span class="op">&lt;-</span> <span class="va">small</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, fill <span class="op">=</span> <span class="cn">TRUE</span>, cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -326,8 +325,8 @@ table and where they come back.</p>
 <span><span class="fu"><a href="../reference/iso_compose.html">iso_compose</a></span><span class="op">(</span></span>
 <span>  <span class="va">by_sex</span>,</span>
 <span>  <span class="va">nested</span>,</span>
-<span>  <span class="fu"><a href="../reference/iso_mutate.html">iso_mutate</a></span><span class="op">(</span><span class="va">nested</span>, model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">childs</span> <span class="op">~</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nest()"</span>, <span class="st">"mutate(model = ...)"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/iso_mutate.html">iso_mutate</a></span><span class="op">(</span><span class="va">nested</span>, model <span class="op">=</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">childs</span> <span class="op">~</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nest()"</span>, <span class="st">"mutate(model = map(data, ...))"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="768"></p>
 <p>Without <code>.by</code> or columns to nest, <code><a href="../reference/iso_nest.html">iso_nest()</a></code>
@@ -390,7 +389,7 @@ makes them horizontal.</p>
 <span>  <span class="fu"><a href="../reference/iso_theme.html">iso_theme</a></span><span class="op">(</span>col_label_style <span class="op">=</span> <span class="st">"flat"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="" width="45%"></p>
 <p><code><a href="../reference/iso_theme_set.html">iso_theme_set()</a></code> gives the same starting theme to every
-isotib that you make after the call. Thus a set of figures can share one
+isotib that you make after the call. A set of figures can then share one
 look without a call to <code><a href="../reference/iso_theme.html">iso_theme()</a></code> for each.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_theme_set.html">iso_theme_set</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#EBEBEB"</span>, highlight <span class="op">=</span> <span class="st">"#7FCAFF"</span>, depth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span></span></code></pre></div>
