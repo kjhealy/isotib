@@ -1,6 +1,6 @@
 # isotib (development version)
 
-* Labels fitted to a page now always fit, even on devices whose text widths do not shrink in step with the font size. If refitting does not settle, the scale is found by bisection. This targets labels that ran off the edge of Cairo PDF pages on Windows.
+* Figures no longer shrink to nothing on devices that report the same text width at every font size, as the Cairo devices on Windows can. On those devices, labels are fitted from font metrics alone. On other devices, labels fitted to a page now always fit, even when refitting does not settle.
 
 # isotib 0.7.0
 

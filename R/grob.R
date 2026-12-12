@@ -92,12 +92,15 @@ makeContent.isotib_grob <- function(x) {
 # font size, so a loop that could also grow the scale might oscillate across
 # a step and stop at a scale where the labels do not fit.
 #
+# Devices whose label widths do not change with the font size are not
+# measured at all.
+#
 # If the loop does not settle, bisection finds the largest scale at which
 # the labels, measured at that scale, fit. The result then fits on any device
 # whose text widths do not grow as the font size shrinks.
 fit_scene <- function(scene, width, height, iterations = 20) {
   scale <- fit_scale(scene$bbox, width, height)
-  if (nrow(scene$texts) == 0) {
+  if (nrow(scene$texts) == 0 || !device_scales_text(scene$texts, scale)) {
     return(list(scene = scene, scale = scale))
   }
   for (i in seq_len(iterations)) {
@@ -108,6 +111,15 @@ fit_scene <- function(scene, width, height, iterations = 20) {
     scale <- trial$allowed
   }
   bisect_scale(scene, scale, width, height)
+}
+
+# Whether label widths on the device shrink with the font size. The Cairo
+# devices on Windows can report the same width at any size. Their widths are
+# no guide to fitting, so the estimates from font metrics are kept instead.
+device_scales_text <- function(texts, scale) {
+  full <- sum(device_text_width(texts, scale))
+  half <- sum(device_text_width(texts, scale / 2))
+  half < 0.75 * full
 }
 
 # Measure labels on the device at `scale`, and check that the scene fits
