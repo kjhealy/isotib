@@ -236,6 +236,25 @@ iso_compose(
 )
 ```
 
+## Nested tables and list-columns
+
+A cell of a list-column is drawn as a pale cube. If the cell holds a data frame, a small grid on its front shows the rows and columns of that table. If the cell holds something else, such as a model, a diamond marks it. `iso_nest()` and `iso_unnest()` keep the colour of every value, so you can see which rows go into each nested table and where they come back.
+
+```{r, fig.width = 8, eval = requireNamespace("tidyr", quietly = TRUE)}
+by_sex <- small |>
+  iso_rows(by = sex, fill = TRUE, cols = everything())
+nested <- iso_nest(by_sex)
+
+iso_compose(
+  by_sex,
+  nested,
+  iso_mutate(nested, model = lapply(data, \(d) lm(childs ~ age, data = d))),
+  labels = c("nest()", "mutate(model = ...)")
+)
+```
+
+Without `.by` or columns to nest, `iso_nest()` nests by the row groups set with `iso_rows()`.
+
 ## Schematic tables
 
 `isotib_dim()` makes a table from dimensions alone. `iso_highlight()` paints any block of cells.

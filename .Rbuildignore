@@ -10,3 +10,4 @@
 ^test\.(pdf|png)$
 ^air\.toml$
 ^tests/testthat/_problems$
+^samples$

@@ -219,6 +219,7 @@ carry_style <- function(result, x, from, highlight) {
     out$cols$group[!kept] <- max(x$cols$group) + 1L
   }
   out$fill[, changed] <- highlight
+  out$data <- forget_inner_fill(out$data, changed)
   out
 }
 

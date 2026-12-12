@@ -1,3 +1,9 @@
+# isotib 0.6.0
+
+* New `iso_nest()` and `iso_unnest()` show `tidyr::nest()` and `tidyr::unnest()`. Without `.by`, `iso_nest()` nests by the row groups set with `iso_rows()`. Every value keeps the colour of its source cell, through the nest and back out again.
+
+* List-columns are now drawn. A cell that holds a data frame shows a small grid of the table's rows and columns on the front of a pale cube. Past six rows or four columns, three dots stand for the rest. A cell that holds anything else, such as a model, shows a diamond. The grid keeps the colours of the nested cells as their rows move through later steps, including joins, binds, and pivots. A step that changes a list-column resets those colours.
+
 # isotib 0.5.0
 
 * Step labels in `iso_compose()`, `iso_branch()`, and `iso_merge()` can have several lines, separated by `"\n"`. The lines are left-aligned and keep their leading spaces, so indented code keeps its shape. A label is as wide as its widest line and as tall as its lines. In a vertical composition the gap between panels grows to fit the label, and above a horizontal arrow the last line sits where a one-line label does.
