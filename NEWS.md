@@ -1,3 +1,7 @@
+# isotib (development version)
+
+* Figures no longer shrink to nothing on devices that report the same text width at every font size, as the Cairo devices on Windows can. On those devices, labels are fitted from font metrics alone. On other devices, labels fitted to a page now always fit, even when refitting does not settle.
+
 # isotib 0.7.0
 
 * New `iso_expand()` draws the tables inside chosen list-column cells at full size, each with an arrow from its cell. The tables keep the colours of their cells and sit level with their rows where there is room. `scale` draws them smaller, `direction = "below"` puts them in a row under the table, and `labels` names each one.
