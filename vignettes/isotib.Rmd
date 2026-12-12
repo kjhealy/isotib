@@ -255,6 +255,12 @@ iso_compose(
 
 Without `.by` or columns to nest, `iso_nest()` nests by the row groups set with `iso_rows()`.
 
+`iso_expand()` draws the tables inside chosen cells at full size, with an arrow from each cell to its table. Use `scale` to draw them smaller, and `direction = "below"` to put them in a row under the table.
+
+```{r, fig.width = 6, eval = requireNamespace("tidyr", quietly = TRUE)}
+iso_expand(nested, data, scale = 0.7, labels = c("Male", "Female"))
+```
+
 ## Schematic tables
 
 `isotib_dim()` makes a table from dimensions alone. `iso_highlight()` paints any block of cells.

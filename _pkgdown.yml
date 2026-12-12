@@ -35,6 +35,7 @@ reference:
   - iso_join
   - iso_pivot_longer
   - iso_nest
+  - iso_expand
   - iso_merge
 - title: Output
   desc: Draw, save, and size figures.

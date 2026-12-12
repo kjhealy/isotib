@@ -1,3 +1,7 @@
+# isotib 0.7.0
+
+* New `iso_expand()` draws the tables inside chosen list-column cells at full size, each with an arrow from its cell. The tables keep the colours of their cells and sit level with their rows where there is room. `scale` draws them smaller, `direction = "below"` puts them in a row under the table, and `labels` names each one.
+
 # isotib 0.6.0
 
 * New `iso_nest()` and `iso_unnest()` show `tidyr::nest()` and `tidyr::unnest()`. Without `.by`, `iso_nest()` nests by the row groups set with `iso_rows()`. Every value keeps the colour of its source cell, through the nest and back out again.
