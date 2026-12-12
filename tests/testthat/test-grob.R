@@ -90,15 +90,49 @@ test_that("fit_scene() keeps long labels on a Cairo PDF page at any width", {
     bbox <- fitted$scene$bbox
     page_u <- width / 2 + (corners$u - mean(bbox$u)) * fitted$scale
     page_v <- height / 2 + (corners$v - mean(bbox$v)) * fitted$scale
+    where <- sprintf(
+      "at %g in (scale %.5f, %.2f pt; labels span %.5f to %.5f in across, %.5f to %.5f in up)",
+      width,
+      fitted$scale,
+      max(texts$size) * fitted$scale * 72,
+      min(page_u),
+      max(page_u),
+      min(page_v),
+      max(page_v)
+    )
     expect_true(
       all(page_u >= -1e-6 & page_u <= width + 1e-6),
-      label = paste("labels within the page width at", width, "in")
+      label = paste("labels within the page width", where)
     )
     expect_true(
       all(page_v >= -1e-6 & page_v <= height + 1e-6),
-      label = paste("labels within the page height at", width, "in")
+      label = paste("labels within the page height", where)
     )
   }
+})
+
+test_that("fit_scene() still fits when the usual loop does not settle", {
+  # A device whose labels keep their width in inches as the font shrinks, so
+  # that each refit shrinks the scale only a little
+  local_mocked_bindings(
+    device_text_width = function(texts, scale) rep(2.5, nrow(texts))
+  )
+  x <- iso_compose(
+    isotib_dim(2, 3),
+    isotib_dim(2, 3),
+    labels = "a label",
+    direction = "vertical",
+    align = "left"
+  )
+  s <- scene(x)
+  fitted <- fit_scene(s, width = 3, height = 3, iterations = 2)
+  texts <- fitted$scene$texts
+  expect_equal(texts$width, rep(2.5 / fitted$scale, nrow(texts)))
+  expect_equal(fitted$scene$bbox, scene_bbox(fitted$scene))
+  expect_lte(diff(fitted$scene$bbox$u) * fitted$scale, 3 * (1 + 1e-8))
+  expect_lte(diff(fitted$scene$bbox$v) * fitted$scale, 3 * (1 + 1e-8))
+  # Close to the largest scale that fits
+  expect_false(measure_at(s, fitted$scale * 1.001, 3, 3)$fits)
 })
 
 test_that("fit_scene() leaves scenes without text alone", {

@@ -1,3 +1,7 @@
+# isotib (development version)
+
+* Labels fitted to a page now always fit, even on devices whose text widths do not shrink in step with the font size. If refitting does not settle, the scale is found by bisection. This targets labels that ran off the edge of Cairo PDF pages on Windows.
+
 # isotib 0.7.0
 
 * New `iso_expand()` draws the tables inside chosen list-column cells at full size, each with an arrow from its cell. The tables keep the colours of their cells and sit level with their rows where there is room. `scale` draws them smaller, `direction = "below"` puts them in a row under the table, and `labels` names each one.
