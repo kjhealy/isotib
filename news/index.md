@@ -1,5 +1,13 @@
 # Changelog
 
+## isotib (development version)
+
+- Figures no longer shrink to nothing on devices that report the same
+  text width at every font size, as the Cairo devices on Windows can. On
+  those devices, labels are fitted from font metrics alone. On other
+  devices, labels fitted to a page now always fit, even when refitting
+  does not settle.
+
 ## isotib 0.7.0
 
 - New
