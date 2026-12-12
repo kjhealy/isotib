@@ -203,6 +203,11 @@ cell it came from.
 - [`iso_pivot_longer()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
   [`iso_pivot_wider()`](https://kjhealy.github.io/isotib/reference/iso_pivot_longer.md)
   : Show the result of pivoting longer or wider
+- [`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+  [`iso_unnest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+  : Show the result of nesting or unnesting
+- [`iso_expand()`](https://kjhealy.github.io/isotib/reference/iso_expand.md)
+  : Draw the tables inside list-column cells at full size
 - [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
   : Merge several isotibs into one result
 

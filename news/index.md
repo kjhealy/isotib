@@ -1,5 +1,68 @@
 # Changelog
 
+## isotib 0.7.0
+
+- New
+  [`iso_expand()`](https://kjhealy.github.io/isotib/reference/iso_expand.md)
+  draws the tables inside chosen list-column cells at full size, each
+  with an arrow from its cell. The tables keep the colours of their
+  cells and sit level with their rows where there is room. `scale` draws
+  them smaller, `direction = "below"` puts them in a row under the
+  table, and `labels` names each one.
+
+## isotib 0.6.0
+
+- New
+  [`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+  and
+  [`iso_unnest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+  show
+  [`tidyr::nest()`](https://tidyr.tidyverse.org/reference/nest.html) and
+  [`tidyr::unnest()`](https://tidyr.tidyverse.org/reference/unnest.html).
+  Without `.by`,
+  [`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+  nests by the row groups set with
+  [`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md).
+  Every value keeps the colour of its source cell, through the nest and
+  back out again.
+
+- List-columns are now drawn. A cell that holds a data frame shows a
+  small grid of the table’s rows and columns on the front of a pale
+  cube. Past six rows or four columns, three dots stand for the rest. A
+  cell that holds anything else, such as a model, shows a diamond. The
+  grid keeps the colours of the nested cells as their rows move through
+  later steps, including joins, binds, and pivots. A step that changes a
+  list-column resets those colours.
+
+## isotib 0.5.0
+
+- Step labels in
+  [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md),
+  [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md),
+  and
+  [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
+  can have several lines, separated by `"\n"`. The lines are
+  left-aligned and keep their leading spaces, so indented code keeps its
+  shape. A label is as wide as its widest line and as tall as its lines.
+  In a vertical composition the gap between panels grows to fit the
+  label, and above a horizontal arrow the last line sits where a
+  one-line label does.
+
+- New `label_wrap` argument to
+  [`iso_compose()`](https://kjhealy.github.io/isotib/reference/iso_compose.md),
+  [`iso_branch()`](https://kjhealy.github.io/isotib/reference/iso_branch.md),
+  and
+  [`iso_merge()`](https://kjhealy.github.io/isotib/reference/iso_merge.md)
+  wraps labels that have no newlines of their own at a width in
+  characters. Lines break only at spaces, and each line after the first
+  is indented by two spaces.
+
+- Fitting a figure to its labels no longer oscillates on the Cairo PDF
+  device, which could leave a long label clipped at the edge of a PDF.
+  The fit now only shrinks the figure, and accepts a size only when the
+  labels, measured at that size, fit. Some PDFs may come out slightly
+  smaller than before.
+
 ## isotib 0.4.0
 
 - New

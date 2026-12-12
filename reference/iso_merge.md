@@ -13,7 +13,7 @@ and
 ## Usage
 
 ``` r
-iso_merge(..., into, label = NULL, gap = 2, spacing = 1.5)
+iso_merge(..., into, label = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 ```
 
 ## Arguments
@@ -28,7 +28,16 @@ iso_merge(..., into, label = NULL, gap = 2, spacing = 1.5)
 
 - label:
 
-  Optional label drawn above the arrow into the result.
+  Optional label drawn above the arrow into the result. It can have
+  several lines, separated by `"\n"`. The last line sits just above the
+  arrow.
+
+- label_wrap:
+
+  Optional width in characters at which to wrap labels that have no
+  newlines of their own. Lines break only at spaces, and each line after
+  the first is indented by two spaces. A word longer than the width
+  stays whole. `NULL` does not wrap.
 
 - gap:
 

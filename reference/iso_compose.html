@@ -13,7 +13,7 @@ next to each other. To send one input to several results, see iso_branch()."></h
 
     <a class="navbar-brand me-2" href="../index.html">isotib</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,7 @@ next to each other. To send one input to several results, see <code><a href="iso
 <span>  <span class="va">...</span>,</span>
 <span>  arrows <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  label_wrap <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  gap <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  align <span class="op">=</span> <span class="st">"center"</span>,</span>
 <span>  direction <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"horizontal"</span>, <span class="st">"vertical"</span><span class="op">)</span></span>
@@ -73,7 +74,17 @@ next to each other. To send one input to several results, see <code><a href="iso
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
 <dd><p>Optional character vector of labels for the steps between
-panels, one fewer than the number of panels. Drawn beside the arrows.</p></dd>
+panels, one fewer than the number of panels. Drawn beside the arrows. A
+label can have several lines, separated by <code>"\n"</code>. The lines are
+left-aligned, and their leading spaces are kept, so indented code keeps
+its shape.</p></dd>
+
+
+<dt id="arg-label-wrap">label_wrap<a class="anchor" aria-label="anchor" href="#arg-label-wrap"></a></dt>
+<dd><p>Optional width in characters at which to wrap labels
+that have no newlines of their own. Lines break only at spaces, and each
+line after the first is indented by two spaces. A word longer than the
+width stays whole. <code>NULL</code> does not wrap.</p></dd>
 
 
 <dt id="arg-gap">gap<a class="anchor" aria-label="anchor" href="#arg-gap"></a></dt>

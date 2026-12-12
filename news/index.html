@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">isotib</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,21 @@
       <small>Source: <a href="https://github.com/kjhealy/isotib/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.7.0" id="isotib-070">isotib 0.7.0<a class="anchor" aria-label="anchor" href="#isotib-070"></a></h2>
+<ul><li>New <code><a href="../reference/iso_expand.html">iso_expand()</a></code> draws the tables inside chosen list-column cells at full size, each with an arrow from its cell. The tables keep the colours of their cells and sit level with their rows where there is room. <code>scale</code> draws them smaller, <code>direction = "below"</code> puts them in a row under the table, and <code>labels</code> names each one.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.0" id="isotib-060">isotib 0.6.0<a class="anchor" aria-label="anchor" href="#isotib-060"></a></h2>
+<ul><li><p>New <code><a href="../reference/iso_nest.html">iso_nest()</a></code> and <code><a href="../reference/iso_nest.html">iso_unnest()</a></code> show <code><a href="https://tidyr.tidyverse.org/reference/nest.html" class="external-link">tidyr::nest()</a></code> and <code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code>. Without <code>.by</code>, <code><a href="../reference/iso_nest.html">iso_nest()</a></code> nests by the row groups set with <code><a href="../reference/iso_rows.html">iso_rows()</a></code>. Every value keeps the colour of its source cell, through the nest and back out again.</p></li>
+<li><p>List-columns are now drawn. A cell that holds a data frame shows a small grid of the table’s rows and columns on the front of a pale cube. Past six rows or four columns, three dots stand for the rest. A cell that holds anything else, such as a model, shows a diamond. The grid keeps the colours of the nested cells as their rows move through later steps, including joins, binds, and pivots. A step that changes a list-column resets those colours.</p></li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="isotib-050">isotib 0.5.0<a class="anchor" aria-label="anchor" href="#isotib-050"></a></h2>
+<ul><li><p>Step labels in <code><a href="../reference/iso_compose.html">iso_compose()</a></code>, <code><a href="../reference/iso_branch.html">iso_branch()</a></code>, and <code><a href="../reference/iso_merge.html">iso_merge()</a></code> can have several lines, separated by <code>"\n"</code>. The lines are left-aligned and keep their leading spaces, so indented code keeps its shape. A label is as wide as its widest line and as tall as its lines. In a vertical composition the gap between panels grows to fit the label, and above a horizontal arrow the last line sits where a one-line label does.</p></li>
+<li><p>New <code>label_wrap</code> argument to <code><a href="../reference/iso_compose.html">iso_compose()</a></code>, <code><a href="../reference/iso_branch.html">iso_branch()</a></code>, and <code><a href="../reference/iso_merge.html">iso_merge()</a></code> wraps labels that have no newlines of their own at a width in characters. Lines break only at spaces, and each line after the first is indented by two spaces.</p></li>
+<li><p>Fitting a figure to its labels no longer oscillates on the Cairo PDF device, which could leave a long label clipped at the edge of a PDF. The fit now only shrinks the figure, and accepts a size only when the labels, measured at that size, fit. Some PDFs may come out slightly smaller than before.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="isotib-040">isotib 0.4.0<a class="anchor" aria-label="anchor" href="#isotib-040"></a></h2>
 <ul><li><p>New <code><a href="../reference/iso_bind_rows.html">iso_bind_rows()</a></code>, <code><a href="../reference/iso_bind_rows.html">iso_bind_cols()</a></code>, <code><a href="../reference/iso_join.html">iso_join()</a></code>, <code><a href="../reference/iso_pivot_longer.html">iso_pivot_longer()</a></code>, and <code><a href="../reference/iso_pivot_longer.html">iso_pivot_wider()</a></code> combine and reshape isotibs. Every cell of the result keeps the colour of the cell it came from, and cells the operation fills with <code>NA</code> are painted with the new <code>missing</code> colour in <code><a href="../reference/iso_theme.html">iso_theme()</a></code>. <code><a href="../reference/iso_join.html">iso_join()</a></code> covers left, inner, right, full, semi, and anti joins; the filtering joins can leave the rows they drop as ghosts. The pivots need tidyr.</p></li>

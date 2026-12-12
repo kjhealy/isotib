@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">isotib</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -249,6 +249,19 @@ input once, with an arrow to each result.</p>
 <span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mutate()"</span>, <span class="st">"summarize()"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="isotib_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="672"></p>
+<p>A step label can have several lines. Put <code>"\n"</code> between
+the lines. The lines stay left-aligned and keep their leading spaces, so
+a label can show code as it is written. <code>label_wrap</code> wraps
+labels without newlines at a width in characters.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_compose.html">iso_compose</a></span><span class="op">(</span></span>
+<span>  <span class="va">small</span>,</span>
+<span>  <span class="va">summarized</span>,</span>
+<span>  labels <span class="op">=</span> <span class="st">"summarize(\n  age = mean(age, na.rm = TRUE)\n)"</span>,</span>
+<span>  direction <span class="op">=</span> <span class="st">"vertical"</span>,</span>
+<span>  align <span class="op">=</span> <span class="st">"left"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="isotib_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="384"></p>
 </div>
 <div class="section level2">
 <h2 id="combining-and-reshaping-tables">Combining and reshaping tables<a class="anchor" aria-label="anchor" href="#combining-and-reshaping-tables"></a>
@@ -261,7 +274,7 @@ can trace each part of a result back to its input. Cells the operation
 fills with <code>NA</code> get the theme’s <code>missing</code> colour.
 <code><a href="../reference/iso_merge.html">iso_merge()</a></code> draws several inputs leading into one
 result.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">people</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Ana"</span>, <span class="st">"Ben"</span>, <span class="st">"Cai"</span>, <span class="st">"Dee"</span><span class="op">)</span>, dept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"A"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_highlight.html">iso_highlight</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#FFFFBF"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -277,10 +290,10 @@ result.</p>
 <span>  into <span class="op">=</span> <span class="fu"><a href="../reference/iso_join.html">iso_join</a></span><span class="op">(</span><span class="va">people</span>, <span class="va">depts</span>, by <span class="op">=</span> <span class="st">"dept"</span>, type <span class="op">=</span> <span class="st">"full"</span><span class="op">)</span>,</span>
 <span>  label <span class="op">=</span> <span class="st">"full_join()"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="672"></p>
 <p>Each value moves with its colour when you pivot, so you can follow a
 value from the wide table to the long table and back.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Australia"</span>, <span class="st">"Japan"</span><span class="op">)</span>, `2016` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.5</span>, <span class="fl">84.1</span><span class="op">)</span>, `2017` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">82.6</span>, <span class="fl">84.2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_highlight.html">iso_highlight</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="va">`2016`</span>, fill <span class="op">=</span> <span class="st">"#FFFFBF"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -294,20 +307,52 @@ value from the wide table to the long table and back.</p>
 <span>  <span class="fu"><a href="../reference/iso_pivot_longer.html">iso_pivot_wider</a></span><span class="op">(</span><span class="va">long</span>, names_from <span class="op">=</span> <span class="va">year</span>, values_from <span class="op">=</span> <span class="va">life_exp</span><span class="op">)</span>,</span>
 <span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pivot_longer()"</span>, <span class="st">"pivot_wider()"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="768"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="768"></p>
+</div>
+<div class="section level2">
+<h2 id="nested-tables-and-list-columns">Nested tables and list-columns<a class="anchor" aria-label="anchor" href="#nested-tables-and-list-columns"></a>
+</h2>
+<p>A cell of a list-column is drawn as a pale cube. If the cell holds a
+data frame, a small grid on its front shows the rows and columns of that
+table. If the cell holds something else, such as a model, a diamond
+marks it. <code><a href="../reference/iso_nest.html">iso_nest()</a></code> and <code><a href="../reference/iso_nest.html">iso_unnest()</a></code> keep the
+colour of every value, so you can see which rows go into each nested
+table and where they come back.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">by_sex</span> <span class="op">&lt;-</span> <span class="va">small</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, fill <span class="op">=</span> <span class="cn">TRUE</span>, cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">nested</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/iso_nest.html">iso_nest</a></span><span class="op">(</span><span class="va">by_sex</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/iso_compose.html">iso_compose</a></span><span class="op">(</span></span>
+<span>  <span class="va">by_sex</span>,</span>
+<span>  <span class="va">nested</span>,</span>
+<span>  <span class="fu"><a href="../reference/iso_mutate.html">iso_mutate</a></span><span class="op">(</span><span class="va">nested</span>, model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">data</span>, \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">childs</span> <span class="op">~</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"nest()"</span>, <span class="st">"mutate(model = ...)"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="isotib_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="768"></p>
+<p>Without <code>.by</code> or columns to nest, <code><a href="../reference/iso_nest.html">iso_nest()</a></code>
+nests by the row groups set with <code><a href="../reference/iso_rows.html">iso_rows()</a></code>.</p>
+<p><code><a href="../reference/iso_expand.html">iso_expand()</a></code> draws the tables inside chosen cells at
+full size, with an arrow from each cell to its table. Use
+<code>scale</code> to draw them smaller, and
+<code>direction = "below"</code> to put them in a row under the
+table.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_expand.html">iso_expand</a></span><span class="op">(</span><span class="va">nested</span>, <span class="va">data</span>, scale <span class="op">=</span> <span class="fl">0.7</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Male"</span>, <span class="st">"Female"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="isotib_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="576"></p>
 </div>
 <div class="section level2">
 <h2 id="schematic-tables">Schematic tables<a class="anchor" aria-label="anchor" href="#schematic-tables"></a>
 </h2>
 <p><code><a href="../reference/isotib_dim.html">isotib_dim()</a></code> makes a table from dimensions alone.
 <code><a href="../reference/iso_highlight.html">iso_highlight()</a></code> paints any block of cells.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/isotib_dim.html">isotib_dim</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">6</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_cols.html">iso_cols</a></span><span class="op">(</span><span class="va">A</span>, <span class="va">B</span><span class="op">:</span><span class="va">D</span>, <span class="va">E</span><span class="op">:</span><span class="cn">F</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_highlight.html">iso_highlight</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="fl">4</span><span class="op">:</span><span class="fl">6</span>, cols <span class="op">=</span> <span class="va">B</span><span class="op">:</span><span class="va">D</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_labels.html">iso_labels</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="480"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="480"></p>
 </div>
 <div class="section level2">
 <h2 id="picking-out-cells">Picking out cells<a class="anchor" aria-label="anchor" href="#picking-out-cells"></a>
@@ -315,13 +360,13 @@ value from the wide table to the long table and back.</p>
 <p><code><a href="../reference/iso_highlight.html">iso_highlight()</a></code> paints a block of rows and columns. With
 <code>where</code>, it paints only the cells in that block whose values
 pass a test, such as the missing ones.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gss</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span>, childs <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="va">age</span> <span class="op">&gt;</span> <span class="fl">50</span>, <span class="cn">NA</span>, <span class="va">childs</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/isotib.html">isotib</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_highlight.html">iso_highlight</a></span><span class="op">(</span>where <span class="op">=</span> <span class="va">is.na</span>, fill <span class="op">=</span> <span class="st">"#F2A0A0"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_labels.html">iso_labels</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="va">id</span>, types <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="45%"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="45%"></p>
 <p><code>types = TRUE</code> adds each column’s type to its label. A
 column named in <code>rows</code> supplies the row labels, and
 <code><a href="../reference/iso_labels.html">iso_labels()</a></code> removes it from the picture.</p>
@@ -332,22 +377,22 @@ column named in <code>rows</code> supplies the row labels, and
 <p><code><a href="../reference/iso_theme.html">iso_theme()</a></code> sets colours, outline, cube depth, and label
 text. Sizes are relative to a cube, so a figure looks the same at any
 size.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_rows.html">iso_rows</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">sex</span>, gap <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_theme.html">iso_theme</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#F3E9D2"</span>, depth <span class="op">=</span> <span class="fl">0.4</span>, outline <span class="op">=</span> <span class="st">"#5B4636"</span>, label_colour <span class="op">=</span> <span class="st">"#5B4636"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="45%"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-20-1.png" class="r-plt" alt="" width="45%"></p>
 <p>By default, column labels slant along the depth axis, so that each
 label lines up with its column. <code>col_label_style = "flat"</code>
 makes them horizontal.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/iso_theme.html">iso_theme</a></span><span class="op">(</span>col_label_style <span class="op">=</span> <span class="st">"flat"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="isotib_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="45%"></p>
+<p><img src="isotib_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="" width="45%"></p>
 <p><code><a href="../reference/iso_theme_set.html">iso_theme_set()</a></code> gives the same starting theme to every
 isotib that you make after the call. Thus a set of figures can share one
 look without a call to <code><a href="../reference/iso_theme.html">iso_theme()</a></code> for each.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/iso_theme_set.html">iso_theme_set</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#EBEBEB"</span>, highlight <span class="op">=</span> <span class="st">"#7FCAFF"</span>, depth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/iso_save.html">iso_save()</a></code> writes PNG, PDF, or SVG, to one file or to
 several at once. Give only the width. <code><a href="../reference/iso_save.html">iso_save()</a></code> calculates

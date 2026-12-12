@@ -8,7 +8,7 @@ more than once.
 ## Usage
 
 ``` r
-iso_branch(from, ..., labels = NULL, gap = 2, spacing = 1.5)
+iso_branch(from, ..., labels = NULL, label_wrap = NULL, gap = 2, spacing = 1.5)
 ```
 
 ## Arguments
@@ -24,7 +24,15 @@ iso_branch(from, ..., labels = NULL, gap = 2, spacing = 1.5)
 - labels:
 
   Optional character vector with one label per result, drawn above the
-  arrow that leads to it.
+  arrow that leads to it. A label can have several lines, separated by
+  `"\n"`. The last line sits just above the arrow.
+
+- label_wrap:
+
+  Optional width in characters at which to wrap labels that have no
+  newlines of their own. Lines break only at spaces, and each line after
+  the first is indented by two spaces. A word longer than the width
+  stays whole. `NULL` does not wrap.
 
 - gap:
 

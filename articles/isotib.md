@@ -247,6 +247,24 @@ iso_branch(
 
 ![](isotib_files/figure-html/unnamed-chunk-12-1.png)
 
+A step label can have several lines. Put `"\n"` between the lines. The
+lines stay left-aligned and keep their leading spaces, so a label can
+show code as it is written. `label_wrap` wraps labels without newlines
+at a width in characters.
+
+``` r
+
+iso_compose(
+  small,
+  summarized,
+  labels = "summarize(\n  age = mean(age, na.rm = TRUE)\n)",
+  direction = "vertical",
+  align = "left"
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-13-1.png)
+
 ## Combining and reshaping tables
 
 [`iso_bind_rows()`](https://kjhealy.github.io/isotib/reference/iso_bind_rows.md),
@@ -281,7 +299,7 @@ iso_merge(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-13-1.png)
+![](isotib_files/figure-html/unnamed-chunk-14-1.png)
 
 Each value moves with its colour when you pivot, so you can follow a
 value from the wide table to the long table and back.
@@ -303,7 +321,52 @@ iso_compose(
 )
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-14-1.png)
+![](isotib_files/figure-html/unnamed-chunk-15-1.png)
+
+## Nested tables and list-columns
+
+A cell of a list-column is drawn as a pale cube. If the cell holds a
+data frame, a small grid on its front shows the rows and columns of that
+table. If the cell holds something else, such as a model, a diamond
+marks it.
+[`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+and
+[`iso_unnest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+keep the colour of every value, so you can see which rows go into each
+nested table and where they come back.
+
+``` r
+
+by_sex <- small |>
+  iso_rows(by = sex, fill = TRUE, cols = everything())
+nested <- iso_nest(by_sex)
+
+iso_compose(
+  by_sex,
+  nested,
+  iso_mutate(nested, model = lapply(data, \(d) lm(childs ~ age, data = d))),
+  labels = c("nest()", "mutate(model = ...)")
+)
+```
+
+![](isotib_files/figure-html/unnamed-chunk-16-1.png)
+
+Without `.by` or columns to nest,
+[`iso_nest()`](https://kjhealy.github.io/isotib/reference/iso_nest.md)
+nests by the row groups set with
+[`iso_rows()`](https://kjhealy.github.io/isotib/reference/iso_rows.md).
+
+[`iso_expand()`](https://kjhealy.github.io/isotib/reference/iso_expand.md)
+draws the tables inside chosen cells at full size, with an arrow from
+each cell to its table. Use `scale` to draw them smaller, and
+`direction = "below"` to put them in a row under the table.
+
+``` r
+
+iso_expand(nested, data, scale = 0.7, labels = c("Male", "Female"))
+```
+
+![](isotib_files/figure-html/unnamed-chunk-17-1.png)
 
 ## Schematic tables
 
@@ -321,7 +384,7 @@ isotib_dim(8, 6) |>
   iso_labels()
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-15-1.png)
+![](isotib_files/figure-html/unnamed-chunk-18-1.png)
 
 ## Picking out cells
 
@@ -338,7 +401,7 @@ gss |>
   iso_labels(rows = id, types = TRUE)
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-16-1.png)
+![](isotib_files/figure-html/unnamed-chunk-19-1.png)
 
 `types = TRUE` adds each column’s type to its label. A column named in
 `rows` supplies the row labels, and
@@ -358,7 +421,7 @@ x |>
   iso_theme(fill = "#F3E9D2", depth = 0.4, outline = "#5B4636", label_colour = "#5B4636")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-17-1.png)
+![](isotib_files/figure-html/unnamed-chunk-20-1.png)
 
 By default, column labels slant along the depth axis, so that each label
 lines up with its column. `col_label_style = "flat"` makes them
@@ -370,7 +433,7 @@ x |>
   iso_theme(col_label_style = "flat")
 ```
 
-![](isotib_files/figure-html/unnamed-chunk-18-1.png)
+![](isotib_files/figure-html/unnamed-chunk-21-1.png)
 
 [`iso_theme_set()`](https://kjhealy.github.io/isotib/reference/iso_theme_set.md)
 gives the same starting theme to every isotib that you make after the
