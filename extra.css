@@ -1,0 +1,7 @@
+/* Shrink the hex logo on phones so that text flows to its left */
+@media (max-width: 575.98px) {
+  img[alt="isotib hex logo"] {
+    width: 40%;
+    max-width: 160px;
+  }
+}
