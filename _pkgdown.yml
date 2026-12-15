@@ -1,6 +1,10 @@
 url: https://kjhealy.github.io/isotib
 template:
   bootstrap: 5
+  opengraph:
+    image:
+      src: man/figures/isotib.png
+      alt: "isotib hex logo: isometric cube pictures of a table grouped by sex, with an arrow labelled summarize() pointing to the summary table"
 reference:
 - title: Create
   desc: Make an isotib from data or from dimensions.

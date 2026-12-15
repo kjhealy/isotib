@@ -5,6 +5,10 @@ vignette: >
   %\VignetteIndexEntry{Drawing tibbles and what happens to them}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
+opengraph:
+  image:
+    src: https://kjhealy.github.io/isotib/reference/figures/isotib.png
+    alt: "isotib hex logo: isometric cube pictures of a table grouped by sex, with an arrow labelled summarize() pointing to the summary table"
 ---
 
 ```{r, include = FALSE}
