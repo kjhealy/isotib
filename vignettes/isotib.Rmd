@@ -1,8 +1,8 @@
 ---
-title: "Drawing tibbles and what happens to them"
+title: "Drawing tibbles"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Drawing tibbles and what happens to them}
+  %\VignetteIndexEntry{Drawing tibbles}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 opengraph:
