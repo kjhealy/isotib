@@ -1,4 +1,4 @@
-# Drawing tibbles and what happens to them
+# Drawing tibbles
 
 ``` r
 
